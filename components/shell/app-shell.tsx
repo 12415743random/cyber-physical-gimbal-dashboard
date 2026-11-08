@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ChevronsLeft, ChevronsRight, GraduationCap, Menu, X } from 'lucide-react'
+import { ChevronsLeft, ChevronsRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { NAV_ITEMS } from './nav-items'
 import { ThemeToggle } from './theme-toggle'
@@ -21,7 +21,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <ProjectBanner />
       <div className="flex flex-1">
         <aside
           className={cn(
@@ -106,32 +105,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </div>
-      </div>
-    </div>
-  )
-}
-
-function ProjectBanner() {
-  return (
-    <div className="border-b bg-foreground text-background dark:bg-primary/10 dark:text-foreground">
-      <div className="flex items-center gap-2 overflow-x-auto whitespace-nowrap px-4 py-1.5 text-[11px] md:px-6">
-        <GraduationCap className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-        <span className="font-medium">Dayananda Sagar College of Engineering (DSCE)</span>
-        <span className="opacity-50" aria-hidden="true">
-          /
-        </span>
-        <span>CSE &apos;F&apos; Group 7</span>
-        <span className="opacity-50" aria-hidden="true">
-          /
-        </span>
-        <span className="font-mono opacity-80">
-          Darshil Kataria (26UGDS1814) · Rithvik R Nair (26UGDS1811) · Neeraj Kumar (26UGDS1813) · Pushkar Maurya
-          (26UGDS1809)
-        </span>
-        <span className="opacity-50" aria-hidden="true">
-          /
-        </span>
-        <span>Guide: Dr. Anupama Girish, Assoc. Prof., Dept. of CSE</span>
       </div>
     </div>
   )
