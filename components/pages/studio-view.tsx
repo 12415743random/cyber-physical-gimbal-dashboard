@@ -73,7 +73,7 @@ export function StudioView() {
               formattedValue={telemetry.voltage?.toFixed(2) ?? '—'}
               unit="V DC · 0–25 V"
               ticks={VOLTAGE_TICKS}
-              footnote={`expected ${expectedVoltage.toFixed(2)} V`}
+              footnote={{ label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` }}
             />
             <RadialGauge
               label="LDR Illuminance"
@@ -92,7 +92,10 @@ export function StudioView() {
               unit="degrees α"
               ticks={ANGLE_TICKS}
               colorClass="text-chart-3"
-              footnote={`azimuth ${derived.position.azimuth.toFixed(1)}° ${compassDirection(derived.position.azimuth)}`}
+              footnote={{
+                label: 'Azimuth',
+                value: `${derived.position.azimuth.toFixed(1)}° ${compassDirection(derived.position.azimuth)}`,
+              }}
             />
             <RadialGauge
               label="Servo Tilt"
@@ -102,7 +105,7 @@ export function StudioView() {
               unit="degrees β · D9"
               ticks={ANGLE_TICKS}
               colorClass="text-chart-2"
-              footnote={targetAngle === null ? 'no target' : `target ${targetAngle}°`}
+              footnote={{ label: 'Target', value: targetAngle === null ? '—' : `${targetAngle}°` }}
             />
           </section>
 

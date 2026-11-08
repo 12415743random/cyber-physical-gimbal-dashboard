@@ -87,7 +87,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className={cn(
-            'max-h-72 w-full rounded-lg border [--twin-cloud:oklch(0.97_0.005_250)] [--twin-ground:oklch(0.86_0.04_95)]',
+            'block h-auto w-full overflow-hidden rounded-xl border [--twin-cloud:oklch(0.97_0.005_250)] [--twin-ground:oklch(0.86_0.04_95)]',
             'dark:[--twin-cloud:oklch(0.62_0.02_260)] dark:[--twin-ground:oklch(0.27_0.03_260)]',
           )}
           role="img"

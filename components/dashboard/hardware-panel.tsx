@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { Cpu, ExternalLink, Plug, PlugZap, Send, Trash2, Unplug } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Cpu, Eye, EyeOff, ExternalLink, Plug, PlugZap, Send, Trash2, Unplug } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useHardwareLink, type LinkStatus } from '@/hooks/use-hardware-link'
@@ -265,10 +265,28 @@ function SerialMonitor({
   lastUpdate: number | null
 }) {
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem('serial-monitor-visible') === 'false') setVisible(false)
+    } catch {}
+  }, [])
+
+  const toggleVisible = () => {
+    setVisible((prev) => {
+      const next = !prev
+      try {
+        window.localStorage.setItem('serial-monitor-visible', String(next))
+      } catch {}
+      return next
+    })
+  }
+
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollTop = el.scrollHeight
-  }, [log])
+  }, [log, visible])
 
   return (
     <div className="flex flex-col gap-2">
@@ -283,13 +301,31 @@ function SerialMonitor({
               Last frame {new Date(lastUpdate).toLocaleTimeString('en-IN', { hour12: false })}
             </span>
           )}
-          <Button variant="ghost" size="sm" onClick={onClear} disabled={log.length === 0}>
-            <Trash2 data-icon="inline-start" aria-hidden="true" />
-            Clear
+          {visible && (
+            <Button variant="ghost" size="sm" onClick={onClear} disabled={log.length === 0}>
+              <Trash2 data-icon="inline-start" aria-hidden="true" />
+              Clear
+            </Button>
+          )}
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleVisible}
+            aria-pressed={!visible}
+            aria-controls="serial-monitor-output"
+          >
+            {visible ? (
+              <EyeOff data-icon="inline-start" aria-hidden="true" />
+            ) : (
+              <Eye data-icon="inline-start" aria-hidden="true" />
+            )}
+            {visible ? 'Hide' : 'Show'}
           </Button>
         </div>
       </div>
+      {visible ? (
       <div
+        id="serial-monitor-output"
         ref={scrollRef}
         className="h-40 overflow-y-auto rounded-lg border bg-muted/40 p-3 font-mono text-xs leading-relaxed"
         role="log"
@@ -315,6 +351,11 @@ function SerialMonitor({
           ))
         )}
       </div>
+      ) : (
+        <p id="serial-monitor-output" className="rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
+          Serial monitor hidden. Telemetry is still being received and logged.
+        </p>
+      )}
     </div>
   )
 }
