@@ -1,19 +1,45 @@
-import { GraduationCap, Mail } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { BookOpen, Building2, GraduationCap, Lightbulb, Mail, Phone, Target, Wrench } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageIntro } from '@/components/solar/page-intro'
 
 const TEAM = [
-  { name: 'Darshil Kataria', usn: '26UGDS1814', email: 'darshilkataria050608@gmail.com' },
-  { name: 'Rithvik R Nair', usn: '26UGDS1811', email: 'rithviknair73@gmail.com' },
-  { name: 'Neeraj Kumar', usn: '26UGDS1813', email: 'neerajsahu1117@gmail.com' },
-  { name: 'Pushkar Maurya', usn: '26UGDS1809', email: 'pushkarmaurya6@proton.me' },
+  { name: 'Darshil Kataria', usn: '26UGDS1814', phone: '7600639454', email: 'darshilkataria050608@gmail.com' },
+  { name: 'Rithvik R Nair', usn: '26UGDS1811', phone: '9359962290', email: 'rithviknair73@gmail.com' },
+  { name: 'Neeraj Kumar', usn: '26UGDS1813', phone: '9050032304', email: 'neerajsahu1117@gmail.com' },
+  { name: 'Pushkar Maurya', usn: '26UGDS1809', phone: '8340108060', email: 'pushkarmaurya6@proton.me' },
 ]
 
 const FACTS = [
-  { label: 'Project', value: 'Solar Step Angle & Efficiency Optimizer' },
+  { label: 'Title', value: 'SOLAR STEP ANGLE AND EFFICIENCY OPTIMIZER' },
   { label: 'Domain', value: 'Energy Management' },
-  { label: 'Timeline', value: 'Sep 2026 – Jan 2027' },
-  { label: 'Guide', value: 'Dr. Anupama Girish, Associate Professor, Dept. of Computer Science' },
+  { label: 'Timeline', value: 'Sep 2026 to Jan 2027' },
+  { label: 'Project Guide', value: 'Dr. Anupama Girish (Associate Professor – Dept. of Computer Science)' },
+]
+
+const HARDWARE = [
+  'Arduino Uno / ESP32 microcontroller',
+  'SG90 / MG996R servo · PWM Pin 9 / 18',
+  '0–25V voltage divider · R1 = 30 kΩ, R2 = 7.5 kΩ',
+  'GL5528 LDR + 10 kΩ pull-down',
+  '12V / 10W Monocrystalline PV Panel',
+]
+
+const SOFTWARE = [
+  'Embedded C/C++ · Arduino IDE v2.x',
+  'TypeScript / React 19',
+  'NOAA Solar Position Algorithm',
+  'Open-Meteo API',
+  'Diffuse Sky View-Factor Model',
+  'Blynk / IFTTT Webhook',
+  'Web Serial API',
+]
+
+const REFERENCES = [
+  'J. A. Duffie and W. A. Beckman, Solar Engineering of Thermal Processes, Photovoltaics and Wind, 5th ed. Hoboken, NJ: John Wiley & Sons, 2020.',
+  'M. R. Maghami, H. Hizam, C. Gomes, M. A. Radzi, M. I. Rezadad, and S. Hajighorbani, “Power loss that is due to soiling on solar photovoltaic panels: A review,” Renewable and Sustainable Energy Reviews, vol. 59, pp. 1307–1316, 2016.',
+  'I. Reda and A. Andreas, “Solar position algorithm for solar radiation applications,” Solar Energy, vol. 76, no. 5, pp. 577–589, 2004.',
+  'B. Marion, “A model for estimating diffuse and global horizontal irradiance,” Solar Energy, vol. 84, no. 4, pp. 624–632, 2010.',
 ]
 
 const initials = (name: string) =>
@@ -24,14 +50,55 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join('')
 
+function SectionCard({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: typeof BookOpen
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <Card className="h-full">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Icon className="size-4 text-primary" aria-hidden="true" />
+          {title}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="text-sm leading-relaxed text-muted-foreground">{children}</CardContent>
+    </Card>
+  )
+}
+
 export function TeamView() {
   return (
     <>
-      <PageIntro eyebrow="06 / Team & Synopsis" title="Project team">
-        Static rooftop panels lose a large share of potential yield to fixed angles, cloud cover and dust. Solar-Step
-        combines a physics-based sun model, live weather and an edge-controlled gimbal to recover that energy and flag
-        maintenance automatically.
+      <PageIntro eyebrow="06 / Team & Synopsis" title="Project team & synopsis">
+        First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7
       </PageIntro>
+
+      <Card>
+        <CardContent className="flex flex-col gap-4 md:flex-row md:items-start">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
+            <Building2 className="size-6" aria-hidden="true" />
+          </span>
+          <div className="flex flex-col gap-1">
+            <p className="text-lg font-semibold tracking-tight text-balance">
+              Dayananda Sagar College of Engineering (DSCE)
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Shavige Malleshwara Hills, Kumaraswamy Layout, Bengaluru-560078
+            </p>
+            <p className="text-sm text-muted-foreground">(An Autonomous Institution affiliated to VTU, Belagavi)</p>
+            <p className="mt-2 text-sm font-medium">Department of Computer Science and Engineering</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">
+              First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7
+            </p>
+          </div>
+        </CardContent>
+      </Card>
 
       <dl className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
         {FACTS.map((f) => (
@@ -55,8 +122,15 @@ export function TeamView() {
                 </span>
                 <div>
                   <p className="font-medium">{m.name}</p>
-                  <p className="font-mono text-xs text-muted-foreground">{m.usn}</p>
+                  <p className="font-mono text-xs text-muted-foreground">USN {m.usn}</p>
                 </div>
+                <a
+                  href={`tel:+91${m.phone}`}
+                  className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary"
+                >
+                  <Phone className="size-3.5 shrink-0" aria-hidden="true" />
+                  {m.phone}
+                </a>
                 <a
                   href={`mailto:${m.email}`}
                   className="flex items-center gap-1.5 break-all text-xs text-muted-foreground hover:text-primary"
@@ -70,22 +144,63 @@ export function TeamView() {
         ))}
       </ul>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <GraduationCap className="size-4 text-primary" aria-hidden="true" />
-            Objectives
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-            <li>Compute the sun vector in real time with the NOAA / Spencer equations and drive a servo to the optimal tilt.</li>
-            <li>Fuse Open-Meteo DNI/DHI forecasts to switch to a flat diffuse tilt under overcast skies.</li>
-            <li>Stream bidirectional telemetry between the browser and an Arduino gimbal over Web Serial.</li>
-            <li>Detect soiling by comparing measured and expected voltage, and dispatch prescriptive alerts.</li>
-          </ol>
-        </CardContent>
-      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <SectionCard icon={GraduationCap} title="Introduction">
+          <p>
+            Solar photovoltaic output depends on how directly sunlight strikes the panel and how clean its surface is.
+            Most rooftop and rural installations use a fixed tilt and are cleaned on guesswork, so energy is silently
+            lost through seasonal sun shifts, cloudy-sky diffuse light and dust. Solar Step combines a physics-based sun
+            model, live weather forecasts and an edge-controlled servo gimbal to recover that energy and diagnose losses
+            automatically.
+          </p>
+        </SectionCard>
+        <SectionCard icon={Target} title="Project Problem Statement">
+          <p>
+            Rooftop and rural solar installations suffer 25% to 35% power degradation due to particulate dust deposition
+            (soiling) and static tilt angles. Expensive thermal imaging drones or monthly inverter bills fail to isolate
+            whether the loss comes from dirt, misalignment or simply low light.
+          </p>
+        </SectionCard>
+        <SectionCard icon={Lightbulb} title="Proposed Solution">
+          <p>
+            An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
+            forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
+            overcast skies using the Diffuse Sky View-Factor model, and uses 0–25V and GL5528 LDR sensors to isolate
+            soiling and dispatch Blynk/IFTTT mobile alerts.
+          </p>
+        </SectionCard>
+        <SectionCard icon={Wrench} title="Platform Used for Implementation">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Hardware</p>
+              <ul className="flex list-disc flex-col gap-1 pl-4">
+                {HARDWARE.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Software</p>
+              <ul className="flex list-disc flex-col gap-1 pl-4">
+                {SOFTWARE.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </SectionCard>
+      </div>
+
+      <SectionCard icon={BookOpen} title="References (IEEE)">
+        <ol className="flex flex-col gap-3">
+          {REFERENCES.map((ref, i) => (
+            <li key={ref} className="flex gap-3">
+              <span className="font-mono text-xs text-primary">[{i + 1}]</span>
+              <span>{ref}</span>
+            </li>
+          ))}
+        </ol>
+      </SectionCard>
     </>
   )
 }

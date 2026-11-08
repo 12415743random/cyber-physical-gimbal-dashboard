@@ -1,4 +1,4 @@
-import { Card } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { formatLocalMinutes, type SolarPosition, type SunEvents } from '@/lib/solar-position'
 
 export function SunEventsStrip({ events, position }: { events: SunEvents; position: SolarPosition }) {
@@ -17,15 +17,17 @@ export function SunEventsStrip({ events, position }: { events: SunEvents; positi
   ]
 
   return (
-    <Card className="py-0">
-      <dl className="grid grid-cols-2 divide-border sm:grid-cols-4 lg:grid-cols-8 [&>div]:border-b [&>div]:border-r sm:[&>div:nth-child(4n)]:border-r-0 lg:[&>div]:border-b-0 lg:[&>div:nth-child(4n)]:border-r lg:[&>div:last-child]:border-r-0">
-        {items.map((item) => (
-          <div key={item.label} className="flex flex-col gap-1 px-4 py-3">
-            <dt className="text-xs text-muted-foreground">{item.label}</dt>
-            <dd className="font-mono text-sm font-medium tabular-nums">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
+    <Card className="shrink-0 overflow-hidden">
+      <CardContent className="p-0">
+        <dl className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4 lg:grid-cols-8">
+          {items.map((item) => (
+            <div key={item.label} className="flex flex-col gap-1 bg-card px-4 py-3">
+              <dt className="text-xs font-medium text-muted-foreground">{item.label}</dt>
+              <dd className="font-mono text-sm font-semibold tabular-nums text-foreground">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </CardContent>
     </Card>
   )
 }

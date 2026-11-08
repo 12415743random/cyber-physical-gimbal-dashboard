@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { useSolar } from '@/components/solar/solar-provider'
 import { PageIntro } from '@/components/solar/page-intro'
+import { ScenarioPresetBar } from '@/components/solar/scenario-controls'
 import { SoilingDiagnostic } from '@/components/dashboard/soiling-diagnostic'
 
 export function DiagnosticsView() {
@@ -26,6 +27,13 @@ export function DiagnosticsView() {
         Measured voltage is compared against the model&apos;s expected output. A large deficit under bright light with a
         correctly aligned panel points to dust — and triggers a prescriptive maintenance alert.
       </PageIntro>
+
+      <section className="flex flex-col gap-3" aria-labelledby="diag-viva-heading">
+        <h3 id="diag-viva-heading" className="text-lg font-semibold tracking-tight">
+          Faculty viva scenario simulator
+        </h3>
+        <ScenarioPresetBar variant="full" />
+      </section>
 
       <SoilingDiagnostic
         telemetry={link.telemetry}

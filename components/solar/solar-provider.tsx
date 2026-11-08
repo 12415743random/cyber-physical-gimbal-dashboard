@@ -129,7 +129,7 @@ function useSolarState() {
   const [weatherMode, setWeatherModeRaw] = useState<WeatherMode>('live')
   const [simulatedCloud, setSimulatedCloudRaw] = useState(10)
   const [simulated, setSimulated] = useState(true)
-  const [autoSync, setAutoSync] = useState(false)
+  const [autoSync, setAutoSync] = useState(true)
   const [simulatedSoiling, setSimulatedSoilingRaw] = useState(0)
   const [luxOverride, setLuxOverride] = useState<number | null>(null)
   const [activeScenario, setActiveScenario] = useState<ScenarioId | null>(null)
