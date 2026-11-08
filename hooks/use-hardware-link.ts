@@ -1,0 +1,242 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  EMPTY_TELEMETRY,
+  SERIAL_BAUD_RATE,
+  clampServo,
+  formatTiltCommand,
+  parseTelemetryLine,
+  simulateTelemetry,
+  type SimulationInputs,
+  type Telemetry,
+} from '@/lib/hardware-telemetry'
+
+export type LinkStatus = 'idle' | 'connecting' | 'connected' | 'simulated'
+
+export interface SerialLogEntry {
+  id: number
+  direction: 'rx' | 'tx' | 'sys'
+  text: string
+  at: number
+}
+
+const MAX_LOG = 40
+const SIM_TICK_MS = 1000
+
+export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs) {
+  const [status, setStatus] = useState<LinkStatus>(simulated ? 'simulated' : 'idle')
+  const [telemetry, setTelemetry] = useState<Telemetry>(EMPTY_TELEMETRY)
+  const [lastUpdate, setLastUpdate] = useState<number | null>(null)
+  const [lastCommand, setLastCommand] = useState<number | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [log, setLog] = useState<SerialLogEntry[]>([])
+  const [isSupported, setIsSupported] = useState(true)
+  const [isEmbedded, setIsEmbedded] = useState(false)
+
+  const portRef = useRef<SerialPort | null>(null)
+  const readerRef = useRef<ReadableStreamDefaultReader<string> | null>(null)
+  const pipeRef = useRef<Promise<void> | null>(null)
+  const writeChainRef = useRef<Promise<void>>(Promise.resolve())
+  const telemetryRef = useRef<Telemetry>(EMPTY_TELEMETRY)
+  const simInputsRef = useRef(simulationInputs)
+  const simCommandRef = useRef<number | null>(null)
+  const logIdRef = useRef(0)
+
+  simInputsRef.current = simulationInputs
+
+  useEffect(() => {
+    setIsSupported(typeof navigator !== 'undefined' && 'serial' in navigator)
+    setIsEmbedded(window.self !== window.top)
+  }, [])
+
+  const appendLog = useCallback((direction: SerialLogEntry['direction'], text: string) => {
+    logIdRef.current += 1
+    const entry = { id: logIdRef.current, direction, text, at: Date.now() }
+    setLog((prev) => [...prev.slice(-(MAX_LOG - 1)), entry])
+  }, [])
+
+  const applyTelemetry = useCallback((next: Telemetry) => {
+    telemetryRef.current = next
+    setTelemetry(next)
+    setLastUpdate(Date.now())
+  }, [])
+
+  const teardownPort = useCallback(async () => {
+    const reader = readerRef.current
+    const port = portRef.current
+    readerRef.current = null
+    portRef.current = null
+    try {
+      await reader?.cancel()
+    } catch {}
+    try {
+      await pipeRef.current
+    } catch {}
+    pipeRef.current = null
+    try {
+      await writeChainRef.current
+      await port?.close()
+    } catch {}
+  }, [])
+
+  const readLoop = useCallback(
+    async (port: SerialPort) => {
+      if (!port.readable) return
+      const decoder = new TextDecoderStream()
+      pipeRef.current = port.readable.pipeTo(decoder.writable as WritableStream<Uint8Array>).catch(() => {})
+      const reader = decoder.readable.getReader()
+      readerRef.current = reader
+      let buffer = ''
+      try {
+        while (true) {
+          const { value, done } = await reader.read()
+          if (done) break
+          buffer += value
+          const lines = buffer.split(/\r?\n/)
+          buffer = lines.pop() ?? ''
+          for (const line of lines) {
+            if (!line.trim()) continue
+            appendLog('rx', line.trim())
+            const parsed = parseTelemetryLine(line, telemetryRef.current)
+            if (parsed) applyTelemetry(parsed)
+          }
+        }
+      } catch (err) {
+        if (portRef.current === port) {
+          setError(err instanceof Error ? err.message : 'Serial read failed')
+          appendLog('sys', 'Device disconnected')
+        }
+      } finally {
+        reader.releaseLock()
+        if (portRef.current === port) {
+          await teardownPort()
+          setStatus('idle')
+        }
+      }
+    },
+    [appendLog, applyTelemetry, teardownPort],
+  )
+
+  const connect = useCallback(async () => {
+    setError(null)
+    if (!navigator.serial) {
+      setError('Web Serial is not supported in this browser. Use Chrome or Edge on desktop.')
+      return
+    }
+    setStatus('connecting')
+    try {
+      const port = await navigator.serial.requestPort()
+      await port.open({ baudRate: SERIAL_BAUD_RATE })
+      portRef.current = port
+      telemetryRef.current = EMPTY_TELEMETRY
+      setTelemetry(EMPTY_TELEMETRY)
+      setStatus('connected')
+      const info = port.getInfo()
+      appendLog(
+        'sys',
+        `Port opened @ ${SERIAL_BAUD_RATE} baud${info.usbVendorId ? ` (VID 0x${info.usbVendorId.toString(16).padStart(4, '0')})` : ''}`,
+      )
+      void readLoop(port)
+    } catch (err) {
+      setStatus('idle')
+      if (err instanceof DOMException && err.name === 'NotFoundError') return
+      if (err instanceof DOMException && err.name === 'SecurityError') {
+        setError('Serial access is blocked in this embedded preview. Open the dashboard in a new browser tab.')
+        return
+      }
+      setError(err instanceof Error ? err.message : 'Could not open serial port')
+    }
+  }, [appendLog, readLoop])
+
+  const disconnect = useCallback(async () => {
+    await teardownPort()
+    setStatus('idle')
+    appendLog('sys', 'Port closed')
+  }, [appendLog, teardownPort])
+
+  const sendTilt = useCallback(
+    (angle: number) => {
+      const target = clampServo(angle)
+      const command = formatTiltCommand(target)
+      setLastCommand(target)
+
+      if (simulated) {
+        simCommandRef.current = target
+        appendLog('tx', command.trim())
+        return
+      }
+
+      const port = portRef.current
+      if (!port?.writable) return
+      writeChainRef.current = writeChainRef.current.then(async () => {
+        if (!port.writable) return
+        const writer = port.writable.getWriter()
+        try {
+          await writer.write(new TextEncoder().encode(command))
+          appendLog('tx', command.trim())
+        } catch (err) {
+          setError(err instanceof Error ? err.message : 'Serial write failed')
+        } finally {
+          writer.releaseLock()
+        }
+      })
+    },
+    [appendLog, simulated],
+  )
+
+  useEffect(() => {
+    if (!simulated) {
+      simCommandRef.current = null
+      if (!portRef.current) {
+        telemetryRef.current = EMPTY_TELEMETRY
+        setTelemetry(EMPTY_TELEMETRY)
+        setLastUpdate(null)
+      }
+      setStatus((prev) => (prev === 'simulated' ? 'idle' : prev))
+      return
+    }
+    void teardownPort()
+    setError(null)
+    setStatus('simulated')
+    appendLog('sys', 'Simulated hardware attached (virtual ESP32)')
+
+    const tick = () => {
+      const commanded = simCommandRef.current ?? telemetryRef.current.servoAngle ?? 0
+      const next = simulateTelemetry(simInputsRef.current, commanded, telemetryRef.current)
+      applyTelemetry(next)
+      appendLog(
+        'rx',
+        JSON.stringify({
+          voltage: Number(next.voltage?.toFixed(2)),
+          lux: Math.round(next.lux ?? 0),
+          servoAngle: Math.round(next.servoAngle ?? 0),
+        }),
+      )
+    }
+    tick()
+    const id = window.setInterval(tick, SIM_TICK_MS)
+    return () => window.clearInterval(id)
+  }, [simulated, appendLog, applyTelemetry, teardownPort])
+
+  useEffect(() => {
+    return () => {
+      void teardownPort()
+    }
+  }, [teardownPort])
+
+  return {
+    status,
+    telemetry,
+    lastUpdate,
+    lastCommand,
+    error,
+    log,
+    isSupported,
+    isEmbedded,
+    connect,
+    disconnect,
+    sendTilt,
+    clearLog: () => setLog([]),
+  }
+}
