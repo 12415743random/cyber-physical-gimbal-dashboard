@@ -6,5 +6,5 @@ export const NAV_ITEMS = [
   { href: '/weather', label: 'Weather & 24-Hr Trajectory', short: 'Weather', icon: CloudSun, code: '03' },
   { href: '/diagnostics', label: 'Soiling Diagnostics & Alerts', short: 'Diagnostics', icon: ShieldAlert, code: '04' },
   { href: '/hardware', label: 'Hardware Lab & Firmware', short: 'Hardware Lab', icon: Cpu, code: '05' },
-  { href: '/team', label: 'DSCE Team & Synopsis', short: 'Team', icon: Users, code: '06' },
+  { href: '/team', label: 'Project Team & Synopsis', short: 'Team', icon: Users, code: '06' },
 ] as const

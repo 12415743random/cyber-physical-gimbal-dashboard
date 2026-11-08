@@ -75,7 +75,7 @@ function SectionCard({
 export function TeamView() {
   return (
     <>
-      <PageIntro eyebrow="06 / Team & Synopsis" title="Project team & synopsis">
+      <PageIntro eyebrow="06 / Project Team & Synopsis" title="Project Team & Synopsis">
         First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7
       </PageIntro>
 
@@ -100,14 +100,16 @@ export function TeamView() {
         </CardContent>
       </Card>
 
-      <dl className="grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-2">
-        {FACTS.map((f) => (
-          <div key={f.label} className="flex flex-col gap-1 bg-card p-4">
-            <dt className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{f.label}</dt>
-            <dd className="font-medium">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Card className="shrink-0">
+        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col gap-1 rounded-lg border bg-muted/30 p-3.5">
+              <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{f.label}</dt>
+              <dd className="text-sm font-semibold text-foreground">{f.value}</dd>
+            </div>
+          ))}
+        </CardContent>
+      </Card>
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {TEAM.map((m) => (
