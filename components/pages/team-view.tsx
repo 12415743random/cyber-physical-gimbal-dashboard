@@ -88,9 +88,7 @@ export function TeamView() {
             <p className="text-lg font-semibold tracking-tight text-balance">
               Dayananda Sagar College of Engineering (DSCE)
             </p>
-            <p className="text-sm text-muted-foreground">
-              Shavige Malleshwara Hills, Kumaraswamy Layout, Bengaluru-560078
-            </p>
+
             <p className="text-sm text-muted-foreground">(An Autonomous Institution affiliated to VTU, Belagavi)</p>
             <p className="mt-2 text-sm font-medium">Department of Computer Science and Engineering</p>
             <p className="font-mono text-xs uppercase tracking-widest text-primary">

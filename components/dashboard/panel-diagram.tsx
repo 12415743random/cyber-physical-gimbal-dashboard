@@ -71,7 +71,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
   }))
 
   return (
-    <Card className="h-full overflow-hidden">
+    <Card className="shrink-0">
       <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-1">
           <CardTitle>Cyber-Physical Gimbal Digital Twin</CardTitle>
@@ -87,7 +87,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className={cn(
-            'w-full rounded-lg border [--twin-cloud:oklch(0.97_0.005_250)] [--twin-ground:oklch(0.86_0.04_95)]',
+            'max-h-72 w-full rounded-lg border [--twin-cloud:oklch(0.97_0.005_250)] [--twin-ground:oklch(0.86_0.04_95)]',
             'dark:[--twin-cloud:oklch(0.62_0.02_260)] dark:[--twin-ground:oklch(0.27_0.03_260)]',
           )}
           role="img"
