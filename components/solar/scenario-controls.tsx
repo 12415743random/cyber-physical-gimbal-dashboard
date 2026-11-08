@@ -3,7 +3,7 @@
 import { CloudFog, Download, SunMedium, Wind } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { SCENARIOS, useSolar, type ScenarioId } from './solar-provider'
+import { MAX_HISTORY, SCENARIOS, useSolar, type ScenarioId } from './solar-provider'
 import { buildTelemetryCsv, downloadText } from '@/lib/telemetry-csv'
 
 const SCENARIO_ICON: Record<ScenarioId, typeof SunMedium> = { A: SunMedium, B: CloudFog, C: Wind }
@@ -91,7 +91,7 @@ export function DownloadCsvButton({ className, label = 'Download Live Telemetry 
       `Exported ${new Date().toISOString()}`,
       `Location lat ${location.latitude}, lon ${location.longitude}, UTC${location.utcOffset >= 0 ? '+' : ''}${location.utcOffset}`,
       `Simulated clock ${localDateTime?.date ?? ''} ${localDateTime?.time ?? ''} · weather ${weatherMode}${activeScenario ? ` · scenario ${activeScenario}` : ''}`,
-      `Telemetry samples ${history.length}`,
+      `Telemetry samples ${history.length} (rolling buffer, newest ${MAX_HISTORY} kept)`,
     ]
     const csv = buildTelemetryCsv(history, derived?.series ?? null, meta)
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
@@ -102,9 +102,6 @@ export function DownloadCsvButton({ className, label = 'Download Live Telemetry 
     <Button size="sm" variant="outline" onClick={handleDownload} className={cn('h-8 gap-1.5 text-xs', className)}>
       <Download className="size-3.5" aria-hidden="true" />
       <span>{label}</span>
-      <span className="rounded border px-1 font-mono text-[10px] tabular-nums text-muted-foreground">
-        {history.length}
-      </span>
     </Button>
   )
 }

@@ -9,13 +9,20 @@ interface RadialGaugeProps {
   unit: string
   ticks: { fraction: number; label: string }[]
   colorClass?: string
-  footnote?: string
+  /** Plain text for static notes, or a label/value pair for a live secondary reading. */
+  footnote?: string | { label: string; value: string }
 }
 
 const START_ANGLE = -120
 const SWEEP = 240
 const RADIUS = 80
 const CENTER = 100
+/** Reading sits in the hub; the unit sits in the open gap below the arc, clear of the tick labels. */
+const VALUE_FONT = 26
+const VALUE_MAX_WIDTH = 88
+const UNIT_FONT = 10.5
+const UNIT_MAX_WIDTH = 132
+const UNIT_Y = 164
 
 function polar(angleDeg: number, radius = RADIUS) {
   const rad = ((angleDeg - 90) * Math.PI) / 180
@@ -42,6 +49,7 @@ export function RadialGauge({
   const clamped = Math.min(1, Math.max(0, fraction))
   const trackPath = arcPath(START_ANGLE, START_ANGLE + SWEEP)
   const hasValue = value !== null
+  const displayValue = hasValue && formattedValue ? formattedValue : '—'
 
   return (
     <figure className="flex flex-col items-center gap-2 rounded-lg border bg-muted/30 p-4">
@@ -55,7 +63,7 @@ export function RadialGauge({
         aria-valuenow={hasValue ? Math.round(clamped * 100) : undefined}
         aria-valuetext={hasValue ? `${formattedValue} ${unit}` : 'No data'}
       >
-        <svg viewBox="0 0 200 170" className="w-full" aria-hidden="true">
+        <svg viewBox="0 0 200 176" className="w-full" aria-hidden="true">
           <path d={trackPath} fill="none" className="stroke-muted" strokeWidth={14} strokeLinecap="round" />
           <path
             d={trackPath}
@@ -94,15 +102,44 @@ export function RadialGauge({
               </g>
             )
           })}
+          <text
+            x={CENTER}
+            y={CENTER - 2}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize={VALUE_FONT}
+            {...(displayValue.length * VALUE_FONT * 0.6 > VALUE_MAX_WIDTH
+              ? { textLength: VALUE_MAX_WIDTH, lengthAdjust: 'spacingAndGlyphs' as const }
+              : {})}
+            className="fill-foreground font-mono font-semibold tabular-nums"
+          >
+            {displayValue}
+          </text>
+          <text
+            x={CENTER}
+            y={UNIT_Y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize={UNIT_FONT}
+            {...(unit.length * UNIT_FONT * 0.6 > UNIT_MAX_WIDTH
+              ? { textLength: UNIT_MAX_WIDTH, lengthAdjust: 'spacingAndGlyphs' as const }
+              : {})}
+            className="fill-muted-foreground font-mono"
+          >
+            {unit}
+          </text>
         </svg>
-        <div className="absolute inset-x-0 top-[46%] flex flex-col items-center">
-          <span className="font-mono text-3xl font-semibold tabular-nums tracking-tight">
-            {hasValue ? formattedValue : '—'}
-          </span>
-          <span className="text-xs text-muted-foreground">{unit}</span>
-        </div>
       </div>
-      {footnote && <p className="text-center text-xs text-muted-foreground">{footnote}</p>}
+      {typeof footnote === 'string' ? (
+        <p className="text-center text-xs text-muted-foreground">{footnote}</p>
+      ) : footnote ? (
+        <p className="flex items-baseline gap-2 rounded-full border bg-background px-3 py-1 shadow-xs">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {footnote.label}
+          </span>
+          <span className={cn('font-mono text-sm font-semibold tabular-nums', colorClass)}>{footnote.value}</span>
+        </p>
+      ) : null}
     </figure>
   )
 }

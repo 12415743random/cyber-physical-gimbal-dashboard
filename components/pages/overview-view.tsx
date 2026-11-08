@@ -20,7 +20,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { REGIME_LABEL } from '@/lib/diffuse-model'
-import { useSolar } from '@/components/solar/solar-provider'
+import { MAX_HISTORY, useSolar } from '@/components/solar/solar-provider'
 import { ScenarioPresetBar } from '@/components/solar/scenario-controls'
 import { PageIntro } from '@/components/solar/page-intro'
 import { NAV_ITEMS } from '@/components/shell/nav-items'
@@ -198,7 +198,10 @@ export function OverviewView() {
     { label: 'PV voltage', value: link.telemetry.voltage === null ? '—' : `${link.telemetry.voltage.toFixed(2)} V` },
     { label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` },
     { label: 'Diagnostic', value: diagnostic.case },
-    { label: 'Samples', value: String(history.length) },
+    {
+      label: 'Samples · last hour',
+      value: `${history.length.toLocaleString('en-IN')} / ${MAX_HISTORY.toLocaleString('en-IN')}`,
+    },
   ]
 
   return (

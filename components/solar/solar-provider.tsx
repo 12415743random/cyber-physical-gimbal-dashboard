@@ -91,7 +91,8 @@ export const SCENARIOS: Scenario[] = [
 
 const LUMINOUS_EFFICACY = 110
 const AUTO_SYNC_MIN_INTERVAL_MS = 2000
-const MAX_HISTORY = 3600
+/** Rolling telemetry buffer: the newest hour at one frame per second. Oldest samples drop off first. */
+export const MAX_HISTORY = 3600
 
 export interface TelemetryRecord {
   at: number
