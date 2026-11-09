@@ -261,31 +261,58 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             <circle r={4.5} fill="oklch(0.25 0.01 260)" stroke="oklch(0.85 0.01 260)" strokeWidth={1.5} />
           </g>
 
-          {tilt >= 0.5 && (
-            <g>
-              <line
-                x1={PIVOT.x}
-                y1={PIVOT.y}
-                x2={PIVOT.x + (towardEast ? 64 : -64)}
-                y2={PIVOT.y}
-                stroke="oklch(0.55 0.19 35 / 0.8)"
-                strokeWidth={1.5}
-                strokeDasharray="3 3"
-              />
-              <path
-                d={describeTiltArc(tilt, towardEast)}
-                fill="none"
-                stroke="oklch(0.58 0.2 35)"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-              />
-            </g>
-          )}
+          <g
+            opacity={tilt >= 0.5 ? 1 : 0}
+            style={{ transition: 'opacity 300ms ease' }}
+          >
+            <line
+              x1={PIVOT.x}
+              y1={PIVOT.y}
+              x2={PIVOT.x + (towardEast ? 64 : -64)}
+              y2={PIVOT.y}
+              stroke="oklch(0.55 0.19 35 / 0.8)"
+              strokeWidth={1.5}
+              strokeDasharray="3 3"
+            />
+            <circle
+              cx={0}
+              cy={0}
+              r={52}
+              pathLength={360}
+              fill="none"
+              stroke="oklch(0.58 0.2 35)"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              transform={`translate(${PIVOT.x} ${PIVOT.y}) scale(${towardEast ? 1 : -1} -1)`}
+              strokeDasharray={`${Math.max(0, tilt)} 360`}
+              style={{
+                transition: 'stroke-dasharray 900ms cubic-bezier(.2,.7,.2,1)',
+              }}
+            />
+          </g>
 
           <g className="font-mono" fontSize={10}>
             <g transform={`translate(${PIVOT.x + (towardEast ? 67 : -67)} ${PIVOT.y + 34})`}>
-              <rect x={-34} y={-11} width={68} height={18} rx={4} fill="oklch(0.2 0.03 260 / 0.88)" />
-              <text x={0} y={2} textAnchor="middle" fill="oklch(0.96 0.02 85)" fontWeight={600}>
+              <rect
+                x={-34}
+                y={-11}
+                width={68}
+                height={18}
+                rx={4}
+                fill="oklch(0.2 0.03 260 / 0.88)"
+                className="opacity-0 transition-opacity dark:opacity-100"
+              />
+              <text
+                x={0}
+                y={2}
+                textAnchor="middle"
+                fontWeight={600}
+                className={
+                  day
+                    ? 'fill-[oklch(0.22_0.03_55)] dark:fill-[oklch(0.96_0.02_85)]'
+                    : 'fill-[oklch(0.96_0.02_85)]'
+                }
+              >
                 {`β = ${tilt.toFixed(1)}°`}
               </text>
             </g>
@@ -322,12 +349,3 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
   )
 }
 
-/** Arc between the horizontal reference and the raised edge of the panel. */
-function describeTiltArc(tilt: number, towardEast: boolean) {
-  const r = 52
-  const side = towardEast ? 1 : -1
-  const start = { x: PIVOT.x + side * r, y: PIVOT.y }
-  if (tilt < 0.5) return `M ${start.x} ${start.y} L ${start.x} ${start.y}`
-  const end = { x: PIVOT.x + side * r * Math.cos(tilt * DEG), y: PIVOT.y - r * Math.sin(tilt * DEG) }
-  return `M ${start.x} ${start.y} A ${r} ${r} 0 0 ${towardEast ? 0 : 1} ${end.x} ${end.y}`
-}
