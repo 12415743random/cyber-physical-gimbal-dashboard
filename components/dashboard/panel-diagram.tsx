@@ -212,22 +212,6 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             </text>
           </g>
 
-          <path
-            d={describeTiltArc(tilt, towardEast)}
-            fill="none"
-            stroke="oklch(0.62 0.17 35)"
-            strokeWidth={1.5}
-            style={{ transition: 'd 900ms' }}
-          />
-
-          <path
-            d={describeTiltArc(tilt, towardEast)}
-            fill="none"
-            stroke="oklch(0.62 0.17 35)"
-            strokeWidth={1.5}
-            style={{ transition: 'd 900ms' }}
-          />
-
           <g
             style={{
               transform: `translate(${PIVOT.x}px, ${PIVOT.y}px) rotate(${rotation}deg)`,
