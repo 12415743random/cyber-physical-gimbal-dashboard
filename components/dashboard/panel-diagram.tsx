@@ -142,7 +142,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             const x = ARC.cx - ARC.rx * Math.cos(t)
             const y = GROUND_Y - ARC.ry * Math.sin(t)
             return (
-              <text key={deg} x={x} y={y - 6} textAnchor="middle" fontSize={9} fill="oklch(0.4 0.03 60)" className="font-mono">
+              <text key={deg} x={x} y={y - 6} textAnchor="middle" fontSize={9} fill={day ? 'oklch(0.38 0.03 60)' : 'oklch(0.75 0.02 250)'} className="font-mono">
                 {`${deg}°`}
               </text>
             )
@@ -220,6 +220,14 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             style={{ transition: 'd 900ms' }}
           />
 
+          <path
+            d={describeTiltArc(tilt, towardEast)}
+            fill="none"
+            stroke="oklch(0.62 0.17 35)"
+            strokeWidth={1.5}
+            style={{ transition: 'd 900ms' }}
+          />
+
           <g
             style={{
               transform: `translate(${PIVOT.x}px, ${PIVOT.y}px) rotate(${rotation}deg)`,
@@ -269,20 +277,44 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             <circle r={4.5} fill="oklch(0.25 0.01 260)" stroke="oklch(0.85 0.01 260)" strokeWidth={1.5} />
           </g>
 
+          {tilt >= 0.5 && (
+            <g>
+              <line
+                x1={PIVOT.x}
+                y1={PIVOT.y}
+                x2={PIVOT.x + (towardEast ? 64 : -64)}
+                y2={PIVOT.y}
+                stroke="oklch(0.55 0.19 35 / 0.8)"
+                strokeWidth={1.5}
+                strokeDasharray="3 3"
+              />
+              <path
+                d={describeTiltArc(tilt, towardEast)}
+                fill="none"
+                stroke="oklch(0.58 0.2 35)"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+              />
+            </g>
+          )}
+
           <g className="font-mono" fontSize={10}>
-            <text x={PIVOT.x + (towardEast ? 30 : -30)} y={PIVOT.y + 42} textAnchor={towardEast ? 'start' : 'end'} className="fill-foreground">
-              {`β = ${tilt.toFixed(1)}°`}
-            </text>
-            <text x={12} y={20} className="fill-foreground" fontWeight={600}>
+            <g transform={`translate(${PIVOT.x + (towardEast ? 67 : -67)} ${PIVOT.y + 34})`}>
+              <rect x={-34} y={-11} width={68} height={18} rx={4} fill="oklch(0.2 0.03 260 / 0.88)" />
+              <text x={0} y={2} textAnchor="middle" fill="oklch(0.96 0.02 85)" fontWeight={600}>
+                {`β = ${tilt.toFixed(1)}°`}
+              </text>
+            </g>
+            <text x={12} y={20} fill={day ? 'oklch(0.22 0.03 55)' : 'oklch(0.92 0.02 80)'} fontWeight={600}>
               {'12 V / 10 W Mono-Si · SG90 / MG996R · PWM D9'}
             </text>
-            <text x={12} y={34} fill="oklch(0.4 0.03 60)">
+            <text x={12} y={34} fill={day ? 'oklch(0.35 0.03 60)' : 'oklch(0.78 0.02 80)'}>
               {day ? `α ${position.elevation.toFixed(1)}° · γ ${position.azimuth.toFixed(0)}° ${compassDirection(position.azimuth)}` : 'Sun below horizon'}
             </text>
-            <text x={W - 12} y={20} textAnchor="end" className="fill-foreground">
+            <text x={W - 12} y={20} textAnchor="end" fill={day ? 'oklch(0.22 0.03 55)' : 'oklch(0.92 0.02 80)'}>
               {`clouds ${Math.round(clouds * 100)}%`}
             </text>
-            <text x={W - 12} y={34} textAnchor="end" fill={grime > 0.25 ? 'oklch(0.5 0.18 30)' : 'oklch(0.4 0.03 60)'}>
+            <text x={W - 12} y={34} textAnchor="end" fill={grime > 0.25 ? 'oklch(0.5 0.18 30)' : (day ? 'oklch(0.35 0.03 60)' : 'oklch(0.78 0.02 80)')}>
               {`dust ${Math.round(grime * 100)}%`}
             </text>
           </g>
@@ -308,7 +340,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
 
 /** Arc between the horizontal reference and the raised edge of the panel. */
 function describeTiltArc(tilt: number, towardEast: boolean) {
-  const r = 38
+  const r = 52
   const side = towardEast ? 1 : -1
   const start = { x: PIVOT.x + side * r, y: PIVOT.y }
   if (tilt < 0.5) return `M ${start.x} ${start.y} L ${start.x} ${start.y}`
