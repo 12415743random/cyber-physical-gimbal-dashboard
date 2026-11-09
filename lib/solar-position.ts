@@ -160,6 +160,12 @@ export function getSolarPosition(utc: Date, { latitude, longitude }: Location): 
   }
 }
 
+export function estimateUtcOffset(latitude: number, longitude: number): number {
+  if (latitude >= 26 && latitude <= 30.5 && longitude >= 80 && longitude <= 88.2) return 5.75
+  if (latitude >= 5.5 && latitude <= 37.5 && longitude >= 68 && longitude <= 97.5) return 5.5
+  return Math.min(14, Math.max(-12, Math.round(longitude / 15)))
+}
+
 /** Converts a local wall-clock time at the given UTC offset into a UTC instant. */
 export function localToUtc(
   year: number,
@@ -169,7 +175,7 @@ export function localToUtc(
   minute: number,
   utcOffset: number,
 ): Date {
-  return new Date(Date.UTC(year, monthIndex, day, hour, minute) - utcOffset * MS_PER_HOUR)
+  return new Date(Date.UTC(year, monthIndex, day) + (hour * 60 + minute - utcOffset * 60) * 60_000)
 }
 
 /** Sunrise, sunset and solar noon for a local calendar day (times in local minutes). */
@@ -189,8 +195,8 @@ export function getSunEvents(
   const solarNoon = 720 - 4 * location.longitude - eqTime + offsetMinutes
   const cosHa =
     Math.cos(SUNRISE_ZENITH * DEG) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl)
-  const rawMaxElevation = 90 - Math.abs(location.latitude - decl * RAD)
-  const maxElevation = rawMaxElevation + refractionCorrection(rawMaxElevation)
+  const solarNoonUtc = localToUtc(year, monthIndex, day, 0, solarNoon, location.utcOffset)
+  const maxElevation = getSolarPosition(solarNoonUtc, location).elevation
 
   if (cosHa > 1) {
     return { sunrise: null, sunset: null, solarNoon, daylightMinutes: 0, maxElevation }

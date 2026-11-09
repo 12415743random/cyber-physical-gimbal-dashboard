@@ -53,17 +53,19 @@ export interface SimulationInputs {
 
 const PANEL_VOC = 21.6
 const LUMINOUS_EFFICACY = 110
-const SERVO_SLEW_DEG_PER_TICK = 6
+const SERVO_SLEW_DEG_PER_TICK = 25
 
 /** Clean-panel terminal voltage for a given plane-of-array irradiance (W/m²). */
 export function panelVoltage(poa: number) {
-  if (poa < 2) return 0
-  return Math.min(VOLTAGE_RANGE[1], Math.max(0, PANEL_VOC * (1 + 0.045 * Math.log(poa / 1000))))
+  if (poa <= 0) return 0
+  const ramp = Math.min(1, poa / 50)
+  const raw = PANEL_VOC * (1 + 0.045 * Math.log(Math.max(poa, 1) / 1000))
+  return Math.min(VOLTAGE_RANGE[1], Math.max(0, raw * ramp))
 }
 
 /**
  * Emulates a 12 V-nominal PV module (Voc 21.6 V, logarithmic irradiance response),
- * a BH1750-style lux sensor (~110 lm/W daylight efficacy) and a hobby servo with limited slew rate.
+ * a GL5528 LDR lux sensor (~110 lm/W daylight efficacy) and a hobby servo with limited slew rate.
  */
 export function simulateTelemetry(
   inputs: SimulationInputs,

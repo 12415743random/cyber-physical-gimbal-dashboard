@@ -62,8 +62,13 @@ void loop() {
   }
 
   // 0-25V divider: R1 = 30k, R2 = 7.5k
-  float voltage = analogRead(A0) * (5.0 / 1023.0) * ((30.0 + 7.5) / 7.5);
-  float lux = map(analogRead(A1), 0, 1023, 1, 100000);
+  #if defined(ESP32)
+  const float ADC_MAX = 4095.0, V_REF = 3.3;
+  #else
+  const float ADC_MAX = 1023.0, V_REF = 5.0;
+  #endif
+  float voltage = (analogRead(A0) / ADC_MAX) * V_REF * ((30.0 + 7.5) / 7.5);
+  float lux = map(analogRead(A1), 0, (long)ADC_MAX, 1, 100000);
 
   Serial.print("{\\"voltage\\":");  Serial.print(voltage, 2);
   Serial.print(",\\"lux\\":");      Serial.print(lux, 0);

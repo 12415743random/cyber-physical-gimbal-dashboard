@@ -91,19 +91,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
             {children}
+            <footer className="mt-auto rounded-xl border bg-card px-4 py-3 text-xs leading-relaxed text-muted-foreground shadow-2xs">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <p>
+                  NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}
+                  <a href="https://open-meteo.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline underline-offset-2">
+                    Open-Meteo
+                  </a>{' '}
+                  (CC BY 4.0)
+                </p>
+                <p className="font-mono font-medium text-foreground">DSCE · CSE-F · G7 · 2026–27</p>
+              </div>
+            </footer>
           </main>
-          <footer className="border-t px-4 py-5 text-xs leading-relaxed text-muted-foreground md:px-6">
-            <div className="mx-auto flex max-w-7xl flex-col gap-1 md:flex-row md:justify-between">
-              <p>
-                NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}
-                <a href="https://open-meteo.com" target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                  Open-Meteo
-                </a>{' '}
-                (CC BY 4.0)
-              </p>
-              <p className="font-mono">DSCE · CSE-F · G7 · 2026–27</p>
-            </div>
-          </footer>
         </div>
       </div>
     </div>

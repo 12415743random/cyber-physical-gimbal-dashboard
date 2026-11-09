@@ -1,12 +1,13 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { MapPin, RotateCcw, Radio } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { Location } from '@/lib/solar-position'
+import { estimateUtcOffset } from '@/lib/solar-position'
 import type { LocalDateTime } from '@/lib/dashboard-types'
 
 interface LocationControlsProps {
@@ -59,7 +60,7 @@ export function LocationControls({
             min={-90}
             max={90}
             step={0.0001}
-            onCommit={(latitude) => onLocationChange({ ...location, latitude })}
+            onCommit={(latitude) => onLocationChange({ ...location, latitude, utcOffset: estimateUtcOffset(latitude, location.longitude) })}
           />
           <NumberField
             label="Longitude (°)"
@@ -67,7 +68,7 @@ export function LocationControls({
             min={-180}
             max={180}
             step={0.0001}
-            onCommit={(longitude) => onLocationChange({ ...location, longitude })}
+            onCommit={(longitude) => onLocationChange({ ...location, longitude, utcOffset: estimateUtcOffset(location.latitude, longitude) })}
           />
           <NumberField
             label="UTC offset (h)"
@@ -124,6 +125,10 @@ function NumberField({ label, value, min, max, step, onCommit }: NumberFieldProp
   const [draft, setDraft] = useState(String(value))
   const parsed = Number(draft)
   const isValid = draft.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
+
+  useEffect(() => {
+    setDraft((prev) => (prev.trim() !== '' && Number(prev) === value ? prev : String(value)))
+  }, [value])
 
   return (
     <div className="flex flex-col gap-2">

@@ -54,13 +54,15 @@ function SectionCard({
   icon: Icon,
   title,
   children,
+  className,
 }: {
   icon: typeof BookOpen
   title: string
   children: ReactNode
+  className?: string
 }) {
   return (
-    <Card className="h-full">
+    <Card className={className}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Icon className="size-4 text-primary" aria-hidden="true" />
@@ -145,7 +147,7 @@ export function TeamView() {
       </ul>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <SectionCard icon={GraduationCap} title="Introduction">
+        <SectionCard icon={GraduationCap} title="Introduction" className="h-full">
           <p>
             Solar photovoltaic output depends on how directly sunlight strikes the panel and how clean its surface is.
             Most rooftop and rural installations use a fixed tilt and are cleaned on guesswork, so energy is silently
@@ -154,14 +156,14 @@ export function TeamView() {
             automatically.
           </p>
         </SectionCard>
-        <SectionCard icon={Target} title="Project Problem Statement">
+        <SectionCard icon={Target} title="Project Problem Statement" className="h-full">
           <p>
             Rooftop and rural solar installations suffer 25% to 35% power degradation due to particulate dust deposition
             (soiling) and static tilt angles. Expensive thermal imaging drones or monthly inverter bills fail to isolate
             whether the loss comes from dirt, misalignment or simply low light.
           </p>
         </SectionCard>
-        <SectionCard icon={Lightbulb} title="Proposed Solution">
+        <SectionCard icon={Lightbulb} title="Proposed Solution" className="h-full">
           <p>
             An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
             forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
@@ -169,7 +171,7 @@ export function TeamView() {
             soiling and dispatch Blynk/IFTTT mobile alerts.
           </p>
         </SectionCard>
-        <SectionCard icon={Wrench} title="Platform Used for Implementation">
+        <SectionCard icon={Wrench} title="Platform Used for Implementation" className="h-full">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
               <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Hardware</p>

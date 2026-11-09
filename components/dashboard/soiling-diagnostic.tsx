@@ -102,18 +102,15 @@ export function SoilingDiagnostic({
     [telemetry, expectedVoltage, recommendedAngle],
   )
 
-  const [soilingSince, setSoilingSince] = useState<number | null>(null)
-  const [nowTick, setNowTick] = useState(0)
+  const [soilingConfirmed, setSoilingConfirmed] = useState(() => raw.case === 'soiling')
   useEffect(() => {
     if (raw.case !== 'soiling') {
-      setSoilingSince(null)
+      setSoilingConfirmed(false)
       return
     }
-    setSoilingSince((prev) => prev ?? Date.now())
-    setNowTick(Date.now())
-  }, [raw])
-
-  const soilingConfirmed = soilingSince !== null && nowTick - soilingSince >= SOILING_CONFIRM_MS
+    const id = window.setTimeout(() => setSoilingConfirmed(true), SOILING_CONFIRM_MS)
+    return () => window.clearTimeout(id)
+  }, [raw.case])
   const result: DiagnosticResult =
     raw.case === 'soiling' && !soilingConfirmed
       ? { ...raw, case: 'inconclusive', title: 'Verifying voltage deficit…', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
