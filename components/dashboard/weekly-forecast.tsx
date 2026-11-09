@@ -95,7 +95,7 @@ export function WeeklyForecast({ latitude, longitude }: { latitude: number; long
         <div className="flex flex-col gap-1">
           <CardTitle>7-Day Solar Radiation Outlook</CardTitle>
           <CardDescription>
-            Open-Meteo hourly forecast for <span className="font-mono">{latitude.toFixed(3)}°N, {longitude.toFixed(3)}°E</span>,
+            Open-Meteo hourly forecast for <span className="font-mono">{Math.abs(latitude).toFixed(3)}°{latitude >= 0 ? 'N' : 'S'}, {Math.abs(longitude).toFixed(3)}°{longitude >= 0 ? 'E' : 'W'}</span>,
             rolled up per day. Regime is the most frequent daylight classification.
           </CardDescription>
         </div>

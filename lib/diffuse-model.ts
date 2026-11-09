@@ -144,15 +144,25 @@ export interface OpenMeteoResponse {
 }
 
 export function buildOpenMeteoUrl(latitude: number, longitude: number, date: string, utcOffset: number) {
+  // Route dates older than 5 days to the archive API; otherwise use the forecast API.
+  const dateMs = new Date(`${date}T00:00:00Z`).getTime()
+  const cutoffMs = Date.now() - 5 * 24 * 60 * 60 * 1000
+  const baseUrl =
+    dateMs < cutoffMs
+      ? 'https://archive-api.open-meteo.com/v1/archive'
+      : 'https://api.open-meteo.com/v1/forecast'
+
+  // Always request GMT so timestamps are UTC hours 0–23 regardless of location.
+  // We shift them into local time ourselves using utcOffset in toHourlySamples().
   const params = new URLSearchParams({
     latitude: latitude.toFixed(4),
     longitude: longitude.toFixed(4),
     hourly: 'cloud_cover,direct_normal_irradiance,diffuse_radiation',
-    timezone: utcOffset === 5.5 ? 'Asia/Kolkata' : 'auto',
+    timezone: 'GMT',
     start_date: date,
     end_date: date,
   })
-  return `https://api.open-meteo.com/v1/forecast?${params.toString()}`
+  return `${baseUrl}?${params.toString()}`
 }
 
 export async function fetchOpenMeteo(url: string): Promise<OpenMeteoResponse> {
@@ -162,26 +172,35 @@ export async function fetchOpenMeteo(url: string): Promise<OpenMeteoResponse> {
   return body
 }
 
-/** Converts the API payload into 24 hourly samples indexed by local hour (0–23). */
-export function toHourlySamples(data: OpenMeteoResponse): IrradianceSample[] {
+/** Converts the API payload into 25 hourly samples (indices 0–24) in local time.
+ *  Open-Meteo is requested with timezone=GMT so timestamps are UTC hours 0–23.
+ *  We shift each timestamp by utcOffset to map it to the correct local hour slot.
+ *  Index 24 is a copy of index 0 of the following day (wrapped midnight) so that
+ *  linear interpolation between 23:00 and 23:59 does not flatline.
+ */
+export function toHourlySamples(data: OpenMeteoResponse, utcOffset = 0): IrradianceSample[] {
   const { time, cloud_cover, direct_normal_irradiance, diffuse_radiation } = data.hourly
-  const samples: IrradianceSample[] = Array.from({ length: 24 }, () => ({ cloudCover: 0, dni: 0, dhi: 0 }))
+  const samples: IrradianceSample[] = Array.from({ length: 25 }, () => ({ cloudCover: 0, dni: 0, dhi: 0 }))
   time.forEach((stamp, i) => {
-    const hour = Number(stamp.slice(11, 13))
-    if (Number.isNaN(hour) || hour > 23) return
-    samples[hour] = {
+    const utcHour = Number(stamp.slice(11, 13))
+    if (Number.isNaN(utcHour)) return
+    // Shift UTC hour by utcOffset; wrap into 0–23 local range.
+    const localHour = ((Math.round(utcHour + utcOffset) % 24) + 24) % 24
+    samples[localHour] = {
       cloudCover: cloud_cover[i] ?? 0,
       dni: direct_normal_irradiance[i] ?? 0,
       dhi: diffuse_radiation[i] ?? 0,
     }
   })
+  // Index 24: wrap midnight so the 23:xx interpolation has a valid upper bound.
+  samples[24] = { ...samples[0] }
   return samples
 }
 
 /** Linear interpolation between hourly samples for a fractional local hour. */
 export function sampleAt(samples: IrradianceSample[], hour: number): IrradianceSample {
-  const h0 = clamp(Math.floor(hour), 0, 23)
-  const h1 = Math.min(23, h0 + 1)
+  const h0 = clamp(Math.floor(hour), 0, samples.length - 1)
+  const h1 = Math.min(samples.length - 1, h0 + 1)
   const t = clamp(hour - h0, 0, 1)
   const a = samples[h0]
   const b = samples[h1]

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Cpu, Eye, EyeOff, ExternalLink, Plug, PlugZap, Send, Trash2, Unplug } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -36,6 +36,8 @@ export { STATUS_META }
 export function HardwarePanel() {
   const { simulated, setSimulated, autoSync, setAutoSync, link, canSend, targetAngle } = useSolar()
   const { status, telemetry, sendTilt } = link
+  const simHardwareId = useId()
+  const autoSyncId = useId()
 
   const servoError =
     telemetry.servoAngle !== null && link.lastCommand !== null ? telemetry.servoAngle - link.lastCommand : null
@@ -94,7 +96,7 @@ export function HardwarePanel() {
             )}
           </div>
           <SwitchRow
-            id="sim-hardware"
+            id={simHardwareId}
             label="Simulated Hardware Mode"
             checked={simulated}
             onCheckedChange={setSimulated}
@@ -165,7 +167,7 @@ export function HardwarePanel() {
                 {targetAngle === null ? 'Send tilt' : `Send TILT:${targetAngle}`}
               </Button>
               <SwitchRow
-                id="auto-sync"
+                id={autoSyncId}
                 label="Auto-sync servo"
                 description="Sends on every model change (≤ 1 per 2 s)"
                 checked={autoSync}
@@ -266,6 +268,7 @@ function SerialMonitor({
 }) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
+  const monitorId = useId()
 
   useEffect(() => {
     try {
@@ -312,7 +315,7 @@ function SerialMonitor({
             size="sm"
             onClick={toggleVisible}
             aria-pressed={!visible}
-            aria-controls="serial-monitor-output"
+            aria-controls={monitorId}
           >
             {visible ? (
               <EyeOff data-icon="inline-start" aria-hidden="true" />
@@ -325,7 +328,7 @@ function SerialMonitor({
       </div>
       {visible ? (
       <div
-        id="serial-monitor-output"
+        id={monitorId}
         ref={scrollRef}
         className="h-40 overflow-y-auto rounded-lg border bg-muted/40 p-3 font-mono text-xs leading-relaxed"
         role="log"
@@ -352,7 +355,7 @@ function SerialMonitor({
         )}
       </div>
       ) : (
-        <p id="serial-monitor-output" className="rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
+        <p id={monitorId} className="rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
           Serial monitor hidden. Telemetry is still being received and logged.
         </p>
       )}

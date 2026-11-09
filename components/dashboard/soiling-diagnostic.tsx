@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   CheckCircle2,
@@ -120,6 +120,10 @@ export function SoilingDiagnostic({
       : raw
 
   const [autoGimbal, setAutoGimbal] = useState(true)
+  const autoGimbalId = useId()
+  const simSoilingId = useId()
+  const webhookUrlId = useId()
+  const autoAlertId = useId()
   const lastAutoTiltRef = useRef(0)
   useEffect(() => {
     if (!autoGimbal || !canTilt || result.case !== 'misaligned' || recommendedAngle === null) return
@@ -299,19 +303,19 @@ export function SoilingDiagnostic({
               })}
             </ol>
             <ToggleRow
-              id="auto-gimbal"
+              id={autoGimbalId}
               label="Auto-tilt gimbal on misalignment"
               checked={autoGimbal}
               onCheckedChange={setAutoGimbal}
             />
             {simulated && (
               <div className="flex flex-col gap-2 border-t pt-3">
-                <label htmlFor="sim-soiling" className="flex items-center justify-between text-sm font-medium">
+                <label htmlFor={simSoilingId} className="flex items-center justify-between text-sm font-medium">
                   Simulated dust soiling
                   <span className="font-mono text-xs text-muted-foreground">{simulatedSoiling}% V loss</span>
                 </label>
                 <input
-                  id="sim-soiling"
+                  id={simSoilingId}
                   type="range"
                   min={0}
                   max={60}
@@ -336,11 +340,11 @@ export function SoilingDiagnostic({
                 saveUrl()
               }}
             >
-              <label htmlFor="webhook-url" className="sr-only">
+              <label htmlFor={webhookUrlId} className="sr-only">
                 Webhook URL
               </label>
               <Input
-                id="webhook-url"
+                id={webhookUrlId}
                 type="url"
                 inputMode="url"
                 placeholder="https://maker.ifttt.com/trigger/panel_dirty/json/with/key/…"
@@ -357,7 +361,7 @@ export function SoilingDiagnostic({
               is confirmed. At most one automatic alert per 10 minutes. The URL is stored only in this browser.
             </p>
             <ToggleRow
-              id="auto-alert"
+              id={autoAlertId}
               label="Auto-send on soiling alert"
               checked={autoAlert}
               onCheckedChange={setAutoAlert}

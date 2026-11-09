@@ -11,10 +11,14 @@ import { STATUS_META } from '@/components/dashboard/hardware-panel'
 
 export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
   const pathname = usePathname()
-  const { override, localDateTime, derived, link, diagnostic } = useSolar()
+  const { override, localDateTime, derived, link, diagnostic, location } = useSolar()
   const current = NAV_ITEMS.find((i) => (i.href === '/' ? pathname === '/' : pathname.startsWith(i.href)))
   const isLive = override === null
   const linkMeta = STATUS_META[link.status]
+  const tzLabel =
+    location.utcOffset === 5.5
+      ? 'IST'
+      : `UTC${location.utcOffset >= 0 ? '+' : ''}${location.utcOffset}`
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-xl">
@@ -33,7 +37,7 @@ export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
         <dl className="hidden items-center divide-x rounded-md border font-mono text-[11px] tabular-nums md:flex">
           <Stat label="Clock">
             <span className={cn('mr-1.5 inline-block size-1.5 rounded-full', isLive ? 'bg-chart-3 motion-safe:animate-pulse' : 'bg-muted-foreground')} aria-hidden="true" />
-            {localDateTime?.time ?? '--:--'} {isLive ? 'IST' : 'SIM'}
+            {localDateTime?.time ?? '--:--'} {isLive ? tzLabel : 'SIM'}
           </Stat>
           <Stat label="Elev">{derived ? `${derived.position.elevation.toFixed(1)}°` : '—'}</Stat>
           <Stat label="Sky">{derived?.decision ? REGIME_LABEL[derived.decision.regime] : '—'}</Stat>

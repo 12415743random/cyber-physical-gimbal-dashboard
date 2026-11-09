@@ -24,10 +24,17 @@ interface PanelDiagramProps {
 const DEG = Math.PI / 180
 
 function sunOnArc(position: SolarPosition) {
-  const el = Math.max(position.elevation, -6)
-  const morning = position.azimuth < 180
-  const theta = (morning ? el : 180 - el) * DEG
-  return { x: ARC.cx - ARC.rx * Math.cos(theta), y: GROUND_Y - ARC.ry * Math.sin(theta), morning }
+  // Map hourAngle continuously from [-90°, +90°] → theta [0°, 180°] across the sky arc.
+  // This prevents the 220 px teleport that occurred when azimuth crossed 180°.
+  const ha = Math.max(-90, Math.min(90, position.hourAngle))
+  const theta = ((ha + 90) / 180) * Math.PI // 0 (east) → π (west)
+  const sinEl = Math.sin(Math.max(0, position.elevation) * DEG)
+  const x = ARC.cx - ARC.rx * Math.cos(theta)
+  // Vertical height scaled continuously by sin(max(0, elevation)) so the sun
+  // rides smoothly along the arc and touches the horizon at sunrise/sunset.
+  const y = GROUND_Y - ARC.ry * sinEl
+  const morning = position.hourAngle < 0
+  return { x, y, morning }
 }
 
 function Cloud({ x, y, scale, opacity, drift }: { x: number; y: number; scale: number; opacity: number; drift: number }) {
@@ -60,7 +67,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
   const rotation = towardEast ? -tilt : tilt
   const clouds = Math.min(100, Math.max(0, cloudCover ?? 0)) / 100
   const grime = Math.min(100, Math.max(0, soiling)) / 100
-  const incidence = day ? Math.abs(position.zenith - tilt) : null
+  const incidence = day ? Math.abs((90 - position.elevation) - tilt) : null
   const beamOpacity = day ? Math.max(0.12, 1 - clouds * 0.85) : 0
 
   const speckles = Array.from({ length: 34 }, (_, i) => ({

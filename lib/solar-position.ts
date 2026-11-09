@@ -189,7 +189,8 @@ export function getSunEvents(
   const solarNoon = 720 - 4 * location.longitude - eqTime + offsetMinutes
   const cosHa =
     Math.cos(SUNRISE_ZENITH * DEG) / (Math.cos(lat) * Math.cos(decl)) - Math.tan(lat) * Math.tan(decl)
-  const maxElevation = 90 - Math.abs(location.latitude - decl * RAD)
+  const rawMaxElevation = 90 - Math.abs(location.latitude - decl * RAD)
+  const maxElevation = rawMaxElevation + refractionCorrection(rawMaxElevation)
 
   if (cosHa > 1) {
     return { sunrise: null, sunset: null, solarNoon, daylightMinutes: 0, maxElevation }
@@ -215,7 +216,7 @@ export function getHourlySeries(
     const position = getSolarPosition(localToUtc(year, monthIndex, day, hour, 0, location.utcOffset), location)
     return {
       hour,
-      label: `${String(hour % 24).padStart(2, '0')}:00`,
+      label: hour === 24 ? '24:00' : `${String(hour % 24).padStart(2, '0')}:00`,
       elevation: round(position.elevation, 2),
       optimalTilt: position.optimalTilt === null ? null : round(position.optimalTilt, 2),
       azimuth: round(position.azimuth, 2),

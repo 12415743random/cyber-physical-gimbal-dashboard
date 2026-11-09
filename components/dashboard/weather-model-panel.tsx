@@ -1,6 +1,7 @@
 'use client'
 
 import { CloudSun, CloudyIcon, Radio, RefreshCw, SlidersHorizontal, Sun } from 'lucide-react'
+import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
@@ -56,6 +57,7 @@ export function WeatherModelPanel({
   onRetry,
 }: WeatherModelPanelProps) {
   const isSimulation = mode === 'simulation'
+  const cloudSliderId = useId()
   const gain =
     decision && decision.poaClearSkyTilt > 0
       ? ((decision.poaRecommended - decision.poaClearSkyTilt) / decision.poaClearSkyTilt) * 100
@@ -85,7 +87,7 @@ export function WeatherModelPanel({
         <div className="flex flex-col gap-4 lg:col-span-2">
           <div className="flex flex-col gap-3 rounded-lg border bg-muted/40 p-4">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="cloud-slider" className="text-sm font-medium">
+              <label htmlFor={cloudSliderId} className="text-sm font-medium">
                 Weather Simulation · Cloud cover
               </label>
               <span className="font-mono text-sm font-semibold tabular-nums">
@@ -93,7 +95,7 @@ export function WeatherModelPanel({
               </span>
             </div>
             <input
-              id="cloud-slider"
+              id={cloudSliderId}
               type="range"
               min={0}
               max={100}

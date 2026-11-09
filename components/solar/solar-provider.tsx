@@ -188,7 +188,10 @@ function useSolarState() {
     refreshInterval: 15 * 60_000,
     shouldRetryOnError: false,
   })
-  const liveSamples = useMemo(() => (weather.data ? toHourlySamples(weather.data) : null), [weather.data])
+  const liveSamples = useMemo(
+    () => (weather.data ? toHourlySamples(weather.data, location.utcOffset) : null),
+    [weather.data, location.utcOffset],
+  )
   const isSimulation = weatherMode === 'simulation'
 
   const derived = useMemo(() => {
@@ -200,28 +203,32 @@ function useSolarState() {
     const currentHour = hour + minute / 60
     const series = getHourlySeries(year, monthIndex, day, location)
 
-    const sampleForHour = (point: HourlyPoint): IrradianceSample | null => {
+    const sampleForHour = (point: HourlyPoint): IrradianceSample => {
       if (isSimulation) return simulateIrradiance(point.elevation, simulatedCloud)
-      return liveSamples ? liveSamples[Math.min(23, Math.floor(point.hour))] : null
+      // Fall back to simulated irradiance when live data is unavailable (e.g. future
+      // solstice date, archive miss, or network error) so servo angles never go null.
+      return liveSamples
+        ? liveSamples[Math.min(liveSamples.length - 1, Math.floor(point.hour))]
+        : simulateIrradiance(point.elevation, simulatedCloud)
     }
 
     const adaptive: AdaptivePoint[] = series.map((point) => {
-      const sample = sampleForHour(point) ?? { cloudCover: 0, dni: 0, dhi: 0 }
+      const sample = sampleForHour(point)
       const decision = recommendServo(sample, point.elevation, point.optimalTilt)
       return {
         ...point,
         ...sample,
         regime: decision.regime,
-        servoAngle: decision.regime === 'stowed' || (!isSimulation && !liveSamples) ? null : decision.servoAngle,
+        servoAngle: decision.regime === 'stowed' ? null : decision.servoAngle,
       }
     })
 
-    const currentSample: IrradianceSample | null = isSimulation
+    const currentSample: IrradianceSample = isSimulation
       ? simulateIrradiance(position.elevation, simulatedCloud)
       : liveSamples
         ? sampleAt(liveSamples, currentHour)
-        : null
-    const decision = currentSample ? recommendServo(currentSample, position.elevation, position.optimalTilt) : null
+        : simulateIrradiance(position.elevation, simulatedCloud)
+    const decision = recommendServo(currentSample, position.elevation, position.optimalTilt)
     const expectedClearSkyPoa = planeOfArrayIrradiance(
       decision?.servoAngle ?? position.optimalTilt ?? 0,
       position.elevation,

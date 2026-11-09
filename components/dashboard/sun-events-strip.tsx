@@ -2,8 +2,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { formatLocalMinutes, type SolarPosition, type SunEvents } from '@/lib/solar-position'
 
 export function SunEventsStrip({ events, position }: { events: SunEvents; position: SolarPosition }) {
-  const daylightHours = Math.floor(events.daylightMinutes / 60)
-  const daylightMinutes = Math.round(events.daylightMinutes % 60)
+  const totalMinutes = Math.round(events.daylightMinutes)
+  const daylightHours = Math.floor(totalMinutes / 60)
+  const daylightMinutes = totalMinutes % 60
 
   const items = [
     { label: 'Sunrise', value: formatLocalMinutes(events.sunrise) },
