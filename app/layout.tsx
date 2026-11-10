@@ -86,6 +86,8 @@ const jsonLd = {
       operatingSystem: 'Web',
       description:
         'Cyber-physical solar optimization platform combining NOAA solar position, diffuse sky view-factor tilt modelling, soiling diagnostics and Web Serial servo control.',
+      url: siteUrl,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
       author: authorNames.map((name) => ({ '@type': 'Person', name, affiliation: institution })),
       creator: institution,
     },
@@ -93,6 +95,8 @@ const jsonLd = {
       '@type': 'ScholarlyArticle',
       headline: 'Solar-Step: Edge-Intelligent Solar Step Angle and Efficiency Optimizer',
       inLanguage: 'en-IN',
+      url: siteUrl,
+      datePublished: '2026-09-01',
       author: authorNames.map((name) => ({ '@type': 'Person', name, affiliation: institution })),
       contributor: { '@type': 'Person', name: 'Dr. Anupama Girish', jobTitle: 'Project Guide', affiliation: institution },
       publisher: institution,
