@@ -254,6 +254,12 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
   }, [simulated, ready, appendLog, applyTelemetry, teardownPort])
 
   useEffect(() => {
+    if (!simulated || !ready || portRef.current || telemetryRef.current.servoAngle === null) return
+    const next = simulateTelemetry(simInputsRef.current, telemetryRef.current.servoAngle, telemetryRef.current)
+    applyTelemetry(next)
+  }, [simulated, ready, simulationInputs.soiling, applyTelemetry])
+
+  useEffect(() => {
     return () => {
       void teardownPort()
     }

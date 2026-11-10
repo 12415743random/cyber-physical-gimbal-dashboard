@@ -30,6 +30,8 @@ export function StudioView() {
     simulatedSoiling,
     diagnostic,
     expectedVoltage,
+    goLive,
+    isSimulation,
   } = useSolar()
   const { telemetry } = link
 
@@ -58,8 +60,8 @@ export function StudioView() {
         onLocationChange={setLocation}
         localDateTime={localDateTime}
         onDateTimeChange={setOverride}
-        isLive={override === null}
-        onGoLive={() => setOverride(null)}
+        isLive={override === null && !isSimulation && simulatedSoiling === 0}
+        onGoLive={goLive}
         onReset={reset}
       />
 

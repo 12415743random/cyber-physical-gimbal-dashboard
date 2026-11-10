@@ -137,6 +137,8 @@ function useSolarState() {
   const [history, setHistory] = useState<TelemetryRecord[]>([])
   const [alerts, setAlerts] = useState<AlertEntry[]>([])
   const alertIdRef = useRef(0)
+  const activeScenarioRef = useRef<ScenarioId | null>(null)
+  activeScenarioRef.current = activeScenario
 
   useEffect(() => {
     setNow(new Date())
@@ -145,6 +147,10 @@ function useSolarState() {
   }, [])
 
   const leaveScenario = useCallback(() => {
+    if (activeScenarioRef.current !== null) {
+      activeScenarioRef.current = null
+      setSimulatedSoilingRaw(0)
+    }
     setActiveScenario(null)
     setLuxOverride(null)
   }, [])
@@ -167,6 +173,7 @@ function useSolarState() {
   const setWeatherMode = useCallback(
     (mode: WeatherMode) => {
       leaveScenario()
+      if (mode === 'live') setSimulatedSoilingRaw(0)
       setWeatherModeRaw(mode)
     },
     [leaveScenario],
@@ -378,6 +385,7 @@ function useSolarState() {
       if (status !== 'connected') setSimulated(true)
       setAutoSync(true)
       setActiveScenario(id)
+      activeScenarioRef.current = id
       setControlsKey((key) => key + 1)
       // Immediately snap servo to the scenario's recommended angle
       const [year, monthIndex, day] = today.split('-').map(Number)
@@ -395,6 +403,13 @@ function useSolarState() {
       })    },
     [now, location, status, sendTilt],
   )
+
+  const goLive = useCallback(() => {
+    leaveScenario()
+    setOverrideRaw(null)
+    setWeatherModeRaw('live')
+    setSimulatedSoilingRaw(0)
+  }, [leaveScenario])
 
   const reset = useCallback(() => {
     setLocationRaw(DEFAULT_LOCATION)
@@ -448,6 +463,7 @@ function useSolarState() {
     recordAlert,
     activeScenario,
     applyScenario,
+    goLive,
     reset,
     isWeatherFallback,
     isDateOutOfForecastRange,
