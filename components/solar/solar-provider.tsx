@@ -258,10 +258,11 @@ function useSolarState() {
   const targetAngle = recommendedAngle === null ? 0 : clampServo(recommendedAngle)
 
   const simulationInputsRef = useRef<{ poa: number; ghi: number }>({ poa: 0, ghi: 0 })
+  const onHardwareConnected = useCallback(() => setSimulated(false), [])
   const link = useHardwareLink(simulated, {
     ...simulationInputsRef.current,
     soiling: simulated ? simulatedSoiling / 100 : 0,
-  })
+  }, { ready: derived !== null, onConnected: onHardwareConnected })
   const { status, telemetry, sendTilt } = link
 
   const actualPoa = derived
@@ -277,7 +278,6 @@ function useSolarState() {
   const expectedVoltage = panelVoltage(derived?.expectedClearSkyPoa ?? 0)
 
   const lastSyncRef = useRef<{ angle: number; at: number } | null>(null)
-  const lastAutoSyncRef = useRef(0)
   useEffect(() => {
     if (!autoSync || !canSend) return
     const last = lastSyncRef.current
@@ -370,7 +370,7 @@ function useSolarState() {
       setAutoSync(true)
       setActiveScenario(id)
       setControlsKey((key) => key + 1)
-      lastAutoSyncRef.current = Date.now()
+      lastSyncRef.current = { angle: scenServoAngle, at: Date.now() }
       // Immediately snap servo to the scenario's recommended angle
       const [year, monthIndex, day] = today.split('-').map(Number)
       const [scenHour, scenMinute] = scenario.time.split(':').map(Number)
@@ -382,6 +382,7 @@ function useSolarState() {
       void sendTilt(scenServoAngle, true, {
         poa: scenDecision.poaRecommended,
         ghi: scenario.lux !== null ? scenario.lux / LUMINOUS_EFFICACY : scenDecision.poaFlat,
+        soiling: scenario.soiling / 100,
       })    },
     [now, location, status, sendTilt],
   )
@@ -401,6 +402,9 @@ function useSolarState() {
     const next: AlertEntry = { ...entry, id: alertIdRef.current, at: Date.now() }
     setAlerts((prev) => [next, ...prev].slice(0, 50))
   }, [])
+
+  const isWeatherFallback = !isSimulation && !liveSamples && !weather.isLoading
+  const isDateOutOfForecastRange = !isSimulation && weatherUrl === null
 
   return {
     location,
@@ -436,6 +440,8 @@ function useSolarState() {
     activeScenario,
     applyScenario,
     reset,
+    isWeatherFallback,
+    isDateOutOfForecastRange,
   }
 }
 

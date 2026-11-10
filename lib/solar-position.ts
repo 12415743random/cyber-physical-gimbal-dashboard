@@ -161,12 +161,21 @@ export function getSolarPosition(utc: Date, { latitude, longitude }: Location): 
 }
 
 export function estimateUtcOffset(latitude: number, longitude: number): number {
-  if (latitude >= 26.4 && latitude <= 30.4 && longitude >= 80.1 && longitude <= 88.2 && (latitude - 26.4) + (longitude - 80.1) * 0.35 > 1.8) return 5.75
-  if (latitude >= 5.5 && latitude <= 37.5 && longitude >= 68 && longitude <= 97.5) return 5.5
+  // Nepal: narrow longitude band 80.1–88.05 within the Indian subcontinent latitude range
+  if (latitude >= 26.4 && latitude <= 30.4 && longitude >= 80.1 && longitude < 88.05 && (latitude - 26.4) + (longitude - 80.1) * 0.35 > 1.8) return 5.75
+  // Pakistan
+  if (latitude >= 23 && latitude <= 37.5 && longitude >= 60 && longitude < 68) return 5.0
+  // India (IST) — lat 5.5–37.5, lon 68–88.05
+  if (latitude >= 5.5 && latitude <= 37.5 && longitude >= 68 && longitude < 88.05) return 5.5
+  // Bangladesh / Bhutan
+  if (latitude >= 20.5 && latitude <= 29.5 && longitude >= 88.05 && longitude <= 92.7) return 6.0
+  // Myanmar
+  if (latitude >= 9.5 && latitude <= 28.5 && longitude > 92.7 && longitude <= 101.2) return 6.5
+  // Tibet / China (rest of South/East Asia above 68 E)
+  if (latitude >= 20 && latitude <= 55 && longitude > 101.2 && longitude <= 135) return 8.0
   return Math.min(14, Math.max(-12, Math.round(longitude / 15)))
 }
 
-/** Converts a local wall-clock time at the given UTC offset into a UTC instant. */
 export function localToUtc(
   year: number,
   monthIndex: number,
@@ -175,7 +184,11 @@ export function localToUtc(
   minute: number,
   utcOffset: number,
 ): Date {
-  return new Date(Date.UTC(year, monthIndex, day) + (hour * 60 + minute - utcOffset * 60) * 60_000)
+  // Use setUTCFullYear to avoid Date.UTC mapping 2-digit years to 1900+year.
+  const base = new Date(0)
+  base.setUTCFullYear(year, monthIndex, day)
+  base.setUTCHours(0, 0, 0, 0)
+  return new Date(base.getTime() + (hour * 60 + minute - utcOffset * 60) * 60_000)
 }
 
 /** Sunrise, sunset and solar noon for a local calendar day (times in local minutes). */

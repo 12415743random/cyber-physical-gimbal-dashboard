@@ -24,15 +24,19 @@ interface PanelDiagramProps {
 const DEG = Math.PI / 180
 
 function sunOnArc(position: SolarPosition) {
-  // Map hourAngle continuously from [-90°, +90°] → theta [0°, 180°] across the sky arc.
-  // This prevents the 220 px teleport that occurred when azimuth crossed 180°.
-  const ha = Math.max(-90, Math.min(90, position.hourAngle))
-  const theta = ((ha + 90) / 180) * Math.PI // 0 (east) → π (west)
+  // Map hourAngle continuously across the full [-180°, +180°] range so summer
+  // days where |ha| > 90° still show the sun smoothly on the arc rather than
+  // freezing at the east/west horizon points.
+  const ha = Math.max(-180, Math.min(180, position.hourAngle))
+  const theta = ((ha + 180) / 360) * Math.PI * 2 // 0 (midnight east) → 2π
+  // Restrict display arc to 0 → π (east → west overhead sweep)
+  const displayTheta = Math.max(0, Math.min(Math.PI, ((ha + 90) / 180) * Math.PI))
   const sinEl = Math.sin(Math.max(0, position.elevation) * DEG)
-  const x = ARC.cx - ARC.rx * Math.cos(theta)
+  const x = ARC.cx - ARC.rx * Math.cos(displayTheta)
   // Vertical height scaled continuously by sin(max(0, elevation)) so the sun
   // rides smoothly along the arc and touches the horizon at sunrise/sunset.
   const y = GROUND_Y - ARC.ry * sinEl
+  void theta // kept for future use
   const morning = position.hourAngle < 0
   return { x, y, morning }
 }
@@ -61,7 +65,7 @@ function Cloud({ x, y, scale, opacity, drift }: { x: number; y: number; scale: n
 
 export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling = 0, regime = null }: PanelDiagramProps) {
   const day = position.isDaylight
-  const tilt = day ? (servoAngle ?? position.optimalTilt ?? 0) : 0
+  const tilt = servoAngle ?? (day ? (position.optimalTilt ?? 0) : 0)
   const sun = sunOnArc(position)
   const towardEast = sun.morning
   const rotation = towardEast ? -tilt : tilt
@@ -292,7 +296,10 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
           </g>
 
           <g className="font-mono" fontSize={10}>
-            <g transform={`translate(${PIVOT.x + (towardEast ? 67 : -67)} ${PIVOT.y + 34})`}>
+            <g
+            style={{ transition: 'transform 700ms cubic-bezier(.2,.7,.2,1)' }}
+            transform={`translate(${PIVOT.x + (towardEast ? 67 : -67)} ${PIVOT.y + 34})`}
+          >
               <rect
                 x={-34}
                 y={-11}

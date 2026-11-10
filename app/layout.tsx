@@ -8,7 +8,16 @@ import './globals.css'
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://luminatau1.vercel.app')
+).replace(/\/$/, '')
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: '/' },
   title: {
     default: 'Solar-Step: Edge-Intelligent Angle & Efficiency Optimizer — DSCE CSE-F Group 7',
     template: '%s · Solar-Step — DSCE CSE-F Group 7',
@@ -43,6 +52,7 @@ export const metadata: Metadata = {
       'Cyber-physical solar optimization platform with NOAA sun vectors, diffuse sky view-factor tilt model, soiling diagnostics and Web Serial servo control.',
     type: 'website',
     locale: 'en_IN',
+    url: siteUrl,
   },
   twitter: {
     card: 'summary_large_image',

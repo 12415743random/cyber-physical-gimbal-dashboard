@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { MapPin, RotateCcw, Radio } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -83,11 +83,16 @@ export function LocationControls({
             <Input
               id={dateId}
               type="date"
+              min="1940-01-01"
+              max="2100-12-31"
               value={localDateTime?.date ?? ''}
-              onChange={(event) =>
-                event.target.value &&
-                onDateTimeChange({ date: event.target.value, time: localDateTime?.time ?? '12:00' })
-              }
+              onChange={(event) => {
+                const val = event.target.value
+                if (!val) return
+                const year = Number(val.slice(0, 4))
+                if (year < 1940 || year > 2100) return
+                onDateTimeChange({ date: val, time: localDateTime?.time ?? '12:00' })
+              }}
               className="font-mono"
             />
           </div>
@@ -125,10 +130,27 @@ function NumberField({ label, value, min, max, step, onCommit }: NumberFieldProp
   const [draft, setDraft] = useState(String(value))
   const parsed = Number(draft)
   const isValid = draft.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
+  const debounceRef = useRef<ReturnType<typeof window.setTimeout> | null>(null)
 
   useEffect(() => {
     setDraft((prev) => (prev.trim() !== '' && Number(prev) === value ? prev : String(value)))
   }, [value])
+
+  const scheduleCommit = (n: number) => {
+    if (debounceRef.current !== null) window.clearTimeout(debounceRef.current)
+    debounceRef.current = window.setTimeout(() => {
+      debounceRef.current = null
+      onCommit(n)
+    }, 350)
+  }
+
+  const flushCommit = () => {
+    if (debounceRef.current !== null) {
+      window.clearTimeout(debounceRef.current)
+      debounceRef.current = null
+      if (isValid) onCommit(parsed)
+    }
+  }
 
   return (
     <div className="flex flex-col gap-2">
@@ -147,8 +169,9 @@ function NumberField({ label, value, min, max, step, onCommit }: NumberFieldProp
           const next = event.target.value
           setDraft(next)
           const n = Number(next)
-          if (next.trim() !== '' && Number.isFinite(n) && n >= min && n <= max) onCommit(n)
+          if (next.trim() !== '' && Number.isFinite(n) && n >= min && n <= max) scheduleCommit(n)
         }}
+        onBlur={flushCommit}
         className="font-mono"
       />
       {!isValid && (

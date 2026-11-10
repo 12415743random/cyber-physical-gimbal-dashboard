@@ -57,6 +57,7 @@ export function prescriptiveAction(diagnosticCase: DiagnosticCase) {
 }
 
 const WEBHOOK_STORAGE_KEY = 'solar-dashboard:alert-webhook-url'
+const LAST_ALERT_SESSION_KEY = 'solar-step-last-alert-at'
 const SOILING_CONFIRM_MS = 3000
 const ALERT_COOLDOWN_MS = 10 * 60_000
 const GIMBAL_RETRY_MS = 5000
@@ -148,7 +149,15 @@ export function SoilingDiagnostic({
     try { return window.localStorage.getItem('solar-step-auto-alert') !== 'false' } catch { return true }
   })
   const [dispatch, setDispatch] = useState<DispatchState>({ state: 'idle' })
-  const lastAlertRef = useRef(0)
+  const lastAlertRef = useRef<number>(0)
+  useEffect(() => {
+    // Restore cooldown timestamp from sessionStorage so navigating away and back
+    // does not reset the 10-minute ALERT_COOLDOWN_MS and fire duplicate webhook alerts.
+    try {
+      const stored = Number(window.sessionStorage.getItem(LAST_ALERT_SESSION_KEY) ?? '0')
+      if (stored > 0) lastAlertRef.current = stored
+    } catch {}
+  }, [])
   const onDispatchedRef = useRef(onDispatched)
   useEffect(() => { onDispatchedRef.current = onDispatched })
   useEffect(() => {
@@ -175,7 +184,10 @@ export function SoilingDiagnostic({
     if (!webhookUrl) return
     const { result: r, telemetry: t, expectedVoltage: ev } = latestRef.current
     setDispatch({ state: 'sending' })
-    if (!test) lastAlertRef.current = Date.now()
+    if (!test) {
+      lastAlertRef.current = Date.now()
+      try { window.sessionStorage.setItem(LAST_ALERT_SESSION_KEY, String(lastAlertRef.current)) } catch {}
+    }
     try {
       const res = await fetch('/api/alert-webhook', {
         method: 'POST',
@@ -210,6 +222,7 @@ export function SoilingDiagnostic({
     if (!soilingConfirmed || !autoAlert || !webhookUrl) return
     if (Date.now() - lastAlertRef.current < ALERT_COOLDOWN_MS) return
     lastAlertRef.current = Date.now()
+    try { window.sessionStorage.setItem(LAST_ALERT_SESSION_KEY, String(lastAlertRef.current)) } catch {}
     void sendAlertRef.current(false)
   }, [soilingConfirmed, autoAlert, webhookUrl])
 
@@ -297,7 +310,7 @@ export function SoilingDiagnostic({
             <span className="text-sm font-medium">Decision rules</span>
             <ol className="flex flex-col gap-2">
               {rules.map((rule) => {
-                const active = raw.case === rule.id
+                const active = result.case === rule.id
                 return (
                   <li
                     key={rule.id}

@@ -67,7 +67,7 @@ export function IrradianceChart({ data, currentHour, isSimulation }: IrradianceC
             <ReferenceLine yAxisId="cloud" y={70} stroke="var(--muted-foreground)" strokeDasharray="3 3" />
             <ReferenceLine
               yAxisId="irr"
-              x={Math.min(23, currentHour)}
+              x={Math.min(23.99, currentHour)}
               stroke="var(--chart-3)"
               strokeWidth={1.5}
               label={{ value: 'Now', position: 'top', fill: 'var(--chart-3)', fontSize: 11, fontWeight: 600 }}

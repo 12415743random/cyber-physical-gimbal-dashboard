@@ -82,8 +82,8 @@ function addDays(dateStr: string, n: number): string {
   return d.toISOString().slice(0, 10)
 }
 
-function buildWeeklyUrl(latitude: number, longitude: number): string | null {
-  const startDate = new Date().toISOString().slice(0, 10)
+function buildWeeklyUrl(latitude: number, longitude: number, date?: string | null): string | null {
+  const startDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)
   const ms = new Date(`${startDate}T00:00:00Z`).getTime()
   const endDate = addDays(startDate, 6)
   const endMs = new Date(`${endDate}T00:00:00Z`).getTime()
@@ -102,8 +102,8 @@ function buildWeeklyUrl(latitude: number, longitude: number): string | null {
   return `${baseUrl}?${params}`
 }
 
-export function WeeklyForecast({ latitude, longitude }: { latitude: number; longitude: number }) {
-  const url = buildWeeklyUrl(latitude, longitude)
+export function WeeklyForecast({ latitude, longitude, date }: { latitude: number; longitude: number; date?: string | null }) {
+  const url = buildWeeklyUrl(latitude, longitude, date)
   const { data, error, isLoading, isValidating, mutate } = useSWR(url, fetchWeekly, {
     revalidateOnFocus: false,
     refreshInterval: 60 * 60_000,

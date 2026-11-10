@@ -42,7 +42,7 @@ export function WeatherView() {
             </div>
           </div>
           <HourlyTable data={derived.series} />
-          <WeeklyForecast latitude={location.latitude} longitude={location.longitude} />
+          <WeeklyForecast latitude={location.latitude} longitude={location.longitude} date={localDateTime?.date} />
         </>
       ) : (
         <LoadingBlock />

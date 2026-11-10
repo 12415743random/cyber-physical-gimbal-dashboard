@@ -67,7 +67,7 @@ export function planeOfArrayIrradiance(tiltDeg: number, elevationDeg: number, { 
 
 export function classifySky({ cloudCover, dni, dhi }: IrradianceSample, isDaylight: boolean): SkyRegime {
   if (!isDaylight) return 'stowed'
-  if (cloudCover < CLEAR_CLOUD_THRESHOLD && dni >= dhi) return 'clear'
+  if (cloudCover < CLEAR_CLOUD_THRESHOLD && dni > 0 && dni >= dhi) return 'clear'
   if (cloudCover > OVERCAST_CLOUD_THRESHOLD && dhi > dni) return 'diffuse'
   return 'transitional'
 }
@@ -115,8 +115,10 @@ export function simulateIrradiance(elevationDeg: number, cloudCover: number): Ir
   const dniClear = SOLAR_CONSTANT * Math.pow(0.7, Math.pow(airMass, 0.678))
   const sinEl = Math.sin(elevationDeg * DEG)
   const ghiClear = 1.1 * dniClear * sinEl
-  const ghi = ghiClear * (1 - 0.75 * Math.pow(c, 3.4))
-  const dni = dniClear * (1 - c * c)
+  // Smoothly attenuate to near-zero under extreme overcast (c > 0.95) to model storm clouds.
+  const stormFactor = c > 0.95 ? Math.max(0.008, 1 - ((c - 0.95) / 0.05) * 0.992) : 1
+  const ghi = ghiClear * (1 - 0.75 * Math.pow(c, 3.4)) * stormFactor
+  const dni = dniClear * Math.pow(1 - c, 2.2) * stormFactor
   const dhi = Math.max(0, ghi - dni * sinEl)
   return { cloudCover, dni, dhi }
 }
@@ -146,7 +148,8 @@ export interface OpenMeteoResponse {
 }
 
 export function buildOpenMeteoUrl(latitude: number, longitude: number, date: string, _utcOffset = 0): string | null {
-  // Validate date and reject dates more than 15 days in the future so SWR skips the call.
+  // Validate date format and reject dates outside Open-Meteo's supported range.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < '1940-01-01' || date > '2100-12-31') return null
   const dateMs = new Date(`${date}T00:00:00Z`).getTime()
   if (Number.isNaN(dateMs) || dateMs > Date.now() + 15 * 86_400_000) return null
 

@@ -24,7 +24,10 @@ export interface SerialLogEntry {
 const MAX_LOG = 40
 const SIM_TICK_MS = 1000
 
-export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs) {
+export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs, options?: { ready?: boolean; onConnected?: () => void }) {
+  const ready = options?.ready ?? true
+  const onConnectedRef = useRef(options?.onConnected)
+  onConnectedRef.current = options?.onConnected
   const [status, setStatus] = useState<LinkStatus>(simulated ? 'simulated' : 'idle')
   const [telemetry, setTelemetry] = useState<Telemetry>(EMPTY_TELEMETRY)
   const [lastUpdate, setLastUpdate] = useState<number | null>(null)
@@ -137,6 +140,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       setLastCommand(null)
       portRef.current = port
       setStatus('connected')
+      onConnectedRef.current?.()
       const info = port.getInfo()
       appendLog(
         'sys',
@@ -170,6 +174,24 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       const command = formatTiltCommand(target)
       setLastCommand(target)
 
+      // Real hardware takes priority: if a port is open, always write to it.
+      const port = portRef.current
+      if (port?.writable) {
+        writeChainRef.current = writeChainRef.current.then(async () => {
+          if (!port.writable) return
+          const writer = port.writable.getWriter()
+          try {
+            await writer.write(new TextEncoder().encode(command))
+            appendLog('tx', command.trim())
+          } catch (err) {
+            setError(err instanceof Error ? err.message : 'Serial write failed')
+          } finally {
+            writer.releaseLock()
+          }
+        })
+        return
+      }
+
       if (simulated) {
         simCommandRef.current = target
         if (immediate) {
@@ -183,21 +205,6 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
         appendLog('tx', command.trim())
         return
       }
-
-      const port = portRef.current
-      if (!port?.writable) return
-      writeChainRef.current = writeChainRef.current.then(async () => {
-        if (!port.writable) return
-        const writer = port.writable.getWriter()
-        try {
-          await writer.write(new TextEncoder().encode(command))
-          appendLog('tx', command.trim())
-        } catch (err) {
-          setError(err instanceof Error ? err.message : 'Serial write failed')
-        } finally {
-          writer.releaseLock()
-        }
-      })
     },
     [appendLog, simulated],
   )
@@ -213,12 +220,16 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       setStatus((prev) => (prev === 'simulated' ? 'idle' : prev))
       return
     }
+    // Don't run the simulator if a real serial port is connected.
+    if (portRef.current) return
     void teardownPort()
     setError(null)
     setStatus('simulated')
     appendLog('sys', 'Simulated hardware attached (virtual ESP32)')
 
     const tick = () => {
+      // Don't produce telemetry until solar data is available.
+      if (!ready) return
       const commanded = simCommandRef.current ?? telemetryRef.current.servoAngle ?? 0
       const next = simulateTelemetry(simInputsRef.current, commanded, telemetryRef.current)
       applyTelemetry(next)
@@ -231,10 +242,11 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
         }),
       )
     }
-    tick()
+    // Only run initial tick if ready, otherwise wait for interval.
+    if (ready) tick()
     const id = window.setInterval(tick, SIM_TICK_MS)
     return () => window.clearInterval(id)
-  }, [simulated, appendLog, applyTelemetry, teardownPort])
+  }, [simulated, ready, appendLog, applyTelemetry, teardownPort])
 
   useEffect(() => {
     return () => {

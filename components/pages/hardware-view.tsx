@@ -78,7 +78,8 @@ void loop() {
   const float ADC_MAX = 1023.0, V_REF = 5.0;
   #endif
   float voltage = (analogRead(PIN_VMETER) / ADC_MAX) * V_REF * ((30.0 + 7.5) / 7.5);
-  float lux = map(analogRead(PIN_LDR), 0, (long)ADC_MAX, 1, 100000);
+  float ldrNorm = analogRead(PIN_LDR) / ADC_MAX;
+  float lux = max(1.0f, pow(ldrNorm, 3.0f) * 100000.0f);
 
   Serial.print("{\"voltage\":");  Serial.print(voltage, 2);
   Serial.print(",\"lux\":");      Serial.print(lux, 0);
