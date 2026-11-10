@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     description:
       'Cyber-physical solar optimization platform with NOAA sun vectors, diffuse sky view-factor tilt model, soiling diagnostics and Web Serial servo control.',
   },
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
 export const viewport: Viewport = {

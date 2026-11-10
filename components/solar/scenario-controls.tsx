@@ -83,14 +83,14 @@ export function ScenarioPresetBar({ variant = 'compact' }: { variant?: 'compact'
 }
 
 export function DownloadCsvButton({ className, label = 'Download Live Telemetry CSV' }: { className?: string; label?: string }) {
-  const { history, derived, location, localDateTime, activeScenario, weatherMode } = useSolar()
+  const { history, derived, location, localDateTime, override, activeScenario, weatherMode } = useSolar()
 
   const handleDownload = () => {
     const meta = [
       'Solar-Step: Edge-Intelligent Angle & Efficiency Optimizer — DSCE CSE-F Group 7',
       `Exported ${new Date().toISOString()}`,
       `Location lat ${location.latitude}, lon ${location.longitude}, UTC${location.utcOffset >= 0 ? '+' : ''}${location.utcOffset}`,
-      `Simulated clock ${localDateTime?.date ?? ''} ${localDateTime?.time ?? ''} · weather ${weatherMode}${activeScenario ? ` · scenario ${activeScenario}` : ''}`,
+      `${override ? 'Simulated clock' : 'Live clock'} ${localDateTime?.date ?? ''} ${localDateTime?.time ?? ''} · weather ${weatherMode}${activeScenario ? ` · scenario ${activeScenario}` : ''}`,
       `Telemetry samples ${history.length} (rolling buffer, newest ${MAX_HISTORY} kept)`,
     ]
     const csv = buildTelemetryCsv(history, derived?.series ?? null, meta)

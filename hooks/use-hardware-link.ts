@@ -124,13 +124,18 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       setError('Web Serial is not supported in this browser. Use Chrome or Edge on desktop.')
       return
     }
+    if (portRef.current) {
+      await teardownPort()
+    }
     setStatus('connecting')
     try {
       const port = await navigator.serial.requestPort()
       await port.open({ baudRate: SERIAL_BAUD_RATE })
-      portRef.current = port
       telemetryRef.current = EMPTY_TELEMETRY
       setTelemetry(EMPTY_TELEMETRY)
+      setLastUpdate(null)
+      setLastCommand(null)
+      portRef.current = port
       setStatus('connected')
       const info = port.getInfo()
       appendLog(
@@ -139,30 +144,42 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       )
       void readLoop(port)
     } catch (err) {
+      if (err instanceof DOMException && (err.name === 'NotFoundError' || err.name === 'AbortError')) {
+        setStatus((prev) => (prev === 'connecting' ? (simulated ? 'simulated' : 'idle') : prev))
+        return
+      }
       setStatus('idle')
-      if (err instanceof DOMException && err.name === 'NotFoundError') return
       if (err instanceof DOMException && err.name === 'SecurityError') {
         setError('Serial access is blocked in this embedded preview. Open the dashboard in a new browser tab.')
         return
       }
       setError(err instanceof Error ? err.message : 'Could not open serial port')
     }
-  }, [appendLog, readLoop])
+  }, [appendLog, readLoop, simulated, teardownPort])
 
   const disconnect = useCallback(async () => {
     await teardownPort()
     setStatus('idle')
+    setLastCommand(null)
     appendLog('sys', 'Port closed')
   }, [appendLog, teardownPort])
 
   const sendTilt = useCallback(
-    (angle: number) => {
+    (angle: number, immediate?: boolean, nextInputs?: SimulationInputs) => {
       const target = clampServo(angle)
       const command = formatTiltCommand(target)
       setLastCommand(target)
 
       if (simulated) {
         simCommandRef.current = target
+        if (immediate) {
+          const inputs = nextInputs ?? simInputsRef.current ?? { poa: 0, ghi: 0 }
+          simInputsRef.current = inputs
+          const next = simulateTelemetry(inputs, target, { ...telemetryRef.current, servoAngle: target })
+          telemetryRef.current = next
+          setTelemetry(next)
+          setLastUpdate(Date.now())
+        }
         appendLog('tx', command.trim())
         return
       }

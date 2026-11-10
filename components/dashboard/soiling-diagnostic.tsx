@@ -38,6 +38,7 @@ interface SoilingDiagnosticProps {
   simulatedSoiling: number
   onSimulatedSoilingChange: (value: number) => void
   onDispatched?: (entry: { test: boolean; ok: boolean; title: string; message: string }) => void
+  confirmed?: boolean
 }
 
 export function prescriptiveAction(diagnosticCase: DiagnosticCase) {
@@ -89,6 +90,7 @@ export function SoilingDiagnostic({
   simulatedSoiling,
   onSimulatedSoilingChange,
   onDispatched,
+  confirmed,
 }: SoilingDiagnosticProps) {
   const raw = useMemo(
     () =>
@@ -102,7 +104,7 @@ export function SoilingDiagnostic({
     [telemetry, expectedVoltage, recommendedAngle],
   )
 
-  const [soilingConfirmed, setSoilingConfirmed] = useState(() => raw.case === 'soiling')
+  const [soilingConfirmedInternal, setSoilingConfirmed] = useState(() => raw.case === 'soiling')
   useEffect(() => {
     if (raw.case !== 'soiling') {
       setSoilingConfirmed(false)
@@ -111,17 +113,22 @@ export function SoilingDiagnostic({
     const id = window.setTimeout(() => setSoilingConfirmed(true), SOILING_CONFIRM_MS)
     return () => window.clearTimeout(id)
   }, [raw.case])
+  const soilingConfirmed = confirmed !== undefined ? confirmed : soilingConfirmedInternal
   const result: DiagnosticResult =
     raw.case === 'soiling' && !soilingConfirmed
       ? { ...raw, case: 'inconclusive', title: 'Verifying voltage deficit…', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
       : raw
 
-  const [autoGimbal, setAutoGimbal] = useState(true)
+  const [autoGimbal, setAutoGimbal] = useState(() => {
+    try { return window.localStorage.getItem('solar-step-auto-gimbal') !== 'false' } catch { return true }
+  })
   const autoGimbalId = useId()
   const simSoilingId = useId()
   const webhookUrlId = useId()
   const autoAlertId = useId()
   const lastAutoTiltRef = useRef(0)
+  const onAutoTiltRef = useRef(onAutoTilt)
+  useEffect(() => { onAutoTiltRef.current = onAutoTilt })
   useEffect(() => {
     if (!autoGimbal || !canTilt || result.case !== 'misaligned' || recommendedAngle === null) return
     const now = Date.now()
@@ -129,14 +136,24 @@ export function SoilingDiagnostic({
     const alreadyCommanded = lastCommand === Math.round(recommendedAngle)
     if (sinceLast < GIMBAL_RETRY_MS || (alreadyCommanded && sinceLast < GIMBAL_REPEAT_MS)) return
     lastAutoTiltRef.current = now
-    onAutoTilt(recommendedAngle)
-  }, [autoGimbal, canTilt, result.case, recommendedAngle, lastCommand, onAutoTilt])
+    onAutoTiltRef.current(recommendedAngle)
+  }, [autoGimbal, canTilt, result.case, recommendedAngle, lastCommand])
+  useEffect(() => {
+    try { window.localStorage.setItem('solar-step-auto-gimbal', String(autoGimbal)) } catch {}
+  }, [autoGimbal])
 
   const [webhookUrl, setWebhookUrl] = useState('')
   const [draftUrl, setDraftUrl] = useState('')
-  const [autoAlert, setAutoAlert] = useState(true)
+  const [autoAlert, setAutoAlert] = useState(() => {
+    try { return window.localStorage.getItem('solar-step-auto-alert') !== 'false' } catch { return true }
+  })
   const [dispatch, setDispatch] = useState<DispatchState>({ state: 'idle' })
   const lastAlertRef = useRef(0)
+  const onDispatchedRef = useRef(onDispatched)
+  useEffect(() => { onDispatchedRef.current = onDispatched })
+  useEffect(() => {
+    try { window.localStorage.setItem('solar-step-auto-alert', String(autoAlert)) } catch {}
+  }, [autoAlert])
 
   useEffect(() => {
     const saved = window.localStorage.getItem(WEBHOOK_STORAGE_KEY) ?? ''
@@ -158,6 +175,7 @@ export function SoilingDiagnostic({
     if (!webhookUrl) return
     const { result: r, telemetry: t, expectedVoltage: ev } = latestRef.current
     setDispatch({ state: 'sending' })
+    if (!test) lastAlertRef.current = Date.now()
     try {
       const res = await fetch('/api/alert-webhook', {
         method: 'POST',
@@ -178,11 +196,11 @@ export function SoilingDiagnostic({
       const body = (await res.json()) as { ok: boolean; error?: string; status?: number }
       if (!body.ok) throw new Error(body.error ?? `Webhook responded ${body.status ?? res.status}`)
       setDispatch({ state: 'sent', at: Date.now(), test })
-      onDispatched?.({ test, ok: true, title: r.title, message: prescriptiveAction(r.case) })
+      onDispatchedRef.current?.({ test, ok: true, title: test ? 'Test alert — Solar Tracker' : r.title, message: prescriptiveAction(r.case) })
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Webhook failed'
       setDispatch({ state: 'error', message })
-      onDispatched?.({ test, ok: false, title: r.title, message })
+      onDispatchedRef.current?.({ test, ok: false, title: test ? 'Test alert — Solar Tracker' : r.title, message })
     }
   }
 

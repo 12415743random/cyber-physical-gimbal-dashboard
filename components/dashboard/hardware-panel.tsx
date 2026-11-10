@@ -28,8 +28,10 @@ export const LUX_TICKS = Array.from({ length: LUX_LOG_MAX + 1 }, (_, i) => ({
   label: i === 0 ? '1' : i >= 3 ? `${10 ** (i - 3)}k` : String(10 ** i),
 }))
 
-export const formatLux = (lux: number) =>
-  lux >= 10_000 ? `${(lux / 1000).toFixed(1)}k` : lux >= 1000 ? Math.round(lux).toLocaleString('en-IN') : lux.toFixed(0)
+export const formatLux = (lux: number) => {
+  const r = Math.round(lux)
+  return r >= 10_000 ? `${(r / 1000).toFixed(1)}k` : r >= 1000 ? r.toLocaleString('en-IN') : String(r)
+}
 
 export { STATUS_META }
 
@@ -73,10 +75,7 @@ export function HardwarePanel() {
               </Button>
             ) : (
               <Button
-                onClick={() => {
-                  setSimulated(false)
-                  void link.connect()
-                }}
+                onClick={() => void link.connect()}
                 disabled={status === 'connecting' || !link.isSupported}
               >
                 <Plug data-icon="inline-start" aria-hidden="true" />

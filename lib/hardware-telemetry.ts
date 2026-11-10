@@ -58,7 +58,7 @@ const SERVO_SLEW_DEG_PER_TICK = 25
 /** Clean-panel terminal voltage for a given plane-of-array irradiance (W/m²). */
 export function panelVoltage(poa: number) {
   if (poa <= 0) return 0
-  const ramp = Math.min(1, poa / 50)
+  const ramp = Math.min(1, poa / 5)
   const raw = PANEL_VOC * (1 + 0.045 * Math.log(Math.max(poa, 1) / 1000))
   return Math.min(VOLTAGE_RANGE[1], Math.max(0, raw * ramp))
 }

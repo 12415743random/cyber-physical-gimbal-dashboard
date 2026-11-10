@@ -105,7 +105,7 @@ export function StudioView() {
               unit="degrees β · D9"
               ticks={ANGLE_TICKS}
               colorClass="text-chart-2"
-              footnote={{ label: 'Target', value: targetAngle === null ? '—' : `${targetAngle}°` }}
+              footnote={{ label: 'Target', value: derived.decision?.regime === 'stowed' ? 'Stow' : targetAngle === null ? '—' : `${targetAngle}°` }}
             />
           </section>
 

@@ -19,6 +19,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setMobileOpen(false)
   }, [pathname])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const handler = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [mobileOpen])
+
   return (
     <div className="flex min-h-dvh flex-col">
       <div className="flex flex-1">
@@ -163,12 +172,20 @@ function SidebarNav({ pathname, collapsed }: { pathname: string; collapsed: bool
             {!collapsed && (
               <>
                 <span className="truncate">{item.label}</span>
-                <span className="ml-auto font-mono text-[10px] text-muted-foreground">{item.code}</span>
+                <span className="ml-auto flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
+                  {item.code}
+                  {badge && (
+                    <span
+                      className={cn('inline-block size-1.5 rounded-full', badge)}
+                      aria-hidden="true"
+                    />
+                  )}
+                </span>
               </>
             )}
-            {badge && (
+            {badge && collapsed && (
               <span
-                className={cn('absolute right-1.5 top-1.5 size-1.5 rounded-full', badge, !collapsed && 'hidden')}
+                className={cn('absolute right-1.5 top-1.5 size-1.5 rounded-full', badge)}
                 aria-hidden="true"
               />
             )}

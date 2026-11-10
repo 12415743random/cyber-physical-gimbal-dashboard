@@ -161,7 +161,7 @@ export function getSolarPosition(utc: Date, { latitude, longitude }: Location): 
 }
 
 export function estimateUtcOffset(latitude: number, longitude: number): number {
-  if (latitude >= 26 && latitude <= 30.5 && longitude >= 80 && longitude <= 88.2) return 5.75
+  if (latitude >= 26.4 && latitude <= 30.4 && longitude >= 80.1 && longitude <= 88.2 && (latitude - 26.4) + (longitude - 80.1) * 0.35 > 1.8) return 5.75
   if (latitude >= 5.5 && latitude <= 37.5 && longitude >= 68 && longitude <= 97.5) return 5.5
   return Math.min(14, Math.max(-12, Math.round(longitude / 15)))
 }

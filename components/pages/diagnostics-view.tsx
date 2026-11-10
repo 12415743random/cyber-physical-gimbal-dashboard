@@ -19,6 +19,7 @@ export function DiagnosticsView() {
     setSimulatedSoiling,
     alerts,
     recordAlert,
+    diagnostic,
   } = useSolar()
 
   return (
@@ -46,6 +47,7 @@ export function DiagnosticsView() {
         simulatedSoiling={simulatedSoiling}
         onSimulatedSoilingChange={setSimulatedSoiling}
         onDispatched={recordAlert}
+        confirmed={diagnostic?.case === 'soiling'}
       />
 
       <Card>
@@ -78,8 +80,8 @@ export function DiagnosticsView() {
                     </p>
                     <p className={cn('text-muted-foreground', !a.ok && 'text-destructive')}>{a.message}</p>
                   </div>
-                  <time className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                    {new Date(a.at).toLocaleTimeString()}
+                  <time className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground" dateTime={new Date(a.at).toISOString()}>
+                    {new Date(a.at).toLocaleTimeString('en-IN', { hour12: false })}
                   </time>
                 </li>
               ))}

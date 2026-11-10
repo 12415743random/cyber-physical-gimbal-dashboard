@@ -76,15 +76,35 @@ async function fetchWeekly(url: string): Promise<DayRow[]> {
   })
 }
 
-export function WeeklyForecast({ latitude, longitude }: { latitude: number; longitude: number }) {
+function addDays(dateStr: string, n: number): string {
+  const d = new Date(`${dateStr}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+function buildWeeklyUrl(latitude: number, longitude: number): string | null {
+  const startDate = new Date().toISOString().slice(0, 10)
+  const ms = new Date(`${startDate}T00:00:00Z`).getTime()
+  const endDate = addDays(startDate, 6)
+  const endMs = new Date(`${endDate}T00:00:00Z`).getTime()
+  if (Number.isNaN(ms) || Number.isNaN(endMs) || endMs > Date.now() + 15 * 86_400_000) return null
+  const baseUrl = endMs < Date.now() - 5 * 86_400_000
+    ? 'https://archive-api.open-meteo.com/v1/archive'
+    : 'https://api.open-meteo.com/v1/forecast'
   const params = new URLSearchParams({
     latitude: latitude.toFixed(4),
     longitude: longitude.toFixed(4),
     hourly: 'cloud_cover,direct_normal_irradiance,diffuse_radiation',
     timezone: 'auto',
-    forecast_days: '7',
+    start_date: startDate,
+    end_date: endDate,
   })
-  const { data, error, isLoading, mutate } = useSWR(`https://api.open-meteo.com/v1/forecast?${params}`, fetchWeekly, {
+  return `${baseUrl}?${params}`
+}
+
+export function WeeklyForecast({ latitude, longitude }: { latitude: number; longitude: number }) {
+  const url = buildWeeklyUrl(latitude, longitude)
+  const { data, error, isLoading, isValidating, mutate } = useSWR(url, fetchWeekly, {
     revalidateOnFocus: false,
     refreshInterval: 60 * 60_000,
   })
@@ -100,7 +120,7 @@ export function WeeklyForecast({ latitude, longitude }: { latitude: number; long
           </CardDescription>
         </div>
         <Button size="sm" variant="outline" onClick={() => mutate()} className="h-8 gap-1.5 text-xs">
-          <RefreshCw className={cn('size-3.5', isLoading && 'animate-spin')} aria-hidden="true" />
+          <RefreshCw className={cn('size-3.5', (isLoading || isValidating) && 'animate-spin')} aria-hidden="true" />
           Refresh
         </Button>
       </CardHeader>

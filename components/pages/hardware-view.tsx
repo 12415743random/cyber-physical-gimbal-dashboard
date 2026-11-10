@@ -41,14 +41,24 @@ const PINOUT = [
   },
 ]
 
-const FIRMWARE = `#include <Servo.h>
+const FIRMWARE = `#if defined(ESP32)
+#include <ESP32Servo.h>
+const int PIN_VMETER = 34;
+const int PIN_LDR    = 35;
+const int PIN_SERVO  = 18;
+#else
+#include <Servo.h>
+const int PIN_VMETER = A0;
+const int PIN_LDR    = A1;
+const int PIN_SERVO  = 9;
+#endif
 
 Servo tilt;
 int angle = 30;
 
 void setup() {
   Serial.begin(9600);
-  tilt.attach(9);
+  tilt.attach(PIN_SERVO);
   tilt.write(angle);
 }
 
@@ -67,12 +77,12 @@ void loop() {
   #else
   const float ADC_MAX = 1023.0, V_REF = 5.0;
   #endif
-  float voltage = (analogRead(A0) / ADC_MAX) * V_REF * ((30.0 + 7.5) / 7.5);
-  float lux = map(analogRead(A1), 0, (long)ADC_MAX, 1, 100000);
+  float voltage = (analogRead(PIN_VMETER) / ADC_MAX) * V_REF * ((30.0 + 7.5) / 7.5);
+  float lux = map(analogRead(PIN_LDR), 0, (long)ADC_MAX, 1, 100000);
 
-  Serial.print("{\\"voltage\\":");  Serial.print(voltage, 2);
-  Serial.print(",\\"lux\\":");      Serial.print(lux, 0);
-  Serial.print(",\\"servoAngle\\":"); Serial.print(angle);
+  Serial.print("{\"voltage\":");  Serial.print(voltage, 2);
+  Serial.print(",\"lux\":");      Serial.print(lux, 0);
+  Serial.print(",\"servoAngle\":"); Serial.print(angle);
   Serial.println("}");
   delay(500);
 }`

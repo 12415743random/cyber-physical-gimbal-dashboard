@@ -123,7 +123,7 @@ export interface AlertEntry {
 }
 
 function useSolarState() {
-  const [location, setLocation] = useState<Location>(DEFAULT_LOCATION)
+  const [location, setLocationRaw] = useState<Location>(DEFAULT_LOCATION)
   const [now, setNow] = useState<Date | null>(null)
   const [override, setOverrideRaw] = useState<LocalDateTime | null>(null)
   const [controlsKey, setControlsKey] = useState(0)
@@ -148,6 +148,14 @@ function useSolarState() {
     setActiveScenario(null)
     setLuxOverride(null)
   }, [])
+
+  const setLocation = useCallback(
+    (value: Location) => {
+      leaveScenario()
+      setLocationRaw(value)
+    },
+    [leaveScenario],
+  )
 
   const setOverride = useCallback(
     (value: LocalDateTime | null) => {
@@ -246,24 +254,32 @@ function useSolarState() {
     }
   }, [localDateTime, location, isSimulation, simulatedCloud, liveSamples])
 
-  const simulationInputs = {
-    poa: derived?.decision?.poaRecommended ?? 0,
-    ghi: luxOverride !== null ? luxOverride / LUMINOUS_EFFICACY : (derived?.decision?.poaFlat ?? 0),
-  }
+  const recommendedAngle = derived?.decision?.servoAngle ?? null
+  const targetAngle = recommendedAngle === null ? 0 : clampServo(recommendedAngle)
+
+  const simulationInputsRef = useRef<{ poa: number; ghi: number }>({ poa: 0, ghi: 0 })
   const link = useHardwareLink(simulated, {
-    ...simulationInputs,
+    ...simulationInputsRef.current,
     soiling: simulated ? simulatedSoiling / 100 : 0,
   })
   const { status, telemetry, sendTilt } = link
 
-  const recommendedAngle = derived?.decision?.servoAngle ?? null
-  const targetAngle = recommendedAngle === null ? null : clampServo(recommendedAngle)
+  const actualPoa = derived
+    ? planeOfArrayIrradiance(link.telemetry.servoAngle ?? targetAngle ?? 0, derived.position.elevation, derived.currentSample)
+    : 0
+  const simulationInputs = {
+    poa: actualPoa,
+    ghi: luxOverride !== null ? luxOverride / LUMINOUS_EFFICACY : (derived?.decision?.poaFlat ?? 0),
+  }
+  simulationInputsRef.current = simulationInputs
+
   const canSend = (status === 'connected' || status === 'simulated') && recommendedAngle !== null
   const expectedVoltage = panelVoltage(derived?.expectedClearSkyPoa ?? 0)
 
   const lastSyncRef = useRef<{ angle: number; at: number } | null>(null)
+  const lastAutoSyncRef = useRef(0)
   useEffect(() => {
-    if (!autoSync || !canSend || targetAngle === null) return
+    if (!autoSync || !canSend) return
     const last = lastSyncRef.current
     const now = Date.now()
     if (last && last.angle === targetAngle) return
@@ -279,7 +295,7 @@ function useSolarState() {
     lastSyncRef.current = null
   }, [status])
 
-  const diagnostic: DiagnosticResult = useMemo(
+  const rawDiagnostic: DiagnosticResult = useMemo(
     () =>
       classifyDiagnostic({
         measuredVoltage: telemetry.voltage,
@@ -290,6 +306,26 @@ function useSolarState() {
       }),
     [telemetry, expectedVoltage, targetAngle],
   )
+
+  const SOILING_CONFIRM_MS = 3000
+  const [soilingConfirmed, setSoilingConfirmed] = useState(() => rawDiagnostic.case === 'soiling')
+  useEffect(() => {
+    if (rawDiagnostic.case !== 'soiling') {
+      setSoilingConfirmed(false)
+      return
+    }
+    if (activeScenario === 'C') {
+      setSoilingConfirmed(true)
+      return
+    }
+    const id = window.setTimeout(() => setSoilingConfirmed(true), SOILING_CONFIRM_MS)
+    return () => window.clearTimeout(id)
+  }, [rawDiagnostic.case, activeScenario])
+
+  const diagnostic: DiagnosticResult =
+    rawDiagnostic.case === 'soiling' && !soilingConfirmed
+      ? { ...rawDiagnostic, case: 'inconclusive', severity: 'warning' as const, title: 'Telemetry Inconclusive — Monitoring', reason: 'Verifying voltage deficit…', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
+      : rawDiagnostic
 
   const snapshotRef = useRef({ derived, localDateTime, expectedVoltage, diagnostic, targetAngle })
   snapshotRef.current = { derived, localDateTime, expectedVoltage, diagnostic, targetAngle }
@@ -334,12 +370,24 @@ function useSolarState() {
       setAutoSync(true)
       setActiveScenario(id)
       setControlsKey((key) => key + 1)
-    },
-    [now, location.utcOffset, status],
+      lastAutoSyncRef.current = Date.now()
+      // Immediately snap servo to the scenario's recommended angle
+      const [year, monthIndex, day] = today.split('-').map(Number)
+      const [scenHour, scenMinute] = scenario.time.split(':').map(Number)
+      const scenInstant = localToUtc(year, monthIndex - 1, day, scenHour, scenMinute, location.utcOffset)
+      const scenPos = getSolarPosition(scenInstant, { latitude: location.latitude, longitude: location.longitude, utcOffset: location.utcOffset })
+      const scenSample = simulateIrradiance(scenPos.elevation, scenario.cloud)
+      const scenDecision = recommendServo(scenSample, scenPos.elevation, scenPos.optimalTilt)
+      const scenServoAngle = clampServo(scenDecision.servoAngle)
+      void sendTilt(scenServoAngle, true, {
+        poa: scenDecision.poaRecommended,
+        ghi: scenario.lux !== null ? scenario.lux / LUMINOUS_EFFICACY : scenDecision.poaFlat,
+      })    },
+    [now, location, status, sendTilt],
   )
 
   const reset = useCallback(() => {
-    setLocation(DEFAULT_LOCATION)
+    setLocationRaw(DEFAULT_LOCATION)
     setOverrideRaw(null)
     setWeatherModeRaw('live')
     setSimulatedCloudRaw(10)
@@ -380,6 +428,7 @@ function useSolarState() {
     canSend,
     expectedVoltage,
     diagnostic,
+    soilingConfirmed,
     history,
     clearHistory: () => setHistory([]),
     alerts,

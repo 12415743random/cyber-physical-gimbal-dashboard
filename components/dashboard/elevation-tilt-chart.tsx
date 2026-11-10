@@ -18,7 +18,7 @@ const chartConfig = {
 type SeriesKey = keyof typeof chartConfig
 
 const HOUR_TICKS = [0, 3, 6, 9, 12, 15, 18, 21, 24]
-const formatHour = (hour: number) => `${String(Math.floor(hour) % 24).padStart(2, '0')}:00`
+const formatHour = (hour: number) => Math.floor(hour) === 24 ? '24:00' : `${String(Math.floor(hour) % 24).padStart(2, '0')}:00`
 
 interface ElevationTiltChartProps {
   data: ChartPoint[]

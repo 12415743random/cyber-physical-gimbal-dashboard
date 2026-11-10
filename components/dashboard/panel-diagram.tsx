@@ -45,7 +45,7 @@ function Cloud({ x, y, scale, opacity, drift }: { x: number; y: number; scale: n
           attributeName="transform"
           type="translate"
           values={`${x} ${y}; ${x + drift} ${y}; ${x} ${y}`}
-          dur={`${28 + drift}s`}
+          dur={`${28 + Math.abs(drift)}s`}
           repeatCount="indefinite"
           additive="replace"
         />

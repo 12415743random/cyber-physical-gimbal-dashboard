@@ -105,7 +105,7 @@ export function WeatherModelPanel({
                 if (!isSimulation) onModeChange('simulation')
                 onSimulatedCloudChange(Number(event.target.value))
               }}
-              aria-valuetext={`${simulatedCloud} percent cloud cover`}
+              aria-valuetext={`${isSimulation ? simulatedCloud : Math.round(sample?.cloudCover ?? 0)} percent cloud cover`}
               className="h-2 w-full cursor-pointer accent-primary"
             />
             <div className="relative h-4 text-[10px] text-muted-foreground" aria-hidden="true">
