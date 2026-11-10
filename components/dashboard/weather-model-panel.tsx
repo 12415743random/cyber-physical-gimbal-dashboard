@@ -29,6 +29,8 @@ interface WeatherModelPanelProps {
   isLoading: boolean
   error: string | null
   onRetry: () => void
+  isFallback?: boolean
+  isDateOutOfRange?: boolean
 }
 
 const REGIME_STYLE: Record<SkyRegime, string> = {
@@ -55,6 +57,8 @@ export function WeatherModelPanel({
   isLoading,
   error,
   onRetry,
+  isFallback,
+  isDateOutOfRange,
 }: WeatherModelPanelProps) {
   const isSimulation = mode === 'simulation'
   const cloudSliderId = useId()
@@ -135,7 +139,9 @@ export function WeatherModelPanel({
             <p className="text-xs leading-relaxed text-muted-foreground">
               {isSimulation
                 ? 'Simulated DNI/DHI derived from a Meinel clear-sky beam model with Kasten–Czeplak cloud attenuation.'
-                : 'Showing live hourly forecast from Open-Meteo. Move the slider to start a simulation.'}
+                : isFallback
+                  ? 'Synthetic clear-sky/cloud irradiance is being used — live Open-Meteo data is unavailable for this date.'
+                  : 'Showing live hourly forecast from Open-Meteo. Move the slider to start a simulation.'}
             </p>
           </div>
 
@@ -181,7 +187,13 @@ export function WeatherModelPanel({
                   {REGIME_LABEL[decision.regime]}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {isSimulation ? 'Simulated conditions' : 'Live · interpolated to current minute'}
+                  {isSimulation
+                    ? 'Simulated conditions'
+                    : isFallback
+                      ? isDateOutOfRange
+                        ? 'Fallback model · date outside 15-day live window'
+                        : 'Fallback model · live weather unavailable'
+                      : 'Live · interpolated to current minute'}
                 </span>
               </div>
 

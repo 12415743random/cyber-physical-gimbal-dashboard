@@ -24,10 +24,12 @@ export interface SerialLogEntry {
 const MAX_LOG = 40
 const SIM_TICK_MS = 1000
 
-export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs, options?: { ready?: boolean; onConnected?: () => void }) {
+export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs, options?: { ready?: boolean; initialAngle?: number; onConnected?: () => void }) {
   const ready = options?.ready ?? true
   const onConnectedRef = useRef(options?.onConnected)
   onConnectedRef.current = options?.onConnected
+  const initialAngleRef = useRef(options?.initialAngle)
+  initialAngleRef.current = options?.initialAngle
   const [status, setStatus] = useState<LinkStatus>(simulated ? 'simulated' : 'idle')
   const [telemetry, setTelemetry] = useState<Telemetry>(EMPTY_TELEMETRY)
   const [lastUpdate, setLastUpdate] = useState<number | null>(null)
@@ -222,6 +224,9 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
     }
     // Don't run the simulator if a real serial port is connected.
     if (portRef.current) return
+    // Don't attach the simulator until solar data is available — avoids a
+    // duplicate "Simulated hardware attached" log entry on startup.
+    if (!ready) return
     void teardownPort()
     setError(null)
     setStatus('simulated')
@@ -230,7 +235,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
     const tick = () => {
       // Don't produce telemetry until solar data is available.
       if (!ready) return
-      const commanded = simCommandRef.current ?? telemetryRef.current.servoAngle ?? 0
+      const commanded = simCommandRef.current ?? telemetryRef.current.servoAngle ?? initialAngleRef.current ?? 0
       const next = simulateTelemetry(simInputsRef.current, commanded, telemetryRef.current)
       applyTelemetry(next)
       appendLog(

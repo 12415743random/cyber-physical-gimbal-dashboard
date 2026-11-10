@@ -83,11 +83,19 @@ function addDays(dateStr: string, n: number): string {
 }
 
 function buildWeeklyUrl(latitude: number, longitude: number, date?: string | null): string | null {
-  const startDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)
+  let startDate = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)
+  // Fall back to today if the date is before 1940 or if the 7-day window ends
+  // more than 15 days from now (Open-Meteo won't serve it, causing infinite skeleton).
+  if (
+    startDate < '1940-01-01' ||
+    new Date(`${addDays(startDate, 6)}T00:00:00Z`).getTime() > Date.now() + 15 * 86_400_000
+  ) {
+    startDate = new Date().toISOString().slice(0, 10)
+  }
   const ms = new Date(`${startDate}T00:00:00Z`).getTime()
   const endDate = addDays(startDate, 6)
   const endMs = new Date(`${endDate}T00:00:00Z`).getTime()
-  if (Number.isNaN(ms) || Number.isNaN(endMs) || endMs > Date.now() + 15 * 86_400_000) return null
+  if (Number.isNaN(ms) || Number.isNaN(endMs)) return null
   const baseUrl = endMs < Date.now() - 5 * 86_400_000
     ? 'https://archive-api.open-meteo.com/v1/archive'
     : 'https://api.open-meteo.com/v1/forecast'

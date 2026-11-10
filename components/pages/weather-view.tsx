@@ -9,7 +9,7 @@ import { HourlyTable } from '@/components/dashboard/hourly-table'
 import { WeeklyForecast } from '@/components/dashboard/weekly-forecast'
 
 export function WeatherView() {
-  const { derived, weatherMode, setWeatherMode, simulatedCloud, setSimulatedCloud, weather, isSimulation, location, localDateTime } =
+  const { derived, weatherMode, setWeatherMode, simulatedCloud, setSimulatedCloud, weather, isSimulation, location, localDateTime, isWeatherFallback, isDateOutOfForecastRange } =
     useSolar()
 
   return (
@@ -32,13 +32,15 @@ export function WeatherView() {
             isLoading={weather.isLoading}
             error={weather.error ? (weather.error as Error).message : null}
             onRetry={() => weather.mutate()}
+            isFallback={isWeatherFallback}
+            isDateOutOfRange={isDateOutOfForecastRange}
           />
           <div className="grid gap-6 xl:grid-cols-2">
             <div className="min-w-0">
               <ElevationTiltChart data={derived.series} currentHour={derived.currentHour} date={localDateTime?.date ?? ''} />
             </div>
             <div className="min-w-0">
-              <IrradianceChart data={derived.series} currentHour={derived.currentHour} isSimulation={isSimulation} />
+              <IrradianceChart data={derived.series} currentHour={derived.currentHour} isSimulation={isSimulation} isFallback={isWeatherFallback} />
             </div>
           </div>
           <HourlyTable data={derived.series} />

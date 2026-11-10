@@ -115,6 +115,7 @@ export function StudioView() {
             cloudCover={derived.currentSample?.cloudCover ?? null}
             soiling={soiling}
             regime={derived.decision?.regime ?? null}
+            daylightMinutes={derived.events.daylightMinutes}
           />
 
           <SunEventsStrip events={derived.events} position={derived.position} />

@@ -257,22 +257,31 @@ function useSolarState() {
   const recommendedAngle = derived?.decision?.servoAngle ?? null
   const targetAngle = recommendedAngle === null ? 0 : clampServo(recommendedAngle)
 
+  // Keep a stable ref to the last known servo angle so we can compute
+  // simulationInputs BEFORE calling useHardwareLink (avoids stale-on-first-render).
+  const servoAngleRef = useRef<number | null>(null)
   const simulationInputsRef = useRef<{ poa: number; ghi: number }>({ poa: 0, ghi: 0 })
-  const onHardwareConnected = useCallback(() => setSimulated(false), [])
-  const link = useHardwareLink(simulated, {
-    ...simulationInputsRef.current,
-    soiling: simulated ? simulatedSoiling / 100 : 0,
-  }, { ready: derived !== null, onConnected: onHardwareConnected })
-  const { status, telemetry, sendTilt } = link
 
+  // Compute simulationInputs ahead of useHardwareLink so the hook reads the
+  // correct POA on the very first render instead of the { poa: 0, ghi: 0 } stub.
   const actualPoa = derived
-    ? planeOfArrayIrradiance(link.telemetry.servoAngle ?? targetAngle ?? 0, derived.position.elevation, derived.currentSample)
+    ? planeOfArrayIrradiance(servoAngleRef.current ?? targetAngle ?? 0, derived.position.elevation, derived.currentSample)
     : 0
   const simulationInputs = {
     poa: actualPoa,
     ghi: luxOverride !== null ? luxOverride / LUMINOUS_EFFICACY : (derived?.decision?.poaFlat ?? 0),
   }
   simulationInputsRef.current = simulationInputs
+
+  const onHardwareConnected = useCallback(() => setSimulated(false), [])
+  const link = useHardwareLink(simulated, {
+    ...simulationInputs,
+    soiling: simulated ? simulatedSoiling / 100 : 0,
+  }, { ready: derived !== null, initialAngle: targetAngle, onConnected: onHardwareConnected })
+  const { status, telemetry, sendTilt } = link
+
+  // Keep servoAngleRef current for the next render's simulationInputs computation.
+  servoAngleRef.current = telemetry.servoAngle
 
   const canSend = (status === 'connected' || status === 'simulated') && recommendedAngle !== null
   const expectedVoltage = panelVoltage(derived?.expectedClearSkyPoa ?? 0)

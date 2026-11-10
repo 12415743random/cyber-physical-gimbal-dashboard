@@ -19,24 +19,22 @@ interface PanelDiagramProps {
   /** Particulate soiling loss, 0–100 %. */
   soiling?: number
   regime?: SkyRegime | null
+  /** Total daylight duration in minutes, used to scale the sun arc correctly. */
+  daylightMinutes?: number
 }
 
 const DEG = Math.PI / 180
 
-function sunOnArc(position: SolarPosition) {
-  // Map hourAngle continuously across the full [-180°, +180°] range so summer
-  // days where |ha| > 90° still show the sun smoothly on the arc rather than
-  // freezing at the east/west horizon points.
+function sunOnArc(position: SolarPosition, daylightMinutes?: number) {
+  // Map hourAngle across the actual daylight hour-angle span so summer days
+  // where |ha| > 90° still show the sun smoothly on the arc.
+  // Earth rotates 1° every 4 minutes, so half-daylight span = daylightMinutes / 8.
   const ha = Math.max(-180, Math.min(180, position.hourAngle))
-  const theta = ((ha + 180) / 360) * Math.PI * 2 // 0 (midnight east) → 2π
-  // Restrict display arc to 0 → π (east → west overhead sweep)
-  const displayTheta = Math.max(0, Math.min(Math.PI, ((ha + 90) / 180) * Math.PI))
+  const haSpan = Math.min(180, Math.max(45, (daylightMinutes ?? 720) / 8))
+  const displayTheta = Math.max(0, Math.min(Math.PI, ((ha + haSpan) / (2 * haSpan)) * Math.PI))
   const sinEl = Math.sin(Math.max(0, position.elevation) * DEG)
   const x = ARC.cx - ARC.rx * Math.cos(displayTheta)
-  // Vertical height scaled continuously by sin(max(0, elevation)) so the sun
-  // rides smoothly along the arc and touches the horizon at sunrise/sunset.
   const y = GROUND_Y - ARC.ry * sinEl
-  void theta // kept for future use
   const morning = position.hourAngle < 0
   return { x, y, morning }
 }
@@ -63,10 +61,10 @@ function Cloud({ x, y, scale, opacity, drift }: { x: number; y: number; scale: n
   )
 }
 
-export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling = 0, regime = null }: PanelDiagramProps) {
+export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling = 0, regime = null, daylightMinutes }: PanelDiagramProps) {
   const day = position.isDaylight
   const tilt = servoAngle ?? (day ? (position.optimalTilt ?? 0) : 0)
-  const sun = sunOnArc(position)
+  const sun = sunOnArc(position, daylightMinutes)
   const towardEast = sun.morning
   const rotation = towardEast ? -tilt : tilt
   const clouds = Math.min(100, Math.max(0, cloudCover ?? 0)) / 100

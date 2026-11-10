@@ -18,9 +18,10 @@ interface IrradianceChartProps {
   data: AdaptivePoint[]
   currentHour: number
   isSimulation: boolean
+  isFallback?: boolean
 }
 
-export function IrradianceChart({ data, currentHour, isSimulation }: IrradianceChartProps) {
+export function IrradianceChart({ data, currentHour, isSimulation, isFallback }: IrradianceChartProps) {
   const hourly = data.filter((point) => point.hour < 24)
 
   return (
@@ -30,7 +31,9 @@ export function IrradianceChart({ data, currentHour, isSimulation }: IrradianceC
         <CardDescription>
           {isSimulation
             ? 'Simulated irradiance for the selected cloud cover.'
-            : 'Live Open-Meteo hourly forecast (direct normal & diffuse horizontal irradiance).'}
+            : !isSimulation && isFallback
+              ? 'Synthetic clear-sky/cloud fallback irradiance (live Open-Meteo forecast unavailable for this date).'
+              : 'Live Open-Meteo hourly forecast (direct normal & diffuse horizontal irradiance).'}
         </CardDescription>
       </CardHeader>
       <CardContent>

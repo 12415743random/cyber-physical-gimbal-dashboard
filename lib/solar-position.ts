@@ -161,18 +161,73 @@ export function getSolarPosition(utc: Date, { latitude, longitude }: Location): 
 }
 
 export function estimateUtcOffset(latitude: number, longitude: number): number {
-  // Nepal: narrow longitude band 80.1–88.05 within the Indian subcontinent latitude range
-  if (latitude >= 26.4 && latitude <= 30.4 && longitude >= 80.1 && longitude < 88.05 && (latitude - 26.4) + (longitude - 80.1) * 0.35 > 1.8) return 5.75
+  // Tibet / China (north & east of the Himalayan border)
+  if (
+    longitude >= 78.5 &&
+    longitude <= 135 &&
+    ((longitude <= 80.2 && latitude > 34.5) ||
+      (longitude > 80.2 && longitude <= 88.8 && latitude > 30.2 - Math.max(0, (longitude - 82.0) * 0.35)) ||
+      (longitude > 88.8 && longitude <= 92.1 && latitude > 28.25) ||
+      (longitude > 92.1 && longitude <= 97.4 && latitude > 29.4) ||
+      (longitude > 97.4 && latitude >= 21.5))
+  ) {
+    return 8.0
+  }
+  // Nepal
+  if (
+    longitude >= 80.2 &&
+    longitude <= 88.0 &&
+    latitude >= 26.45 + Math.max(0, (84.5 - longitude) * 0.45) &&
+    latitude <= 30.2 - Math.max(0, (longitude - 82.0) * 0.35)
+  ) {
+    return 5.75
+  }
+  // Bhutan
+  if (
+    latitude >= 26.75 &&
+    latitude <= 28.25 &&
+    longitude >= 88.85 &&
+    longitude <= 92.1 &&
+    !(latitude >= 27.45 && longitude >= 91.55)
+  ) {
+    return 6.0
+  }
+  // Bangladesh
+  if (
+    latitude >= 20.7 &&
+    latitude <= 26.6 &&
+    longitude >= 88.85 &&
+    longitude <= 92.35 &&
+    !(longitude >= 89.9 && latitude > 25.15) &&
+    !(latitude >= 22.9 && latitude <= 24.1 && longitude > 91.15)
+  ) {
+    return 6.0
+  }
   // Pakistan
-  if (latitude >= 23 && latitude <= 37.5 && longitude >= 60 && longitude < 68) return 5.0
-  // India (IST) — lat 5.5–37.5, lon 68–88.05
-  if (latitude >= 5.5 && latitude <= 37.5 && longitude >= 68 && longitude < 88.05) return 5.5
-  // Bangladesh / Bhutan
-  if (latitude >= 20.5 && latitude <= 29.5 && longitude >= 88.05 && longitude <= 92.7) return 6.0
+  if (
+    latitude >= 23.7 &&
+    latitude <= 37.0 &&
+    longitude >= 60.8 &&
+    longitude <= 74.45 &&
+    ((latitude < 24.7 && longitude < 68.1) ||
+      (latitude >= 24.7 && latitude < 28.0 && longitude < 69.5 + (latitude - 24.7) * 0.4) ||
+      (latitude >= 28.0 && latitude < 32.5 && longitude < 70.8 + (latitude - 28.0) * 1.05) ||
+      (latitude >= 32.5 && longitude < 73.8))
+  ) {
+    return 5.0
+  }
+  // India & Sri Lanka (IST) — includes Ladakh, Himachal, Uttarakhand, Sikkim, Northeast India & Andaman/Nicobar
+  if (
+    latitude >= 5.5 &&
+    latitude <= 37.1 &&
+    longitude >= 68.0 &&
+    longitude <= 97.4 &&
+    !(latitude >= 14.0 && latitude < 21.5 && longitude > 94.0)
+  ) {
+    return 5.5
+  }
   // Myanmar
-  if (latitude >= 9.5 && latitude <= 28.5 && longitude > 92.7 && longitude <= 101.2) return 6.5
-  // Tibet / China (rest of South/East Asia above 68 E)
-  if (latitude >= 20 && latitude <= 55 && longitude > 101.2 && longitude <= 135) return 8.0
+  if (latitude >= 9.5 && latitude <= 28.5 && longitude > 92.2 && longitude <= 101.2) return 6.5
   return Math.min(14, Math.max(-12, Math.round(longitude / 15)))
 }
 
