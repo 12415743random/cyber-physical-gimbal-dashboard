@@ -22,6 +22,8 @@ export interface DiagnosticResult {
   /** Estimated power loss assuming a fixed resistive load (P ∝ V²). */
   powerLoss: number | null
   angleError: number | null
+  /** Whether this result should trigger an alert dispatch. */
+  shouldDispatchAlert?: boolean
 }
 
 export function classifyDiagnostic({

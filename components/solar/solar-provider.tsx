@@ -324,7 +324,7 @@ function useSolarState() {
 
   const diagnostic: DiagnosticResult =
     rawDiagnostic.case === 'soiling' && !soilingConfirmed
-      ? { ...rawDiagnostic, case: 'inconclusive', severity: 'warning' as const, title: 'Telemetry Inconclusive — Monitoring', reason: 'Verifying voltage deficit…', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
+      ? { ...rawDiagnostic, case: 'inconclusive' as const, shouldDispatchAlert: false, title: 'Telemetry Inconclusive — Monitoring', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
       : rawDiagnostic
 
   const snapshotRef = useRef({ derived, localDateTime, expectedVoltage, diagnostic, targetAngle })
