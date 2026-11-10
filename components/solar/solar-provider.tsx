@@ -370,7 +370,6 @@ function useSolarState() {
       setAutoSync(true)
       setActiveScenario(id)
       setControlsKey((key) => key + 1)
-      lastSyncRef.current = { angle: scenServoAngle, at: Date.now() }
       // Immediately snap servo to the scenario's recommended angle
       const [year, monthIndex, day] = today.split('-').map(Number)
       const [scenHour, scenMinute] = scenario.time.split(':').map(Number)
@@ -379,6 +378,7 @@ function useSolarState() {
       const scenSample = simulateIrradiance(scenPos.elevation, scenario.cloud)
       const scenDecision = recommendServo(scenSample, scenPos.elevation, scenPos.optimalTilt)
       const scenServoAngle = clampServo(scenDecision.servoAngle)
+      lastSyncRef.current = { angle: scenServoAngle, at: Date.now() }
       void sendTilt(scenServoAngle, true, {
         poa: scenDecision.poaRecommended,
         ghi: scenario.lux !== null ? scenario.lux / LUMINOUS_EFFICACY : scenDecision.poaFlat,

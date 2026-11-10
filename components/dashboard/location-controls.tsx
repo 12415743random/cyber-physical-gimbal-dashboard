@@ -130,7 +130,7 @@ function NumberField({ label, value, min, max, step, onCommit }: NumberFieldProp
   const [draft, setDraft] = useState(String(value))
   const parsed = Number(draft)
   const isValid = draft.trim() !== '' && Number.isFinite(parsed) && parsed >= min && parsed <= max
-  const debounceRef = useRef<ReturnType<typeof window.setTimeout> | null>(null)
+  const debounceRef = useRef<number | null>(null)
 
   useEffect(() => {
     setDraft((prev) => (prev.trim() !== '' && Number(prev) === value ? prev : String(value)))
