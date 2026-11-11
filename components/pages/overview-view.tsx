@@ -68,7 +68,7 @@ const BLOCKS = [
   {
     id: '1',
     title: 'Hardware sensors',
-    items: ['12V/10W PV Panel', '0–25V Sensor (A0)', 'GL5528 LDR Lux (A1)', 'Ambient Temp'],
+    items: ['12V PV Panel', '0–25V Sensor (A0)', 'GL5528 LDR Lux (A1)', 'Ambient Temp'],
   },
   {
     id: '2',

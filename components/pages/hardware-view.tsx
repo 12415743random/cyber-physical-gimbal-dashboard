@@ -12,7 +12,7 @@ const PINOUT = [
   {
     uno: 'Solar input',
     esp32: 'Solar input',
-    part: '12V / 10W Monocrystalline PV Panel',
+    part: '12V Monocrystalline PV Panel',
     note: 'Source under test, feeds the voltage divider',
   },
   {

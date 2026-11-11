@@ -22,7 +22,7 @@ const HARDWARE = [
   'SG90 / MG996R servo · PWM Pin 9 / 18',
   '0–25V voltage divider · R1 = 30 kΩ, R2 = 7.5 kΩ',
   'GL5528 LDR + 10 kΩ pull-down',
-  '12V / 10W Monocrystalline PV Panel',
+  '12V Monocrystalline PV Panel',
 ]
 
 const SOFTWARE = [

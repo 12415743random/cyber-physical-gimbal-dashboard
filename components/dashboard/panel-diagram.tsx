@@ -322,7 +322,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
               </text>
             </g>
             <text x={12} y={20} fill={day ? 'oklch(0.22 0.03 55)' : 'oklch(0.92 0.02 80)'} fontWeight={600}>
-              {'12 V / 10 W Mono-Si · SG90 / MG996R · PWM D9'}
+              {'12 V Mono-Si · SG90 / MG996R · PWM D9'}
             </text>
             <text x={12} y={34} fill={day ? 'oklch(0.35 0.03 60)' : 'oklch(0.78 0.02 80)'}>
               {day ? `α ${position.elevation.toFixed(1)}° · γ ${position.azimuth.toFixed(0)}° ${compassDirection(position.azimuth)}` : 'Sun below horizon'}
