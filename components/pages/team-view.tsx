@@ -366,9 +366,9 @@ export function TeamView() {
             className="absolute inset-0 size-full"
           >
             <g fill="white" fillOpacity="0.045">
-              <polygon points="520,0 590,0 480,320 410,320" />
-              <polygon points="615,0 655,0 545,320 505,320" />
-              <polygon points="680,0 704,0 594,320 570,320" />
+              <polygon points="470,0 540,0 430,320 360,320" />
+              <polygon points="565,0 605,0 495,320 455,320" />
+              <polygon points="630,0 654,0 544,320 520,320" />
             </g>
             {/* Subtle apex contour arc & sector ticks */}
             <circle cx="710" cy="160" r="190" fill="none" stroke="white" strokeOpacity="0.09" strokeWidth="1.2" strokeDasharray="10 14" />
@@ -383,12 +383,12 @@ export function TeamView() {
                 <rect key={`b-${i}`} x={665 + i * 18} y={301} width="9" height="9" />
               ))}
             </g>
+            {/* Precision-aligned F7 vector watermark locked to the 18.97° chevron angle */}
+            <g transform="translate(620, 156) skewX(-18.97) scale(0.62)" fill="white" fillOpacity="0.06">
+              <path d="M 0 0 H 126 V 40 H 42 V 82 H 106 V 120 H 42 V 200 H 0 Z" />
+              <path transform="translate(148, 0)" d="M 0 0 H 126 V 40 L 106 200 H 64 L 84 40 H 0 Z" />
+            </g>
           </svg>
-
-          {/* Subtle oversized racing group watermark */}
-          <span className="absolute -bottom-8 right-6 select-none font-mono text-[168px] font-black italic leading-none tracking-tighter text-white/[0.055]">
-            F7
-          </span>
         </div>
 
         <div className="relative z-10 flex flex-col gap-5">

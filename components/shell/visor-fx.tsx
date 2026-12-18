@@ -382,12 +382,17 @@ export function VisorFx() {
               <rect key={`gb-${i}`} x={1240 + i * 20} y={866} width="10" height="10" />
             ))}
           </g>
-        </svg>
 
-        {/* Oversized soft racing group watermark behind frosted glass */}
-        <span className="pointer-events-none fixed -bottom-10 right-10 select-none font-mono text-[220px] font-black italic leading-none tracking-tighter text-foreground/[0.06] dark:text-white/[0.065] md:text-[290px]">
-          F7
-        </span>
+          {/* Precision-aligned F7 vector watermark locked to the 17.28° chevron angle */}
+          <g
+            transform="translate(1144, 625) skewX(-17.28)"
+            fill="currentColor"
+            className="opacity-[0.06] dark:opacity-[0.065]"
+          >
+            <path d="M 0 0 H 126 V 40 H 42 V 82 H 106 V 120 H 42 V 200 H 0 Z" />
+            <path transform="translate(148, 0)" d="M 0 0 H 126 V 40 L 106 200 H 64 L 84 40 H 0 Z" />
+          </g>
+        </svg>
       </div>
 
       {/* Razor-thin top scroll progress hairline */}
