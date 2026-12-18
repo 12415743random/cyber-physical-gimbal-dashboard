@@ -14,7 +14,7 @@ import { useSolar } from '@/components/solar/solar-provider'
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [entered, setEntered] = useState(false)
 

@@ -167,9 +167,27 @@ export function VisorFx() {
       : null
     if (mo && main) mo.observe(main, { childList: true })
 
+    // Sync `100%` scroll indicator whenever the final chapter is visible & ensure bottom scroll reaches 100%
+    const lastBlock = targets[targets.length - 1]
+    const scrollBottomSync = () => {
+      const y = window.scrollY
+      const docHeight = document.documentElement.scrollHeight
+      if (y + window.innerHeight >= docHeight - 6) {
+        if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)'
+        if (progressLabelRef.current) progressLabelRef.current.textContent = '100%'
+        if (chapters.length > 0) setActiveDot(chapters.length - 1)
+        if (slideCounterRef.current) {
+          slideCounterRef.current.textContent = `${String(targets.length).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
+        }
+        lastBlock?.classList.add('is-in-view')
+      }
+    }
+    window.addEventListener('scroll', scrollBottomSync, { passive: true })
+
     return () => {
       window.clearTimeout(startId)
       window.removeEventListener('solar-step-enter', onEnterReveal)
+      window.removeEventListener('scroll', scrollBottomSync)
       observer.disconnect()
       mo?.disconnect()
       targets.forEach((el) => {
@@ -185,8 +203,10 @@ export function VisorFx() {
     const update = () => {
       rafId = 0
       const y = window.scrollY
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      const pct = Math.max(0, Math.min(1, y / maxScroll))
+      const docHeight = document.documentElement.scrollHeight
+      const maxScroll = Math.max(1, docHeight - window.innerHeight)
+      const nearBottom = y + window.innerHeight >= docHeight - 6 || maxScroll - y <= 4
+      const pct = nearBottom ? 1 : Math.max(0, Math.min(1, y / maxScroll))
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`
       }
@@ -209,10 +229,13 @@ export function VisorFx() {
     }
 
     update()
+    const ro = new ResizeObserver(onScroll)
+    ro.observe(document.documentElement)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId)
+      ro.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
