@@ -122,7 +122,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </a>{' '}
                   (CC BY 4.0)
                 </p>
-                <p className="font-mono font-semibold uppercase tracking-wider text-primary">DSCE · CSE-F · G7 · 2026–27</p>
+                <p className="font-mono font-semibold uppercase tracking-wider text-primary">DSCE · CSE-F · F7 · 2026–27</p>
               </div>
             </footer>
           </main>
@@ -145,7 +145,7 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
             </span>
           </div>
           <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            ESP32 // G7 LAB
+            ESP32 // F7 LAB
           </p>
         </div>
       )}

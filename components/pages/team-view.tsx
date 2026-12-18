@@ -248,7 +248,7 @@ function MemberCard({
             </span>
             <div className="min-w-0">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                Member {member.code} · G7
+                Member {member.code} · F7
               </p>
               <p className="truncate text-base font-bold italic tracking-tight text-foreground">{member.name}</p>
             </div>
@@ -387,7 +387,7 @@ export function TeamView() {
 
           {/* Subtle oversized racing group watermark */}
           <span className="absolute -bottom-8 right-6 select-none font-mono text-[168px] font-black italic leading-none tracking-tighter text-white/[0.055]">
-            G7
+            F7
           </span>
         </div>
 

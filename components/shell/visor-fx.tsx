@@ -386,7 +386,7 @@ export function VisorFx() {
 
         {/* Oversized soft racing group watermark behind frosted glass */}
         <span className="pointer-events-none fixed -bottom-10 right-10 select-none font-mono text-[220px] font-black italic leading-none tracking-tighter text-foreground/[0.06] dark:text-white/[0.065] md:text-[290px]">
-          G7
+          F7
         </span>
       </div>
 
