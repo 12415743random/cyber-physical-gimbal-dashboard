@@ -64,24 +64,30 @@ export function KpiCards({ position, decision }: { position: SolarPosition; deci
       {kpis.map((kpi) => (
         <Card
           key={kpi.label}
-          className={kpi.highlight ? 'bg-primary text-primary-foreground ring-primary' : undefined}
+          className={
+            kpi.highlight
+              ? 'ln-spot border-primary bg-primary text-primary-foreground shadow-[0_14px_38px_-14px_var(--primary)] ring-1 ring-primary hover:bg-primary/95'
+              : 'ln-spot'
+          }
         >
-          <CardContent className="flex flex-col gap-3">
+          <CardContent className="relative z-10 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2">
               <span
                 className={
-                  kpi.highlight ? 'text-sm font-medium' : 'text-sm font-medium text-muted-foreground'
+                  kpi.highlight
+                    ? 'font-mono text-[11px] font-bold uppercase tracking-[0.12em]'
+                    : 'font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-muted-foreground'
                 }
               >
                 {kpi.label}
               </span>
-              <kpi.icon className="size-5 shrink-0 opacity-80" aria-hidden="true" />
+              <kpi.icon className="size-4 shrink-0 opacity-85" aria-hidden="true" />
             </div>
-            <p className="font-mono text-3xl font-semibold tracking-tight tabular-nums">
+            <p className="font-mono text-3xl font-bold italic tracking-tight tabular-nums">
               {kpi.value}
-              {kpi.unit && <span className="ml-0.5 text-2xl opacity-70">{kpi.unit}</span>}
+              {kpi.unit && <span className="ml-0.5 text-2xl opacity-75">{kpi.unit}</span>}
             </p>
-            <p className={kpi.highlight ? 'text-xs opacity-80' : 'text-xs text-muted-foreground'}>{kpi.hint}</p>
+            <p className={kpi.highlight ? 'text-xs font-medium opacity-85' : 'text-xs text-muted-foreground'}>{kpi.hint}</p>
           </CardContent>
         </Card>
       ))}

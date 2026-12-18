@@ -209,18 +209,18 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
 
           {/* Fixed BH1750 light sensor mast on the base */}
           <g aria-label="BH1750 light sensor mast">
-            <rect x={PIVOT.x + 86} y={GROUND_Y - 38} width={3} height={38} fill="oklch(0.48 0.02 260)" />
-            <rect x={PIVOT.x + 81} y={GROUND_Y - 43} width={13} height={6} rx={1.5} fill="oklch(0.32 0.08 240)" />
-            <rect x={PIVOT.x + 83} y={GROUND_Y - 45} width={9} height={2.5} rx={0.8} fill="oklch(0.75 0.14 85)" />
-            <text x={PIVOT.x + 88} y={GROUND_Y + 12} textAnchor="middle" fontSize={7.5} className="fill-muted-foreground font-mono">
+            <rect x={PIVOT.x + 148} y={GROUND_Y - 38} width={3} height={38} fill="oklch(0.48 0.02 260)" />
+            <rect x={PIVOT.x + 143} y={GROUND_Y - 43} width={13} height={6} rx={1.5} fill="oklch(0.32 0.08 240)" />
+            <rect x={PIVOT.x + 145} y={GROUND_Y - 45} width={9} height={2.5} rx={0.8} fill="oklch(0.75 0.14 85)" />
+            <text x={PIVOT.x + 150} y={GROUND_Y + 12} textAnchor="middle" fontSize={7.5} className="fill-muted-foreground font-mono">
               BH1750
             </text>
           </g>
 
           <g>
-            <rect x={PIVOT.x - 19} y={PIVOT.y + 2} width={38} height={20} rx={2} fill="oklch(0.42 0.12 255)" />
-            <rect x={PIVOT.x - 25} y={PIVOT.y + 8} width={50} height={4} rx={1} fill="oklch(0.42 0.12 255)" />
-            <text x={PIVOT.x} y={PIVOT.y + 16} textAnchor="middle" fontSize={7} fill="white" className="font-mono">
+            <rect x={PIVOT.x - 19} y={PIVOT.y + 8} width={38} height={20} rx={2.5} fill="#1f2228" stroke="rgba(255,255,255,0.22)" strokeWidth={1} />
+            <rect x={PIVOT.x - 25} y={PIVOT.y + 14} width={50} height={4} rx={1} fill="#2c3038" />
+            <text x={PIVOT.x} y={PIVOT.y + 21} textAnchor="middle" fontSize={6.5} fill="white" className="font-mono">
               MG996R
             </text>
           </g>

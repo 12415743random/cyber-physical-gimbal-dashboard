@@ -1,13 +1,86 @@
-import type { ReactNode } from 'react'
-import { BookOpen, Building2, GraduationCap, Lightbulb, Mail, Phone, Target, Wrench } from 'lucide-react'
+'use client'
+
+import { useState, type ReactNode } from 'react'
+import {
+  BookOpen,
+  Building2,
+  Calendar,
+  Check,
+  Copy,
+  GraduationCap,
+  Lightbulb,
+  Mail,
+  Phone,
+  Target,
+  UserCheck,
+  Wrench,
+} from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageIntro } from '@/components/solar/page-intro'
+import { cn } from '@/lib/utils'
 
-const TEAM = [
-  { name: 'Darshil Kataria', usn: '26UGDS1814', phone: '7600639454', email: 'darshilkataria050608@gmail.com' },
-  { name: 'Rithvik R Nair', usn: '26UGDS1811', phone: '9359962290', email: 'rithviknair73@gmail.com' },
-  { name: 'Neeraj Kumar', usn: '26UGDS1813', phone: '9050032304', email: 'neerajsahu1117@gmail.com' },
-  { name: 'Pushkar Maurya', usn: '26UGDS1809', phone: '8340108060', email: 'pushkarmaurya6@proton.me' },
+interface Member {
+  code: string
+  name: string
+  usn: string
+  phone: string
+  email: string
+  accent: string
+  bar: string
+  badge: string
+  border: string
+  tint: string
+}
+
+const TEAM: Member[] = [
+  {
+    code: '01',
+    name: 'Darshil Kataria',
+    usn: '26UGDS1814',
+    phone: '7600639454',
+    email: 'darshilkataria050608@gmail.com',
+    accent: 'text-chart-1',
+    bar: 'bg-chart-1',
+    badge: 'bg-chart-1 text-primary-foreground',
+    border: 'border-chart-1',
+    tint: 'bg-chart-1/12',
+  },
+  {
+    code: '02',
+    name: 'Rithvik R Nair',
+    usn: '26UGDS1811',
+    phone: '9359962290',
+    email: 'rithviknair73@gmail.com',
+    accent: 'text-chart-2',
+    bar: 'bg-chart-2',
+    badge: 'bg-chart-2 text-white',
+    border: 'border-chart-2',
+    tint: 'bg-chart-2/12',
+  },
+  {
+    code: '03',
+    name: 'Neeraj Kumar',
+    usn: '26UGDS1813',
+    phone: '9050032304',
+    email: 'neerajsahu1117@gmail.com',
+    accent: 'text-chart-3',
+    bar: 'bg-chart-3',
+    badge: 'bg-chart-3 text-white',
+    border: 'border-chart-3',
+    tint: 'bg-chart-3/12',
+  },
+  {
+    code: '04',
+    name: 'Pushkar Maurya',
+    usn: '26UGDS1809',
+    phone: '8340108060',
+    email: 'pushkarmaurya6@proton.me',
+    accent: 'text-chart-4',
+    bar: 'bg-chart-5',
+    badge: 'bg-chart-5 text-primary-foreground',
+    border: 'border-chart-5',
+    tint: 'bg-chart-5/20',
+  },
 ]
 
 const FACTS = [
@@ -54,103 +127,289 @@ const initials = (name: string) =>
     .join('')
 
 function SectionCard({
+  code,
   icon: Icon,
   title,
+  accentBar = 'bg-primary',
   children,
   className,
 }: {
+  code?: string
   icon: typeof BookOpen
   title: string
+  accentBar?: string
   children: ReactNode
   className?: string
 }) {
   return (
-    <Card className={className}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Icon className="size-4 text-primary" aria-hidden="true" />
-          {title}
+    <Card className={cn('ln-spot relative overflow-hidden rounded-sm', className)}>
+      <span className={cn('absolute inset-y-0 left-0 w-1', accentBar)} aria-hidden="true" />
+      <CardHeader className="relative z-10">
+        <CardTitle className="flex items-center justify-between gap-2 text-base">
+          <span className="flex items-center gap-2 font-bold uppercase tracking-tight">
+            <Icon className="size-4 text-primary" aria-hidden="true" />
+            {title}
+          </span>
+          {code && <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">{code}</span>}
         </CardTitle>
       </CardHeader>
-      <CardContent className="text-sm leading-relaxed text-muted-foreground">{children}</CardContent>
+      <CardContent className="relative z-10 text-sm leading-relaxed text-muted-foreground">{children}</CardContent>
+    </Card>
+  )
+}
+
+function CopyButton({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopy = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {}
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={(e) => void handleCopy(e)}
+      aria-label={copied ? `${label} copied` : `Copy ${label}`}
+      title={copied ? 'Copied!' : `Copy ${label}`}
+      className="ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-sm border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {copied ? <Check className="size-3 text-chart-2" aria-hidden="true" /> : <Copy className="size-3" aria-hidden="true" />}
+    </button>
+  )
+}
+
+function MemberCard({
+  member,
+  selected,
+  onSelect,
+}: {
+  member: Member
+  selected: boolean
+  onSelect: () => void
+}) {
+  const [copiedUsn, setCopiedUsn] = useState(false)
+
+  const copyUsn = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    try {
+      await navigator.clipboard.writeText(member.usn)
+      setCopiedUsn(true)
+      window.setTimeout(() => setCopiedUsn(false), 1600)
+    } catch {}
+  }
+
+  return (
+    <Card
+      onClick={onSelect}
+      role="button"
+      tabIndex={0}
+      aria-pressed={selected}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onSelect()
+        }
+      }}
+      className={cn(
+        'ln-spot ln-sweep group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-sm transition-all duration-200 hover:-translate-y-1',
+        selected && cn(member.border, 'ring-1 ring-current/20 shadow-lg'),
+      )}
+    >
+      {/* Signature member top bar */}
+      <span className={cn('h-1 w-full', member.bar)} aria-hidden="true" />
+
+      {/* Oversized faded motorsport index watermark */}
+      <span
+        className="pointer-events-none absolute -right-2 -top-4 select-none font-mono text-[96px] font-black italic leading-none opacity-[0.045] transition-transform duration-300 group-hover:translate-x-[-4px] group-hover:opacity-[0.08] dark:opacity-[0.06]"
+        aria-hidden="true"
+      >
+        {member.code}
+      </span>
+
+      <CardContent className="relative z-10 flex h-full flex-col gap-4 pt-5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span
+              className={cn(
+                'flex size-12 shrink-0 items-center justify-center rounded-sm font-mono text-base font-black italic tracking-tight shadow-sm transition-transform duration-200 group-hover:-rotate-3',
+                member.badge,
+              )}
+              aria-hidden="true"
+            >
+              {initials(member.name)}
+            </span>
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                Member {member.code} · G7
+              </p>
+              <p className="truncate text-base font-bold italic tracking-tight text-foreground">{member.name}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={(e) => void copyUsn(e)}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-foreground/30',
+              member.tint,
+            )}
+            title="Click to copy USN"
+          >
+            <span>USN {member.usn}</span>
+            {copiedUsn ? <Check className="size-3 text-chart-2" aria-hidden="true" /> : <Copy className="size-2.5 opacity-60" aria-hidden="true" />}
+          </button>
+          <span className="rounded-sm border bg-secondary/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            CSE-F
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-1.5 border-t pt-3">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Phone className={cn('size-3.5 shrink-0', member.accent)} aria-hidden="true" />
+            <a
+              href={`tel:+91${member.phone}`}
+              onClick={(e) => e.stopPropagation()}
+              className="font-mono tabular-nums hover:text-foreground hover:underline"
+            >
+              +91 {member.phone}
+            </a>
+            <CopyButton value={member.phone} label={`${member.name} phone`} />
+          </div>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Mail className={cn('size-3.5 shrink-0', member.accent)} aria-hidden="true" />
+            <a
+              href={`mailto:${member.email}`}
+              onClick={(e) => e.stopPropagation()}
+              className="min-w-0 truncate text-[11px] hover:text-foreground hover:underline"
+              title={member.email}
+            >
+              {member.email}
+            </a>
+            <CopyButton value={member.email} label={`${member.name} email`} />
+          </div>
+        </div>
+
+        <div className="mt-auto flex items-center gap-2 pt-1">
+          <a
+            href={`mailto:${member.email}`}
+            onClick={(e) => e.stopPropagation()}
+            className="ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border bg-secondary/60 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            <Mail className="size-3" aria-hidden="true" />
+            Email
+          </a>
+          <a
+            href={`tel:+91${member.phone}`}
+            onClick={(e) => e.stopPropagation()}
+            className="ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border bg-secondary/60 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground/40 hover:bg-accent"
+          >
+            <Phone className="size-3" aria-hidden="true" />
+            Call
+          </a>
+        </div>
+      </CardContent>
     </Card>
   )
 }
 
 export function TeamView() {
+  const [selectedUsn, setSelectedUsn] = useState<string | null>(TEAM[0].usn)
+
   return (
     <>
       <PageIntro eyebrow="06 / Project Team & Synopsis" title="Project Team & Synopsis">
-        First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7
+        First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7 · Dayananda Sagar College of Engineering
       </PageIntro>
 
-      <Card>
-        <CardContent className="flex flex-col gap-4 md:flex-row md:items-start">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
-            <Building2 className="size-6" aria-hidden="true" />
-          </span>
-          <div className="flex flex-col gap-1">
-            <p className="text-lg font-semibold tracking-tight text-balance">
-              Dayananda Sagar College of Engineering (DSCE)
-            </p>
+      {/* Individual team member roster — primary focal point right beneath intro */}
+      <section className="flex flex-col gap-3" aria-labelledby="roster-heading">
+        <div className="flex items-end justify-between gap-4">
+          <h3 id="roster-heading" className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-foreground">
+            Team Roster · CSE &apos;F&apos; Group 7
+          </h3>
+          <p className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:block">
+            Click a card to highlight · Copy USN, phone, or email
+          </p>
+        </div>
 
-            <p className="text-sm text-muted-foreground">(An Autonomous Institution affiliated to VTU, Belagavi)</p>
-            <p className="mt-2 text-sm font-medium">Department of Computer Science and Engineering</p>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              First Year Mini-Project Synopsis · CSE &apos;F&apos; Group 7
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card className="shrink-0">
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FACTS.map((f) => (
-            <div key={f.label} className="flex flex-col gap-1 rounded-lg border bg-muted/30 p-3.5">
-              <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">{f.label}</dt>
-              <dd className="text-sm font-semibold text-foreground">{f.value}</dd>
-            </div>
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {TEAM.map((m) => (
+            <li key={m.usn}>
+              <MemberCard
+                member={m}
+                selected={selectedUsn === m.usn}
+                onSelect={() => setSelectedUsn((cur) => (cur === m.usn ? null : m.usn))}
+              />
+            </li>
           ))}
-        </CardContent>
-      </Card>
+        </ul>
+      </section>
 
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {TEAM.map((m) => (
-          <li key={m.usn}>
-            <Card className="h-full">
-              <CardContent className="flex flex-col gap-3">
-                <span
-                  className="flex size-11 items-center justify-center rounded-full bg-primary/15 font-mono text-sm font-semibold text-primary"
-                  aria-hidden="true"
-                >
-                  {initials(m.name)}
-                </span>
-                <div>
-                  <p className="font-medium">{m.name}</p>
-                  <p className="font-mono text-xs text-muted-foreground">USN {m.usn}</p>
-                </div>
-                <a
-                  href={`tel:+91${m.phone}`}
-                  className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary"
-                >
-                  <Phone className="size-3.5 shrink-0" aria-hidden="true" />
-                  {m.phone}
-                </a>
-                <a
-                  href={`mailto:${m.email}`}
-                  className="flex items-center gap-1.5 break-all text-xs text-muted-foreground hover:text-primary"
-                >
-                  <Mail className="size-3.5 shrink-0" aria-hidden="true" />
-                  {m.email}
-                </a>
-              </CardContent>
-            </Card>
-          </li>
-        ))}
-      </ul>
+      {/* Compact DSCE institution anchor strip — deep teal with crisp white ink */}
+      <div className="ln-sweep relative overflow-hidden rounded-sm bg-[#165E68] p-5 text-white shadow-xl md:p-6">
+        <div className="relative z-10 flex flex-col gap-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-3.5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-white/25 bg-white/15 text-white">
+                <Building2 className="size-5" aria-hidden="true" />
+              </span>
+              <div className="flex flex-col gap-0.5">
+                <p className="text-base font-extrabold italic tracking-tight text-balance">
+                  Dayananda Sagar College of Engineering (DSCE)
+                </p>
+                <p className="text-xs text-white/80">
+                  (An Autonomous Institution affiliated to VTU, Belagavi) · Dept. of CSE
+                </p>
+              </div>
+            </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <SectionCard icon={GraduationCap} title="Introduction" className="h-full">
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-white/25 bg-white/12 px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white">
+                <UserCheck className="size-3.5" aria-hidden="true" />
+                Dr. Anupama Girish
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#F09B26] px-2.5 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#1A1308]">
+                <Calendar className="size-3.5" aria-hidden="true" />
+                Sep 2026 – Jan 2027
+              </span>
+            </div>
+          </div>
+
+          <dl className="grid gap-px overflow-hidden rounded-sm border border-white/20 bg-white/20 sm:grid-cols-2 lg:grid-cols-4">
+            {FACTS.map((f) => (
+              <div key={f.label} className="flex flex-col gap-0.5 bg-[#124E57] p-3">
+                <dt className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-white/70">
+                  {f.label}
+                </dt>
+                <dd className="text-xs font-semibold text-white">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Visual semester timeline track */}
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+              <span>Sep 2026 · Kickoff</span>
+              <span className="text-[#F8C46C]">Project Timeline</span>
+              <span>Jan 2027 · Viva</span>
+            </div>
+            <div className="h-1.5 w-full overflow-hidden bg-white/20">
+              <div className="ln-accent-rule h-full w-4/5 bg-[#F09B26]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Synopsis cards */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <SectionCard code="S01" icon={GraduationCap} title="Introduction" accentBar="bg-chart-1" className="h-full">
           <p>
             Solar photovoltaic output depends on how directly sunlight strikes the panel and how clean its surface is.
             Most rooftop and rural installations use a fixed tilt and are cleaned on guesswork, so energy is silently
@@ -159,14 +418,14 @@ export function TeamView() {
             automatically.
           </p>
         </SectionCard>
-        <SectionCard icon={Target} title="Project Problem Statement" className="h-full">
+        <SectionCard code="S02" icon={Target} title="Problem Statement" accentBar="bg-chart-3" className="h-full">
           <p>
             Rooftop and rural solar installations suffer 25% to 35% power degradation due to particulate dust deposition
             (soiling) and static tilt angles. Expensive thermal imaging drones or monthly inverter bills fail to isolate
             whether the loss comes from dirt, misalignment or simply low light.
           </p>
         </SectionCard>
-        <SectionCard icon={Lightbulb} title="Proposed Solution" className="h-full">
+        <SectionCard code="S03" icon={Lightbulb} title="Proposed Solution" accentBar="bg-chart-2" className="h-full">
           <p>
             An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
             forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
@@ -175,33 +434,53 @@ export function TeamView() {
             alerts.
           </p>
         </SectionCard>
-        <SectionCard icon={Wrench} title="Platform Used for Implementation" className="h-full">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Hardware</p>
-              <ul className="flex list-disc flex-col gap-1 pl-4">
-                {HARDWARE.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-primary">Software</p>
-              <ul className="flex list-disc flex-col gap-1 pl-4">
-                {SOFTWARE.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </SectionCard>
       </div>
 
-      <SectionCard icon={BookOpen} title="References (IEEE)">
-        <ol className="flex flex-col gap-3">
+      {/* Platform stack */}
+      <SectionCard code="STACK" icon={Wrench} title="Platform Used for Implementation" accentBar="bg-chart-1">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="flex flex-col gap-2.5">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-1">
+              Hardware ({HARDWARE.length})
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {HARDWARE.map((h) => (
+                <li
+                  key={h}
+                  className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10"
+                >
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col gap-2.5">
+            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-2">
+              Software ({SOFTWARE.length})
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {SOFTWARE.map((s) => (
+                <li
+                  key={s}
+                  className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-chart-2/60 hover:bg-chart-2/10"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </SectionCard>
+
+      {/* IEEE References */}
+      <SectionCard code="IEEE" icon={BookOpen} title="References (IEEE)" accentBar="bg-chart-3">
+        <ol className="flex flex-col divide-y">
           {REFERENCES.map((ref, i) => (
-            <li key={ref} className="flex gap-3">
-              <span className="font-mono text-xs text-primary">[{i + 1}]</span>
+            <li
+              key={ref}
+              className="flex gap-3 py-3 first:pt-0 last:pb-0 transition-colors hover:text-foreground"
+            >
+              <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-primary">[{i + 1}]</span>
               <span>{ref}</span>
             </li>
           ))}

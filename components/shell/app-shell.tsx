@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils'
 import { NAV_ITEMS } from './nav-items'
 import { ThemeToggle } from './theme-toggle'
 import { StatusHeader } from './status-header'
+import { VisorFx } from './visor-fx'
+import { SolarPreloader } from './solar-preloader'
 import { useSolar } from '@/components/solar/solar-provider'
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -30,11 +32,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <SolarPreloader />
+      <VisorFx />
       <div className="flex flex-1">
         <aside
           className={cn(
-            'sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground backdrop-blur-xl transition-[width] duration-300 lg:flex',
-            collapsed ? 'w-[68px]' : 'w-64',
+            'sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground backdrop-blur-2xl transition-[width] duration-300 lg:flex',
+            collapsed ? 'w-[72px]' : 'w-[294px]',
           )}
           aria-label="Primary"
         >
@@ -98,18 +102,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             }
           />
-          <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
+          <main
+            key={pathname}
+            className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 md:px-6 md:py-8"
+          >
             {children}
-            <footer className="mt-auto rounded-xl border bg-card px-4 py-3 text-xs leading-relaxed text-muted-foreground shadow-2xs">
+            <footer className="ln-glass mt-auto rounded-sm border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <p>
                   NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}
-                  <a href="https://open-meteo.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline underline-offset-2">
+                  <a href="https://open-meteo.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline decoration-primary underline-offset-2 hover:text-primary">
                     Open-Meteo
                   </a>{' '}
                   (CC BY 4.0)
                 </p>
-                <p className="font-mono font-medium text-foreground">DSCE · CSE-F · G7 · 2026–27</p>
+                <p className="font-mono font-semibold uppercase tracking-wider text-primary">DSCE · CSE-F · G7 · 2026–27</p>
               </div>
             </footer>
           </main>
@@ -124,10 +131,15 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
     <div className={cn('flex h-16 items-center gap-3 border-b px-3.5', collapsed && 'justify-center px-0')}>
       <ThemeToggle />
       {!collapsed && (
-        <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm font-semibold tracking-tight">Solar-Step</p>
-          <p className="truncate font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-            Edge Optimizer · G7
+        <div className="min-w-0 leading-none">
+          <div className="flex items-center gap-1.5">
+            <p className="truncate text-sm font-black italic uppercase tracking-tight">Solar-Step</p>
+            <span className="rounded-sm bg-primary/15 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-primary">
+              V2
+            </span>
+          </div>
+          <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            ESP32 // G7 LAB
           </p>
         </div>
       )}
@@ -138,10 +150,11 @@ function SidebarBrand({ collapsed }: { collapsed: boolean }) {
 function SidebarNav({ pathname, collapsed }: { pathname: string; collapsed: boolean }) {
   const { diagnostic, link } = useSolar()
   return (
-    <nav className="flex flex-col gap-0.5 p-2.5">
+    <nav className="flex flex-col gap-1 p-3">
       {!collapsed && (
-        <p className="px-2 pb-1.5 pt-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-          Workspace
+        <p className="mb-1 flex items-center gap-2 px-2 pb-1.5 pt-1 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-muted-foreground">
+          <span className="size-1 bg-primary" aria-hidden="true" />
+          Workspace // Sectors
         </p>
       )}
       {NAV_ITEMS.map((item) => {
@@ -160,20 +173,25 @@ function SidebarNav({ pathname, collapsed }: { pathname: string; collapsed: bool
             aria-current={active ? 'page' : undefined}
             title={collapsed ? item.label : undefined}
             className={cn(
-              'group relative flex items-center gap-3 rounded-md px-2.5 py-2 text-sm transition-colors',
+              'ln-sweep group relative flex items-center gap-2.5 rounded-sm px-3 py-2.5 text-[11px] uppercase tracking-[0.11em] transition-all duration-200 hover:translate-x-1',
               active
-                ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
-                : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
-              collapsed && 'justify-center px-0',
+                ? 'bg-sidebar-accent font-black italic text-sidebar-accent-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
+                : 'font-semibold text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+              collapsed && 'justify-center px-0 hover:translate-x-0',
             )}
           >
-            {active && <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-primary" aria-hidden="true" />}
-            <Icon className={cn('size-4 shrink-0', active && 'text-primary')} aria-hidden="true" />
+            {active && <span className="ln-accent-rule absolute inset-y-1 left-0 w-1 rounded-r-full bg-primary" aria-hidden="true" />}
+            <Icon className={cn('size-4 shrink-0 transition-transform duration-200 group-hover:scale-110', active && 'text-primary')} aria-hidden="true" />
             {!collapsed && (
               <>
-                <span className="truncate">{item.label}</span>
-                <span className="ml-auto flex items-center gap-1 font-mono text-[10px] text-muted-foreground">
-                  {item.code}
+                <span className="truncate">{item.short}</span>
+                <span
+                  className={cn(
+                    'ml-auto flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.14em]',
+                    active ? 'text-primary' : 'text-muted-foreground/75 group-hover:text-foreground',
+                  )}
+                >
+                  [{item.code}]
                   {badge && (
                     <span
                       className={cn('inline-block size-1.5 rounded-full', badge)}

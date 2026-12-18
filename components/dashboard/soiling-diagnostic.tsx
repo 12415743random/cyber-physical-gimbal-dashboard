@@ -518,9 +518,9 @@ export function SoilingDiagnostic({
 
 function Metric({ label, value, hint, emphasis }: { label: string; value: string; hint?: string; emphasis?: boolean }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-lg border p-3">
+    <div className="ln-glass flex flex-col gap-0.5 rounded-xl border p-3">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className={cn('font-mono text-lg font-semibold tabular-nums', emphasis && 'text-destructive')}>{value}</dd>
+      <dd className={cn('whitespace-nowrap font-mono text-base font-semibold tabular-nums sm:text-lg', emphasis && 'text-destructive')}>{value}</dd>
       {hint && <dd className="text-xs text-muted-foreground">{hint}</dd>}
     </div>
   )

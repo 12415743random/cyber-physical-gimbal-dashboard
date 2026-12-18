@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils'
 import { REGIME_LABEL } from '@/lib/diffuse-model'
 import { MAX_HISTORY, useSolar } from '@/components/solar/solar-provider'
 import { ScenarioPresetBar } from '@/components/solar/scenario-controls'
-import { PageIntro } from '@/components/solar/page-intro'
+import { LnHeroCard } from '@/components/solar/ln-hero-card'
 import { NAV_ITEMS } from '@/components/shell/nav-items'
 
 const LAYERS = [
@@ -187,6 +187,16 @@ function BlockDiagram() {
   )
 }
 
+function ChapterBreak({ index, label }: { index: string; label: string }) {
+  return (
+    <div className="flex items-center gap-4 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-muted-foreground" aria-hidden="true">
+      <span className="text-primary">{index}</span>
+      <span className="h-px flex-1 bg-border" />
+      <span>{label}</span>
+    </div>
+  )
+}
+
 export function OverviewView() {
   const { derived, targetAngle, link, diagnostic, expectedVoltage, history, isCurrentRatioMode } = useSolar()
 
@@ -213,149 +223,169 @@ export function OverviewView() {
   ]
 
   return (
-    <>
-      <PageIntro eyebrow="01 / Overview & Architecture" title="Edge-Intelligent Angle & Efficiency Optimizer">
-        Solar-Step fuses a physics-based sun-position model with live weather to decide, every 30 seconds, the tilt that
-        maximises plane-of-array irradiance — then drives a real servo gimbal over USB and audits the panel for soiling.
-      </PageIntro>
+    <div className="flex flex-col">
+      {/* Chapter 01: Hero + Live KPI Grid */}
+      <div className="chapter-slide gap-6">
+        <LnHeroCard />
 
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4">
-        {kpis.map((k) => (
-          <div key={k.label} className="flex flex-col gap-1 bg-card p-4">
-            <dt className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{k.label}</dt>
-            <dd className="font-mono text-xl font-semibold capitalize tabular-nums">{k.value}</dd>
+        <dl className="ln-glass grid grid-cols-2 gap-px overflow-hidden rounded-sm border bg-border md:grid-cols-4">
+          {kpis.map((k) => (
+            <div
+              key={k.label}
+              className="ln-sweep group flex flex-col gap-1.5 bg-background/70 p-4 backdrop-blur-xl transition-colors duration-200 hover:bg-accent/60"
+            >
+              <dt className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <span>{k.label}</span>
+                <span className="inline-block size-1.5 rounded-full bg-border transition-colors group-hover:bg-primary" aria-hidden="true" />
+              </dt>
+              <dd className="font-mono text-2xl font-black italic capitalize tabular-nums tracking-tight">{k.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Chapter 02: Viva Presets + Architecture Layers */}
+      <div className="chapter-slide gap-10">
+        <ChapterBreak index="02" label="Presets & System Architecture" />
+
+        <section className="flex flex-col gap-3" aria-labelledby="viva-heading">
+          <div className="flex items-end justify-between gap-4">
+            <h3 id="viva-heading" className="text-xl font-black italic uppercase tracking-tight">
+              Faculty viva demo presets
+            </h3>
+            <p className="hidden text-xs text-muted-foreground md:block">One click sets clock, clouds, soiling and lux.</p>
           </div>
-        ))}
-      </dl>
+          <ScenarioPresetBar variant="full" />
+        </section>
 
-      <section className="flex flex-col gap-3" aria-labelledby="viva-heading">
-        <div className="flex items-end justify-between gap-4">
-          <h3 id="viva-heading" className="text-lg font-semibold tracking-tight">
-            Faculty viva demo presets
+        <section className="flex flex-col gap-3" aria-labelledby="arch-heading">
+          <h3 id="arch-heading" className="text-xl font-black italic uppercase tracking-tight">
+            Cyber-physical system architecture
           </h3>
-          <p className="hidden text-xs text-muted-foreground md:block">One click sets clock, clouds, soiling and lux.</p>
-        </div>
-        <ScenarioPresetBar variant="full" />
-      </section>
+          <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {LAYERS.map((layer, i) => {
+              const Icon = layer.icon
+              return (
+                <li key={layer.tag}>
+                  <Card className="ln-sweep group h-full transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60">
+                    <CardContent className="flex h-full flex-col gap-3">
+                      <div className="flex items-center justify-between">
+                        <span className="flex size-9 items-center justify-center rounded-sm border bg-secondary/70 text-primary transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
+                          <Icon className="size-4" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                          {layer.tag}
+                        </span>
+                      </div>
+                      <p className="font-bold italic tracking-tight">{layer.title}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{layer.body}</p>
+                      {i < LAYERS.length - 1 && (
+                        <p className="mt-auto font-mono text-[11px] text-muted-foreground">
+                          → feeds {LAYERS[i + 1].tag.split(' · ')[0]}
+                        </p>
+                      )}
+                    </CardContent>
+                  </Card>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      </div>
 
-      <section className="flex flex-col gap-3" aria-labelledby="arch-heading">
-        <h3 id="arch-heading" className="text-lg font-semibold tracking-tight">
-          Cyber-physical system architecture
-        </h3>
-        <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {LAYERS.map((layer, i) => {
-            const Icon = layer.icon
-            return (
-              <li key={layer.tag}>
-                <Card className="h-full">
-                  <CardContent className="flex h-full flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                      <span className="flex size-9 items-center justify-center rounded-md bg-primary/15 text-primary">
-                        <Icon className="size-4" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                        {layer.tag}
-                      </span>
-                    </div>
-                    <p className="font-medium">{layer.title}</p>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{layer.body}</p>
-                    {i < LAYERS.length - 1 && (
-                      <p className="mt-auto font-mono text-[11px] text-muted-foreground">
-                        → feeds {LAYERS[i + 1].tag.split(' · ')[0]}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              </li>
-            )
-          })}
-        </ol>
-      </section>
+      {/* Chapter 03: Bold Contrast Statement Block — Terracotta Problem vs. Solar Amber Solution */}
+      <div className="chapter-slide gap-6">
+        <ChapterBreak index="03" label="Problem vs. Proposed Solution" />
 
-      <section className="flex flex-col gap-3" aria-labelledby="ps-heading">
-        <h3 id="ps-heading" className="text-lg font-semibold tracking-tight">
-          Problem vs. solution — recovering ~30% soiling & tilt loss
-        </h3>
-        <div className="grid gap-3 lg:grid-cols-2">
-          <Card className="h-full border-destructive/40">
-            <CardContent className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <AlertTriangle className="size-4 text-destructive" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-destructive">Problem statement</span>
+        <section className="flex flex-col gap-4" aria-labelledby="ps-heading">
+          <h3 id="ps-heading" className="text-balance text-2xl font-black italic uppercase tracking-tight sm:text-3xl">
+            Recovering ~30% soiling &amp; tilt loss
+          </h3>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="ln-sweep flex flex-col justify-between gap-6 rounded-sm bg-[#B83E1E] p-7 text-white shadow-2xl md:p-9">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/90">
+                <AlertTriangle className="size-4" aria-hidden="true" />
+                <span>Problem Statement</span>
               </div>
-              <p className="text-3xl font-semibold tabular-nums">25–35%</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="font-mono text-6xl font-black italic leading-none tracking-tight sm:text-7xl">25–35%</p>
+              <p className="text-sm leading-relaxed text-white/92 sm:text-base">
                 Rooftop and rural solar installations suffer 25% to 35% power degradation (up to 30% in distributed
                 rooftop PV and 40% during heavy surface grime or solstice shifts) due to particulate dust deposition
                 (soiling) and static tilt angles, while expensive thermal imaging drones or monthly inverter bills fail
                 to isolate root causes.
               </p>
-            </CardContent>
-          </Card>
-          <Card className="h-full border-primary/40">
-            <CardContent className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <Lightbulb className="size-4 text-primary" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase tracking-widest text-primary">Proposed solution</span>
+            </div>
+
+            <div className="ln-sweep flex flex-col justify-between gap-6 rounded-sm bg-[#F09B26] p-7 text-[#1A1308] shadow-2xl md:p-9">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#1A1308]/85">
+                <Lightbulb className="size-4" aria-hidden="true" />
+                <span>Proposed Solution</span>
               </div>
-              <p className="text-3xl font-semibold tabular-nums">Closed-loop</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="font-mono text-5xl font-black italic uppercase leading-none tracking-tight sm:text-6xl">
+                Closed-Loop
+              </p>
+              <p className="text-sm font-medium leading-relaxed text-[#1A1308]/90 sm:text-base">
                 Integrated cyber-physical platform combining Spencer/NOAA astronomical sun vectors with Open-Meteo
                 hourly DNI/DHI forecasts. Actively tracks sun elevation under clear-sky beams, predictively flattens the
                 panel (0°–12°) under overcast skies using the Diffuse Sky View-Factor Tilt Optimization Model, and uses
                 dual INA219 current sensors, a clean reference cell, a 0–25V divider, and a BH1750 lux sensor to
                 isolate dust soiling and dispatch Blynk/IFTTT mobile alerts.
               </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+            </div>
+          </div>
+        </section>
+      </div>
 
-      <BlockDiagram />
+      {/* Chapter 04: Block Diagram + Applications + Explore Modules */}
+      <div className="chapter-slide gap-8">
+        <ChapterBreak index="04" label="Block Diagram & Applications" />
 
-      <section className="flex flex-col gap-3" aria-labelledby="apps-heading">
-        <h3 id="apps-heading" className="text-lg font-semibold tracking-tight">
-          Real-world applications
-        </h3>
-        <ul className="grid gap-3 md:grid-cols-3">
-          {APPLICATIONS.map((app) => {
-            const Icon = app.icon
+        <BlockDiagram />
+
+        <section className="flex flex-col gap-3" aria-labelledby="apps-heading">
+          <h3 id="apps-heading" className="text-xl font-black italic uppercase tracking-tight">
+            Real-world applications
+          </h3>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {APPLICATIONS.map((app) => {
+              const Icon = app.icon
+              return (
+                <li key={app.title}>
+                  <Card className="h-full">
+                    <CardContent className="flex flex-col gap-3">
+                      <span className="flex size-9 items-center justify-center rounded-sm border bg-secondary/70 text-primary">
+                        <Icon className="size-4" aria-hidden="true" />
+                      </span>
+                      <p className="font-bold italic tracking-tight">{app.title}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">{app.body}</p>
+                    </CardContent>
+                  </Card>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+
+        <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5" aria-label="Explore modules">
+          {NAV_ITEMS.slice(1).map((item) => {
+            const Icon = item.icon
             return (
-              <li key={app.title}>
-                <Card className="h-full">
-                  <CardContent className="flex flex-col gap-3">
-                    <span className="flex size-9 items-center justify-center rounded-md bg-primary/15 text-primary">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </span>
-                    <p className="font-medium">{app.title}</p>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{app.body}</p>
-                  </CardContent>
-                </Card>
-              </li>
+              <Link
+                key={item.href}
+                href={item.href}
+                className="ln-sweep group flex items-center gap-3 rounded-sm border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary"
+              >
+                <Icon className="size-4 text-primary" aria-hidden="true" />
+                <span className="text-sm font-bold italic uppercase tracking-tight">{item.short}</span>
+                <ArrowRight
+                  className="ml-auto size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary"
+                  aria-hidden="true"
+                />
+              </Link>
             )
           })}
-        </ul>
-      </section>
-
-      <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5" aria-label="Explore modules">
-        {NAV_ITEMS.slice(1).map((item) => {
-          const Icon = item.icon
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group flex items-center gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-primary/60"
-            >
-              <Icon className="size-4 text-primary" aria-hidden="true" />
-              <span className="text-sm font-medium">{item.short}</span>
-              <ArrowRight
-                className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          )
-        })}
-      </section>
-    </>
+        </section>
+      </div>
+    </div>
   )
 }

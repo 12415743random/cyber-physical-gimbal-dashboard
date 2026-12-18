@@ -52,8 +52,10 @@ export function RadialGauge({
   const displayValue = hasValue && formattedValue ? formattedValue : '—'
 
   return (
-    <figure className="flex flex-col items-center gap-2 rounded-lg border bg-muted/30 p-4">
-      <figcaption className="self-start text-sm font-medium">{label}</figcaption>
+    <figure className="ln-glass ln-spot group flex flex-col items-center gap-2 rounded-sm p-4 transition-all duration-200 hover:-translate-y-0.5">
+      <figcaption className="relative z-10 self-start font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:text-foreground">
+        {label}
+      </figcaption>
       <div
         className="relative w-full max-w-56"
         role="meter"
@@ -133,7 +135,7 @@ export function RadialGauge({
       {typeof footnote === 'string' ? (
         <p className="text-center text-xs text-muted-foreground">{footnote}</p>
       ) : footnote ? (
-        <p className="flex items-baseline gap-2 rounded-full border bg-background px-3 py-1 shadow-xs">
+        <p className="relative z-10 flex items-baseline gap-2 rounded-sm border bg-background/60 px-3 py-1 backdrop-blur-md">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
             {footnote.label}
           </span>

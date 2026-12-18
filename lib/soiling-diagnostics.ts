@@ -128,7 +128,7 @@ export function classifyDiagnostic({
     const index = soilingIndex!
     const deficit = currentDeficit!
 
-    if (deficit > CURRENT_DEFICIT_THRESHOLD && lux > HIGH_LUX_THRESHOLD) {
+    if (deficit > CURRENT_DEFICIT_THRESHOLD + 1e-9 && lux > HIGH_LUX_THRESHOLD) {
       return {
         ...base,
         case: 'soiling',
@@ -137,7 +137,7 @@ export function classifyDiagnostic({
       }
     }
 
-    if (deficit > CURRENT_DEFICIT_THRESHOLD) {
+    if (deficit > CURRENT_DEFICIT_THRESHOLD + 1e-9) {
       return {
         ...base,
         case: 'inconclusive',

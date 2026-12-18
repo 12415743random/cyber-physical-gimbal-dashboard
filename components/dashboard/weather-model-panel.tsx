@@ -77,7 +77,7 @@ export function WeatherModelPanel({
             DNI and DHI.
           </CardDescription>
         </div>
-        <div className="flex rounded-lg border p-1" role="radiogroup" aria-label="Weather data source">
+        <div className="flex rounded-sm border p-1" role="radiogroup" aria-label="Weather data source">
           <ModeButton active={!isSimulation} onClick={() => onModeChange('live')} icon={Radio}>
             Live Open-Meteo
           </ModeButton>
@@ -89,7 +89,7 @@ export function WeatherModelPanel({
 
       <CardContent className="grid gap-6 lg:grid-cols-5">
         <div className="flex flex-col gap-4 lg:col-span-2">
-          <div className="flex flex-col gap-3 rounded-lg border bg-muted/40 p-4">
+          <div className="flex flex-col gap-3 rounded-sm border bg-muted/40 p-4">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor={cloudSliderId} className="text-sm font-medium">
                 Weather Simulation · Cloud cover
@@ -180,7 +180,7 @@ export function WeatherModelPanel({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold',
+                    'inline-flex items-center rounded-sm px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em]',
                     REGIME_STYLE[decision.regime],
                   )}
                 >
@@ -197,11 +197,11 @@ export function WeatherModelPanel({
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <span className="text-sm text-muted-foreground">Recommended Servo Angle</span>
-                <p className="font-mono text-5xl font-semibold tracking-tight tabular-nums">
+              <div className="flex flex-col gap-1 border-l-2 border-primary bg-primary/10 px-4 py-3 backdrop-blur-md">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Recommended Servo Angle</span>
+                <p className="font-mono text-5xl font-bold italic tracking-tight text-foreground tabular-nums">
                   {decision.servoAngle.toFixed(1)}
-                  <span className="text-3xl opacity-60">°</span>
+                  <span className="text-3xl text-primary">°</span>
                 </p>
                 <p className="text-xs text-muted-foreground">
                   Clear-sky tilt {clearSkyTilt === null ? '— (sun down)' : `${clearSkyTilt.toFixed(1)}°`} · Sky view
@@ -283,7 +283,7 @@ function RuleItem({ active, children }: { active: boolean; children: React.React
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-0.5 rounded-lg border p-3">
+    <div className="flex flex-col gap-0.5 rounded-sm border bg-card/50 p-3">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="font-mono text-sm font-semibold tabular-nums">{value}</dd>
     </div>
@@ -294,9 +294,9 @@ function PoaBar({ label, value, max, highlight }: { label: string; value: number
   return (
     <div className="flex items-center gap-3 text-xs">
       <span className="w-24 shrink-0 text-muted-foreground">{label}</span>
-      <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+      <div className="h-2 flex-1 overflow-hidden rounded-none bg-muted">
         <div
-          className={cn('h-full rounded-full transition-all', highlight ? 'bg-primary' : 'bg-chart-4')}
+          className={cn('h-full rounded-none transition-all', highlight ? 'bg-primary' : 'bg-chart-4')}
           style={{ width: `${(value / max) * 100}%` }}
         />
       </div>

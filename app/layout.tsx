@@ -71,7 +71,7 @@ export const viewport: Viewport = {
   ],
 }
 
-const themeScript = `try{if(localStorage.getItem('solar-step-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`
+const themeScript = `try{if(localStorage.getItem('solar-step-theme')!=='light')document.documentElement.classList.add('dark')}catch(e){document.documentElement.classList.add('dark')}`
 
 const institution = { '@type': 'CollegeOrUniversity', name: 'Dayananda Sagar College of Engineering (DSCE)' }
 const authorNames = ['Darshil Kataria', 'Rithvik R Nair', 'Neeraj Kumar', 'Pushkar Maurya']

@@ -24,28 +24,28 @@ export function ScenarioPresetBar({ variant = 'compact' }: { variant?: 'compact'
               aria-pressed={active}
               onClick={() => applyScenario(s.id)}
               className={cn(
-                'group flex flex-col gap-3 rounded-lg border bg-card p-4 text-left transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                active && 'border-primary bg-primary/10',
+                'ln-sweep ln-glass ln-spot group flex flex-col gap-3 rounded-sm p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                active && 'border-primary bg-primary/10 shadow-[0_12px_32px_-16px_var(--primary)]',
               )}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                <span className={cn('font-mono text-xs font-bold uppercase tracking-[0.18em]', active ? 'text-primary' : 'text-muted-foreground')}>
                   Scenario {s.id}
                 </span>
                 <Icon
-                  className={cn('size-5 text-muted-foreground', active && 'text-primary')}
+                  className={cn('size-5 text-muted-foreground transition-transform duration-200 group-hover:scale-110 group-hover:text-primary', active && 'text-primary')}
                   aria-hidden="true"
                 />
               </div>
-              <span className="text-pretty font-medium leading-snug">{s.name}</span>
+              <span className="text-pretty text-base font-bold italic tracking-tight leading-snug">{s.name}</span>
               <span className="font-mono text-xs text-muted-foreground">{s.spec}</span>
               <span
                 className={cn(
-                  'mt-auto font-mono text-[11px] uppercase tracking-wider',
-                  active ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground',
+                  'mt-auto font-mono text-[11px] font-bold uppercase tracking-[0.16em]',
+                  active ? 'text-primary' : 'text-muted-foreground group-hover:text-primary',
                 )}
               >
-                {active ? '● Running' : 'Run scenario →'}
+                {active ? '● ACTIVE' : 'LAUNCH →'}
               </span>
             </button>
           )
@@ -70,7 +70,7 @@ export function ScenarioPresetBar({ variant = 'compact' }: { variant?: 'compact'
             aria-pressed={active}
             onClick={() => applyScenario(s.id)}
             title={`${s.name} — ${s.spec}`}
-            className="h-8 gap-1.5 px-2.5 font-mono text-xs"
+            className="ln-sweep h-8 gap-1.5 px-2.5 font-mono text-xs font-semibold uppercase tracking-wide transition-transform duration-150 hover:-translate-y-px"
           >
             <Icon className="size-3.5" aria-hidden="true" />
             <span>{s.id}</span>
@@ -99,7 +99,7 @@ export function DownloadCsvButton({ className, label = 'Download Live Telemetry 
   }
 
   return (
-    <Button size="sm" variant="outline" onClick={handleDownload} className={cn('h-8 gap-1.5 text-xs', className)}>
+    <Button size="sm" variant="outline" onClick={handleDownload} className={cn('ln-sweep h-8 gap-1.5 font-mono text-xs uppercase tracking-wide hover:border-primary hover:text-primary', className)}>
       <Download className="size-3.5" aria-hidden="true" />
       <span>{label}</span>
     </Button>
