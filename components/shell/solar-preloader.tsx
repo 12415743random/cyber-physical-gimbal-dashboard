@@ -78,7 +78,8 @@ export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
       aria-modal="true"
       aria-label="Enter Solar-Step"
       onPointerMove={handleMove}
-      className={`cover-root fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-background text-foreground ${
+      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', height: '100dvh' }}
+      className={`cover-root z-[100] grid grid-rows-[auto_1fr_auto] overflow-hidden bg-background text-foreground ${
         launching ? 'is-launching pointer-events-none' : ''
       }`}
     >
@@ -108,7 +109,7 @@ export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
       />
 
       {/* Top hairline bar */}
-      <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-border/80 px-6 py-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.24em] backdrop-blur-md md:px-10">
+      <header className="relative z-10 flex items-center justify-between border-b border-border/80 bg-background/85 px-6 py-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.24em] md:px-10">
         <span className="flex items-center gap-2.5 text-foreground">
           <span className="ln-live-dot size-1.5 bg-primary" aria-hidden="true" />
           00 // Solar-Step
@@ -117,17 +118,17 @@ export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
         <span className="text-primary">ESP32 V2</span>
       </header>
 
-      {/* Middle band: 2-column grid so the giant protractor NEVER clips behind header or bottom dock */}
-      <div className="relative z-10 grid min-h-0 flex-1 items-center gap-6 px-6 py-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14">
-        <div className="flex flex-col gap-2">
-          <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
+      {/* Middle band: 2-column grid filling all remaining viewport height */}
+      <div className="relative z-10 grid min-h-0 items-center gap-8 px-6 py-8 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14">
+        <div className="flex flex-col gap-3">
+          <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
             Cyber-Physical Telemetry Platform · 2026–27
           </p>
           <h1 className="cover-display flex flex-col leading-[0.86] tracking-[-0.04em]">
-            <span className="cover-stroke-text text-[clamp(3.8rem,12vw,10.5rem)] font-black italic uppercase">
+            <span className="cover-stroke-text text-[clamp(4.2rem,13vw,11.5rem)] font-black italic uppercase">
               Solar
             </span>
-            <span className="-mt-1 text-[clamp(3.8rem,12vw,10.5rem)] font-black italic uppercase text-foreground">
+            <span className="-mt-1 text-[clamp(4.2rem,13vw,11.5rem)] font-black italic uppercase text-foreground">
               Step<span className="text-primary">.</span>
             </span>
           </h1>
@@ -146,8 +147,8 @@ export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
             launching ? 'scale-110 opacity-0' : 'scale-100 opacity-100'
           }`}
           style={{
-            width: 'min(48vh, 420px)',
-            height: 'min(48vh, 420px)',
+            width: 'min(56vh, 470px)',
+            height: 'min(56vh, 470px)',
             transform: `translate3d(${(pointer.x * 16).toFixed(1)}px, ${(pointer.y * 16).toFixed(1)}px, 0)`,
             transition: 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease',
           }}
@@ -206,7 +207,7 @@ export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
       </div>
 
       {/* Bottom full-bleed architectural Enter dock */}
-      <div className="relative z-10 grid shrink-0 border-t border-border/80 bg-background/60 backdrop-blur-xl sm:grid-cols-[1fr_auto]">
+      <div className="relative z-10 grid border-t border-border/80 bg-background/90 sm:grid-cols-[1fr_auto]">
         <div className="flex flex-col justify-center gap-1 px-6 py-5 md:px-10">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Real-time astronomical tracking fused with dual INA219 current-ratio diagnostics on ESP32 to separate

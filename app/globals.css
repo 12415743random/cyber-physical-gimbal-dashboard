@@ -562,7 +562,8 @@
 /* Editorial cover gate styles & launch peel */
 .cover-stroke-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px oklch(0.95 0.012 80 / 0.58);
+  -webkit-text-stroke: 1.5px oklch(0.95 0.012 80 / 0.6);
+  paint-order: stroke fill;
 }
 :root:not(.dark) .cover-stroke-text {
   -webkit-text-stroke: 1.5px oklch(0.2 0.02 55 / 0.5);

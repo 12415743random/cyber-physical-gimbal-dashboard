@@ -34,7 +34,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       {!entered && <SolarPreloader onEntered={() => setEntered(true)} />}
-      <VisorFx />
+      {entered && <VisorFx />}
       <div
         className={cn(
           'flex flex-1 transition-opacity duration-500 ease-out',
