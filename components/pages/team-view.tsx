@@ -352,8 +352,42 @@ export function TeamView() {
         </ul>
       </section>
 
-      {/* Compact DSCE institution anchor strip — deep teal with crisp white ink */}
+      {/* Compact DSCE institution anchor strip — deep teal with subtle F1 telemetry backdrop */}
       <div className="ln-sweep relative overflow-hidden rounded-sm bg-[#165E68] p-5 text-white shadow-xl md:p-6">
+        {/* Subtle F1-inspired motorsport geometry backdrop */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Diagonal speed-line chevrons sweeping along the right side */}
+          <svg
+            viewBox="0 0 800 320"
+            preserveAspectRatio="xMaxYMid slice"
+            className="absolute inset-0 size-full"
+          >
+            <g fill="white" fillOpacity="0.045">
+              <polygon points="520,0 590,0 480,320 410,320" />
+              <polygon points="615,0 655,0 545,320 505,320" />
+              <polygon points="680,0 704,0 594,320 570,320" />
+            </g>
+            {/* Subtle apex contour arc & sector ticks */}
+            <circle cx="710" cy="160" r="190" fill="none" stroke="white" strokeOpacity="0.09" strokeWidth="1.2" strokeDasharray="10 14" />
+            <circle cx="710" cy="160" r="145" fill="none" stroke="#F09B26" strokeOpacity="0.18" strokeWidth="1.4" />
+            <circle cx="710" cy="160" r="98" fill="none" stroke="white" strokeOpacity="0.06" strokeWidth="1" />
+            {/* Minimalist checkered timing strip along bottom-right edge */}
+            <g fill="white" fillOpacity="0.07">
+              {Array.from({ length: 8 }, (_, i) => (
+                <rect key={`a-${i}`} x={656 + i * 18} y={292} width="9" height="9" />
+              ))}
+              {Array.from({ length: 8 }, (_, i) => (
+                <rect key={`b-${i}`} x={665 + i * 18} y={301} width="9" height="9" />
+              ))}
+            </g>
+          </svg>
+
+          {/* Subtle oversized racing group watermark */}
+          <span className="absolute -bottom-8 right-6 select-none font-mono text-[168px] font-black italic leading-none tracking-tighter text-white/[0.055]">
+            G7
+          </span>
+        </div>
+
         <div className="relative z-10 flex flex-col gap-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3.5">
