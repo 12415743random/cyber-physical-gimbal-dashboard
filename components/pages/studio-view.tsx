@@ -30,16 +30,18 @@ export function StudioView() {
     simulatedSoiling,
     diagnostic,
     expectedVoltage,
+    isCurrentRatioMode,
     goLive,
     isSimulation,
   } = useSolar()
   const { telemetry } = link
 
   const servo = telemetry.servoAngle ?? targetAngle ?? undefined
+  const deficitForTwin = diagnostic.voltageDeficit ?? diagnostic.currentDeficit
   const soiling = simulated
     ? simulatedSoiling
-    : diagnostic.case === 'soiling' && diagnostic.voltageDeficit !== null
-      ? diagnostic.voltageDeficit * 100
+    : diagnostic.case === 'soiling' && deficitForTwin !== null
+      ? deficitForTwin * 100
       : 0
 
   return (
@@ -69,20 +71,27 @@ export function StudioView() {
         <>
           <section aria-label="Live sensor dials" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <RadialGauge
-              label="PV Terminal Voltage"
+              label={isCurrentRatioMode ? 'PV Voltage (under load)' : 'PV Terminal Voltage'}
               value={telemetry.voltage}
               fraction={(telemetry.voltage ?? 0) / VOLTAGE_RANGE[1]}
               formattedValue={telemetry.voltage?.toFixed(2) ?? '—'}
               unit="V DC · 0–25 V"
               ticks={VOLTAGE_TICKS}
-              footnote={{ label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` }}
+              footnote={
+                isCurrentRatioMode
+                  ? {
+                      label: 'Deficit',
+                      value: diagnostic.currentDeficit === null ? '—' : `${(diagnostic.currentDeficit * 100).toFixed(0)}%`,
+                    }
+                  : { label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` }
+              }
             />
             <RadialGauge
-              label="LDR Illuminance"
+              label="BH1750 Illuminance"
               value={telemetry.lux}
               fraction={telemetry.lux === null ? 0 : luxToFraction(telemetry.lux)}
               formattedValue={telemetry.lux === null ? '—' : formatLux(telemetry.lux)}
-              unit="lux · GL5528 (log)"
+              unit="lux · I2C 0x23"
               ticks={LUX_TICKS}
               colorClass="text-chart-5"
             />
@@ -104,7 +113,7 @@ export function StudioView() {
               value={servo ?? null}
               fraction={(servo ?? 0) / 90}
               formattedValue={servo === undefined ? '—' : servo.toFixed(0)}
-              unit="degrees β · D9"
+              unit="degrees β · GPIO18"
               ticks={ANGLE_TICKS}
               colorClass="text-chart-2"
               footnote={{ label: 'Target', value: derived.decision?.regime === 'stowed' ? 'Stow' : targetAngle === null ? '—' : `${targetAngle}°` }}

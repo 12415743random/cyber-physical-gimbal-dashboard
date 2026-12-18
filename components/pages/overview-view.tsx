@@ -48,19 +48,19 @@ const LAYERS = [
     icon: Radio,
     tag: 'L4 · Link',
     title: 'Web Serial @ 9600 baud',
-    body: 'Browser streams TILT:<deg> commands and parses V/LUX/ANGLE telemetry lines.',
+    body: 'Browser streams TILT:<deg> commands and parses fw/V/I/Iref/lux/angle JSON telemetry.',
   },
   {
     icon: Cpu,
     tag: 'L5 · Hardware',
-    title: 'Arduino + SG90 Gimbal',
-    body: 'Servo actuates the PV panel; voltage divider and LDR report back to the dashboard.',
+    title: 'ESP32 + MG996R Gimbal',
+    body: 'Servo actuates the PV panel; dual INA219 sensors, reference cell, 0–25V divider, and BH1750 report back.',
   },
   {
     icon: ShieldAlert,
     tag: 'L6 · Diagnostics',
     title: 'Soiling Root-Cause Engine',
-    body: 'Compares measured vs. expected voltage to flag dust, misalignment or low light.',
+    body: 'Compares main vs. clean reference current ratio against a captured baseline to flag dust, misalignment, or low light.',
   },
 ]
 
@@ -68,12 +68,12 @@ const BLOCKS = [
   {
     id: '1',
     title: 'Hardware sensors',
-    items: ['12V PV Panel', '0–25V Sensor (A0)', 'GL5528 LDR Lux (A1)', 'Ambient Temp'],
+    items: ['PV Panel + load resistor', '0–25V Sensor (GPIO34)', 'INA219 ×2 (main + ref)', 'Ref cell + BH1750 (0x23)'],
   },
   {
     id: '2',
     title: 'Microcontroller',
-    items: ['Arduino Uno / ESP32', 'ADC Sampling 10/12-bit', 'PWM Servo D9 / D18', 'Wi-Fi / Serial Stream'],
+    items: ['ESP32 30-pin DevKit', 'ADC 12-bit + dual I²C buses', 'PWM Servo GPIO18', 'USB Web Serial @ 9600'],
   },
   {
     id: '3',
@@ -82,7 +82,7 @@ const BLOCKS = [
       'NOAA Sun Position',
       'Hourly DNI / DHI',
       'Diffuse View-Factor Model',
-      'Soiling vs Angle Classifier',
+      'Current-Ratio Soiling Engine',
       'Closed-Loop Engine',
     ],
   },
@@ -91,8 +91,8 @@ const BLOCKS = [
 const OUTPUTS = [
   {
     id: '4A',
-    title: 'Auto-tilt actuator (D9)',
-    items: ['SG90 / MG996R Servo Motor', 'Predictive Hourly Best Angle'],
+    title: 'Auto-tilt actuator (GPIO18)',
+    items: ['MG996R Servo Motor (5V 3A)', 'Predictive Hourly Best Angle'],
   },
   {
     id: '4B',
@@ -188,15 +188,23 @@ function BlockDiagram() {
 }
 
 export function OverviewView() {
-  const { derived, targetAngle, link, diagnostic, expectedVoltage, history } = useSolar()
+  const { derived, targetAngle, link, diagnostic, expectedVoltage, history, isCurrentRatioMode } = useSolar()
 
   const kpis = [
     { label: 'Sun elevation', value: derived ? `${derived.position.elevation.toFixed(1)}°` : '—' },
     { label: 'Sun azimuth', value: derived ? `${derived.position.azimuth.toFixed(1)}°` : '—' },
     { label: 'Sky regime', value: derived?.decision ? REGIME_LABEL[derived.decision.regime] : '—' },
     { label: 'Servo target', value: targetAngle === null ? '—' : `${targetAngle}°` },
-    { label: 'PV voltage', value: link.telemetry.voltage === null ? '—' : `${link.telemetry.voltage.toFixed(2)} V` },
-    { label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` },
+    {
+      label: isCurrentRatioMode ? 'PV voltage (load)' : 'PV voltage',
+      value: link.telemetry.voltage === null ? '—' : `${link.telemetry.voltage.toFixed(2)} V`,
+    },
+    isCurrentRatioMode
+      ? {
+          label: 'Soiling index',
+          value: diagnostic.soilingIndex === null ? '—' : diagnostic.soilingIndex.toFixed(2),
+        }
+      : { label: 'Expected', value: `${expectedVoltage.toFixed(2)} V` },
     { label: 'Diagnostic', value: diagnostic.case },
     {
       label: 'Samples · last hour',
@@ -295,7 +303,8 @@ export function OverviewView() {
                 Integrated cyber-physical platform combining Spencer/NOAA astronomical sun vectors with Open-Meteo
                 hourly DNI/DHI forecasts. Actively tracks sun elevation under clear-sky beams, predictively flattens the
                 panel (0°–12°) under overcast skies using the Diffuse Sky View-Factor Tilt Optimization Model, and uses
-                0–25V + GL5528 LDR sensors to isolate dust soiling and dispatch Blynk/IFTTT mobile alerts.
+                dual INA219 current sensors, a clean reference cell, a 0–25V divider, and a BH1750 lux sensor to
+                isolate dust soiling and dispatch Blynk/IFTTT mobile alerts.
               </p>
             </CardContent>
           </Card>

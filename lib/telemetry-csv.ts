@@ -27,9 +27,13 @@ export function buildTelemetryCsv(history: TelemetryRecord[], series: AdaptivePo
       'dhi_wm2',
       'expected_voltage_v',
       'diagnostic',
+      'main_current_ma',
+      'ref_current_ma',
+      'soiling_index',
     ].join(','),
   )
   for (const r of history) {
+    const isCurrentRatio = (r.fw != null && r.fw >= 2) || r.current != null || r.refCurrent != null
     lines.push(
       [
         new Date(r.at).toISOString(),
@@ -46,8 +50,11 @@ export function buildTelemetryCsv(history: TelemetryRecord[], series: AdaptivePo
         cell(r.cloudCover, 0),
         cell(r.dni, 1),
         cell(r.dhi, 1),
-        cell(r.expectedVoltage),
+        isCurrentRatio ? '' : cell(r.expectedVoltage),
         r.diagnostic,
+        cell(r.current, 1),
+        cell(r.refCurrent, 1),
+        cell(r.soilingIndex, 3),
       ].join(','),
     )
   }

@@ -7,9 +7,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useHardwareLink, type LinkStatus } from '@/hooks/use-hardware-link'
 import {
   LUX_LOG_MAX,
+  PANEL_PROFILES,
   SERIAL_BAUD_RATE,
+  STALE_MS,
   VOLTAGE_RANGE,
   luxToFraction,
+  type PanelProfileId,
+  type TelemetryKey,
 } from '@/lib/hardware-telemetry'
 import { useSolar } from '@/components/solar/solar-provider'
 import { cn } from '@/lib/utils'
@@ -35,14 +39,41 @@ export const formatLux = (lux: number) => {
 
 export { STATUS_META }
 
+const SENSOR_HEALTH_KEYS: { key: TelemetryKey; label: string }[] = [
+  { key: 'voltage', label: 'voltage' },
+  { key: 'current', label: 'current' },
+  { key: 'refCurrent', label: 'refCurrent' },
+  { key: 'lux', label: 'lux' },
+]
+
 export function HardwarePanel() {
-  const { simulated, setSimulated, autoSync, setAutoSync, link, canSend, targetAngle } = useSolar()
-  const { status, telemetry, sendTilt } = link
+  const {
+    simulated,
+    setSimulated,
+    autoSync,
+    setAutoSync,
+    link,
+    canSend,
+    targetAngle,
+    panelProfile,
+    setPanelProfile,
+    diagnostic,
+    isCurrentRatioMode,
+  } = useSolar()
+  const { status, telemetry, sendTilt, keyLastSeen } = link
   const simHardwareId = useId()
   const autoSyncId = useId()
+  const profileSelectId = useId()
 
   const servoError =
     telemetry.servoAngle !== null && link.lastCommand !== null ? telemetry.servoAngle - link.lastCommand : null
+
+  const nowMs = Date.now()
+  const isSensorReporting = (key: TelemetryKey) => {
+    const val = telemetry[key]
+    const seen = keyLastSeen[key]
+    return val !== null && seen !== null && nowMs - seen <= STALE_MS
+  }
 
   return (
     <Card>
@@ -50,7 +81,7 @@ export function HardwarePanel() {
         <div className="flex flex-col gap-1">
           <CardTitle className="flex items-center gap-2">
             <Cpu className="size-4" aria-hidden="true" />
-            Hardware Link · Arduino / ESP32
+            Hardware Link · ESP32
           </CardTitle>
           <CardDescription className="text-pretty">
             Streams newline-delimited JSON telemetry over Web Serial and drives the tilt servo with{' '}
@@ -79,7 +110,7 @@ export function HardwarePanel() {
                 disabled={status === 'connecting' || !link.isSupported}
               >
                 <Plug data-icon="inline-start" aria-hidden="true" />
-                Connect Arduino/ESP32 (Web Serial)
+                Connect ESP32 (Web Serial)
               </Button>
             )}
             {link.isEmbedded && status !== 'connected' && (
@@ -112,9 +143,72 @@ export function HardwarePanel() {
           </p>
         )}
 
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/20 px-4 py-3">
+            <label htmlFor={profileSelectId} className="text-xs font-medium text-muted-foreground">
+              Panel / load profile
+            </label>
+            <select
+              id={profileSelectId}
+              value={panelProfile}
+              onChange={(e) => setPanelProfile(e.target.value as PanelProfileId)}
+              className="rounded-md border bg-background px-2.5 py-1.5 font-mono text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {(Object.values(PANEL_PROFILES)).map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label} · {p.loadOhms}Ω · V_CAL {p.vCal.toFixed(1)}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/20 px-4 py-3" aria-label="Sensor health">
+            <span className="mr-1 text-xs font-medium text-muted-foreground">Sensor health</span>
+            {SENSOR_HEALTH_KEYS.map(({ key, label }) => {
+              const reporting = isSensorReporting(key)
+              return (
+                <span
+                  key={key}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px]',
+                    reporting ? 'border-chart-2/40 bg-chart-2/10 text-foreground' : 'border-border bg-muted/50 text-muted-foreground',
+                  )}
+                >
+                  <span
+                    className={cn('size-1.5 rounded-full', reporting ? 'bg-chart-2' : 'bg-muted-foreground')}
+                    aria-hidden="true"
+                  />
+                  {label}: {reporting ? 'reporting' : 'not reporting'}
+                </span>
+              )
+            })}
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-3 gap-3">
+          <div className="rounded-lg border bg-muted/20 px-4 py-3">
+            <dt className="text-xs text-muted-foreground">Main current</dt>
+            <dd className="font-mono text-lg font-semibold tabular-nums">
+              {telemetry.current === null ? '—' : `${telemetry.current.toFixed(1)} mA`}
+            </dd>
+          </div>
+          <div className="rounded-lg border bg-muted/20 px-4 py-3">
+            <dt className="text-xs text-muted-foreground">Reference current</dt>
+            <dd className="font-mono text-lg font-semibold tabular-nums">
+              {telemetry.refCurrent === null ? '—' : `${telemetry.refCurrent.toFixed(1)} mA`}
+            </dd>
+          </div>
+          <div className="rounded-lg border bg-muted/20 px-4 py-3">
+            <dt className="text-xs text-muted-foreground">Soiling index</dt>
+            <dd className="font-mono text-lg font-semibold tabular-nums">
+              {isCurrentRatioMode && diagnostic.soilingIndex !== null ? diagnostic.soilingIndex.toFixed(2) : '—'}
+            </dd>
+          </div>
+        </dl>
+
         <div className="grid gap-4 md:grid-cols-3">
           <RadialGauge
-            label="PV Terminal Voltage"
+            label="PV Voltage (under load)"
             value={telemetry.voltage}
             fraction={(telemetry.voltage ?? 0) / VOLTAGE_RANGE[1]}
             formattedValue={telemetry.voltage?.toFixed(2) ?? ''}

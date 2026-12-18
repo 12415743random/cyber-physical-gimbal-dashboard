@@ -2,14 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  EMPTY_KEY_LAST_SEEN,
   EMPTY_TELEMETRY,
   SERIAL_BAUD_RATE,
+  TELEMETRY_KEYS,
   clampServo,
   formatTiltCommand,
   parseTelemetryLine,
+  presentKeys,
   simulateTelemetry,
   type SimulationInputs,
   type Telemetry,
+  type TelemetryKey,
 } from '@/lib/hardware-telemetry'
 
 export type LinkStatus = 'idle' | 'connecting' | 'connected' | 'simulated'
@@ -24,14 +28,21 @@ export interface SerialLogEntry {
 const MAX_LOG = 40
 const SIM_TICK_MS = 1000
 
-export function useHardwareLink(simulated: boolean, simulationInputs: SimulationInputs, options?: { ready?: boolean; initialAngle?: number; onConnected?: () => void }) {
+export function useHardwareLink(
+  simulated: boolean,
+  simulationInputs: SimulationInputs,
+  options?: { ready?: boolean; initialAngle?: number; onConnected?: () => void; onFirstFrame?: () => void },
+) {
   const ready = options?.ready ?? true
   const onConnectedRef = useRef(options?.onConnected)
   onConnectedRef.current = options?.onConnected
+  const onFirstFrameRef = useRef(options?.onFirstFrame)
+  onFirstFrameRef.current = options?.onFirstFrame
   const initialAngleRef = useRef(options?.initialAngle)
   initialAngleRef.current = options?.initialAngle
   const [status, setStatus] = useState<LinkStatus>(simulated ? 'simulated' : 'idle')
   const [telemetry, setTelemetry] = useState<Telemetry>(EMPTY_TELEMETRY)
+  const [keyLastSeen, setKeyLastSeen] = useState<Record<TelemetryKey, number | null>>(EMPTY_KEY_LAST_SEEN)
   const [lastUpdate, setLastUpdate] = useState<number | null>(null)
   const [lastCommand, setLastCommand] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -46,6 +57,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
   const telemetryRef = useRef<Telemetry>(EMPTY_TELEMETRY)
   const simInputsRef = useRef(simulationInputs)
   const simCommandRef = useRef<number | null>(null)
+  const firstFrameFiredRef = useRef(false)
   const logIdRef = useRef(0)
 
   simInputsRef.current = simulationInputs
@@ -61,11 +73,25 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
     setLog((prev) => [...prev.slice(-(MAX_LOG - 1)), entry])
   }, [])
 
-  const applyTelemetry = useCallback((next: Telemetry) => {
-    telemetryRef.current = next
-    setTelemetry(next)
-    setLastUpdate(Date.now())
+  const markKeysSeen = useCallback((keys: readonly TelemetryKey[], at: number) => {
+    if (keys.length === 0) return
+    setKeyLastSeen((prev) => {
+      const next = { ...prev }
+      for (const k of keys) next[k] = at
+      return next
+    })
   }, [])
+
+  const applyTelemetry = useCallback(
+    (next: Telemetry, seenKeys?: readonly TelemetryKey[]) => {
+      const at = Date.now()
+      telemetryRef.current = next
+      setTelemetry(next)
+      setLastUpdate(at)
+      if (seenKeys) markKeysSeen(seenKeys, at)
+    },
+    [markKeysSeen],
+  )
 
   const teardownPort = useCallback(async () => {
     const reader = readerRef.current
@@ -103,8 +129,15 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
           for (const line of lines) {
             if (!line.trim()) continue
             appendLog('rx', line.trim())
+            const keys = presentKeys(line)
             const parsed = parseTelemetryLine(line, telemetryRef.current)
-            if (parsed) applyTelemetry(parsed)
+            if (parsed) {
+              applyTelemetry(parsed, keys)
+              if (!firstFrameFiredRef.current) {
+                firstFrameFiredRef.current = true
+                onFirstFrameRef.current?.()
+              }
+            }
           }
         }
       } catch (err) {
@@ -116,6 +149,11 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
         reader.releaseLock()
         if (portRef.current === port) {
           await teardownPort()
+          firstFrameFiredRef.current = false
+          telemetryRef.current = EMPTY_TELEMETRY
+          setTelemetry(EMPTY_TELEMETRY)
+          setKeyLastSeen(EMPTY_KEY_LAST_SEEN)
+          setLastUpdate(null)
           setStatus('idle')
         }
       }
@@ -137,7 +175,9 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       const port = await navigator.serial.requestPort()
       await port.open({ baudRate: SERIAL_BAUD_RATE })
       telemetryRef.current = EMPTY_TELEMETRY
+      firstFrameFiredRef.current = false
       setTelemetry(EMPTY_TELEMETRY)
+      setKeyLastSeen(EMPTY_KEY_LAST_SEEN)
       setLastUpdate(null)
       setLastCommand(null)
       portRef.current = port
@@ -165,6 +205,11 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
 
   const disconnect = useCallback(async () => {
     await teardownPort()
+    firstFrameFiredRef.current = false
+    telemetryRef.current = EMPTY_TELEMETRY
+    setTelemetry(EMPTY_TELEMETRY)
+    setKeyLastSeen(EMPTY_KEY_LAST_SEEN)
+    setLastUpdate(null)
     setStatus('idle')
     setLastCommand(null)
     appendLog('sys', 'Port closed')
@@ -200,9 +245,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
           const inputs = nextInputs ?? simInputsRef.current ?? { poa: 0, ghi: 0 }
           simInputsRef.current = inputs
           const next = simulateTelemetry(inputs, target, { ...telemetryRef.current, servoAngle: target })
-          telemetryRef.current = next
-          setTelemetry(next)
-          setLastUpdate(Date.now())
+          applyTelemetry(next, TELEMETRY_KEYS)
         }
         appendLog('tx', command.trim())
         return
@@ -217,6 +260,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       if (!portRef.current) {
         telemetryRef.current = EMPTY_TELEMETRY
         setTelemetry(EMPTY_TELEMETRY)
+        setKeyLastSeen(EMPTY_KEY_LAST_SEEN)
         setLastUpdate(null)
       }
       setStatus((prev) => (prev === 'simulated' ? 'idle' : prev))
@@ -237,11 +281,14 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
       if (!ready) return
       const commanded = simCommandRef.current ?? telemetryRef.current.servoAngle ?? initialAngleRef.current ?? 0
       const next = simulateTelemetry(simInputsRef.current, commanded, telemetryRef.current)
-      applyTelemetry(next)
+      applyTelemetry(next, TELEMETRY_KEYS)
       appendLog(
         'rx',
         JSON.stringify({
+          fw: next.fw,
           voltage: Number(next.voltage?.toFixed(2)),
+          current: Number(next.current?.toFixed(1)),
+          refCurrent: Number(next.refCurrent?.toFixed(1)),
           lux: Math.round(next.lux ?? 0),
           servoAngle: Math.round(next.servoAngle ?? 0),
         }),
@@ -256,8 +303,8 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
   useEffect(() => {
     if (!simulated || !ready || portRef.current || telemetryRef.current.servoAngle === null) return
     const next = simulateTelemetry(simInputsRef.current, telemetryRef.current.servoAngle, telemetryRef.current)
-    applyTelemetry(next)
-  }, [simulated, ready, simulationInputs.soiling, applyTelemetry])
+    applyTelemetry(next, TELEMETRY_KEYS)
+  }, [simulated, ready, simulationInputs.soiling, simulationInputs.panelProfile, applyTelemetry])
 
   useEffect(() => {
     return () => {
@@ -268,6 +315,7 @@ export function useHardwareLink(simulated: boolean, simulationInputs: Simulation
   return {
     status,
     telemetry,
+    keyLastSeen,
     lastUpdate,
     lastCommand,
     error,

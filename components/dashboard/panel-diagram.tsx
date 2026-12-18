@@ -85,7 +85,8 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
         <div className="flex flex-col gap-1">
           <CardTitle>Cyber-Physical Gimbal Digital Twin</CardTitle>
           <CardDescription className="text-pretty">
-            Side elevation, East → West. The panel mirrors the live servo angle; clouds and dust follow the model.
+            Side elevation, East → West. The panel mirrors the live servo angle; clouds and dust follow the model. The
+            real gimbal is single-axis and tilts toward the south; the twin mirrors the commanded angle.
           </CardDescription>
         </div>
         <span className="shrink-0 rounded border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
@@ -206,11 +207,21 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
           <rect x={PIVOT.x - 30} y={GROUND_Y - 6} width={60} height={6} rx={1.5} fill="oklch(0.35 0.02 60)" />
           <rect x={PIVOT.x - 4} y={PIVOT.y + 14} width={8} height={GROUND_Y - PIVOT.y - 20} fill="oklch(0.55 0.01 260)" />
 
+          {/* Fixed BH1750 light sensor mast on the base */}
+          <g aria-label="BH1750 light sensor mast">
+            <rect x={PIVOT.x + 86} y={GROUND_Y - 38} width={3} height={38} fill="oklch(0.48 0.02 260)" />
+            <rect x={PIVOT.x + 81} y={GROUND_Y - 43} width={13} height={6} rx={1.5} fill="oklch(0.32 0.08 240)" />
+            <rect x={PIVOT.x + 83} y={GROUND_Y - 45} width={9} height={2.5} rx={0.8} fill="oklch(0.75 0.14 85)" />
+            <text x={PIVOT.x + 88} y={GROUND_Y + 12} textAnchor="middle" fontSize={7.5} className="fill-muted-foreground font-mono">
+              BH1750
+            </text>
+          </g>
+
           <g>
             <rect x={PIVOT.x - 19} y={PIVOT.y + 2} width={38} height={20} rx={2} fill="oklch(0.42 0.12 255)" />
             <rect x={PIVOT.x - 25} y={PIVOT.y + 8} width={50} height={4} rx={1} fill="oklch(0.42 0.12 255)" />
             <text x={PIVOT.x} y={PIVOT.y + 16} textAnchor="middle" fontSize={7} fill="white" className="font-mono">
-              SG90
+              MG996R
             </text>
           </g>
 
@@ -260,6 +271,17 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
                 style={{ transition: 'opacity 700ms' }}
               />
             ))}
+            {/* Clean reference cell mounted on the same tilting plate */}
+            <rect
+              x={PANEL_HALF - 26}
+              y={-PANEL_THICK / 2 - 4}
+              width={22}
+              height={3.5}
+              rx={0.8}
+              fill="oklch(0.55 0.14 210)"
+              stroke="oklch(0.88 0.02 250)"
+              strokeWidth={0.7}
+            />
             <circle r={4.5} fill="oklch(0.25 0.01 260)" stroke="oklch(0.85 0.01 260)" strokeWidth={1.5} />
           </g>
 
@@ -322,7 +344,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
               </text>
             </g>
             <text x={12} y={20} fill={day ? 'oklch(0.22 0.03 55)' : 'oklch(0.92 0.02 80)'} fontWeight={600}>
-              {'12 V Mono-Si · SG90 / MG996R · PWM D9'}
+              {'MG996R · GPIO18'}
             </text>
             <text x={12} y={34} fill={day ? 'oklch(0.35 0.03 60)' : 'oklch(0.78 0.02 80)'}>
               {day ? `α ${position.elevation.toFixed(1)}° · γ ${position.azimuth.toFixed(0)}° ${compassDirection(position.azimuth)}` : 'Sun below horizon'}

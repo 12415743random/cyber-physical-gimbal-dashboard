@@ -18,11 +18,14 @@ const FACTS = [
 ]
 
 const HARDWARE = [
-  'Arduino Uno / ESP32 microcontroller',
-  'SG90 / MG996R servo · PWM Pin 9 / 18',
-  '0–25V voltage divider · R1 = 30 kΩ, R2 = 7.5 kΩ',
-  'GL5528 LDR + 10 kΩ pull-down',
-  '12V Monocrystalline PV Panel',
+  'ESP32 30-pin DevKit microcontroller',
+  'MG996R servo · PWM GPIO18 (10 kΩ pull-down)',
+  'INA219 ×2 current sensors (bus 0 main, bus 1 reference, 0x40, R100)',
+  'BH1750 ambient lux sensor (bus 0, 0x23, MTreg=32)',
+  'Clean reference cell (5–6 V, 100–250 mA, short-circuited via INA219 #2)',
+  '0–25V voltage divider sensor (GPIO34) + 3×10 kΩ series (12V panels)',
+  'Fixed load resistor (22Ω 5W / 3.3Ω 5W / 10Ω 10W)',
+  '5 V 3 A adapter + DC jack + terminal strip + 1000 µF cap',
 ]
 
 const SOFTWARE = [
@@ -167,8 +170,9 @@ export function TeamView() {
           <p>
             An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
             forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
-            overcast skies using the Diffuse Sky View-Factor model, and uses 0–25V and GL5528 LDR sensors to isolate
-            soiling and dispatch Blynk/IFTTT mobile alerts.
+            overcast skies using the Diffuse Sky View-Factor model, and uses dual INA219 current sensors, a clean
+            reference cell, a 0–25V divider, and a BH1750 lux sensor to isolate soiling and dispatch Blynk/IFTTT mobile
+            alerts.
           </p>
         </SectionCard>
         <SectionCard icon={Wrench} title="Platform Used for Implementation" className="h-full">

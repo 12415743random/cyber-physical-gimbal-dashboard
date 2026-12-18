@@ -19,14 +19,15 @@ export function DiagnosticsView() {
     setSimulatedSoiling,
     alerts,
     recordAlert,
-    diagnostic,
+    soilingConfirmed,
   } = useSolar()
 
   return (
     <>
       <PageIntro eyebrow="04 / Soiling Diagnostics & Alerts" title="Root-cause engine & webhook dispatch">
-        Measured voltage is compared against the model&apos;s expected output. A large deficit under bright light with a
-        correctly aligned panel points to dust — and triggers a prescriptive maintenance alert.
+        Main panel current is compared against a clean reference cell normalized to your captured baseline. A
+        sustained current deficit under bright light with a correctly aligned panel points to dust — and triggers a
+        prescriptive maintenance alert.
       </PageIntro>
 
       <section className="flex flex-col gap-3" aria-labelledby="diag-viva-heading">
@@ -47,7 +48,7 @@ export function DiagnosticsView() {
         simulatedSoiling={simulatedSoiling}
         onSimulatedSoilingChange={setSimulatedSoiling}
         onDispatched={recordAlert}
-        confirmed={diagnostic?.case === 'soiling'}
+        confirmed={soilingConfirmed}
       />
 
       <Card>

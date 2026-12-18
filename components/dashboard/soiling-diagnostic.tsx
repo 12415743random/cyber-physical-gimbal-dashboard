@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   AlertTriangle,
   CheckCircle2,
@@ -18,13 +18,16 @@ import { Input } from '@/components/ui/input'
 import type { Telemetry } from '@/lib/hardware-telemetry'
 import {
   ANGLE_TOLERANCE_DEG,
+  CURRENT_DEFICIT_THRESHOLD,
   HIGH_LUX_THRESHOLD,
   LOW_LUX_THRESHOLD,
+  SOILING_CONFIRM_MS_HARDWARE,
+  SOILING_CONFIRM_MS_SIM,
   VOLTAGE_DEFICIT_THRESHOLD,
-  classifyDiagnostic,
   type DiagnosticCase,
   type DiagnosticResult,
 } from '@/lib/soiling-diagnostics'
+import { useSolar } from '@/components/solar/solar-provider'
 import { cn } from '@/lib/utils'
 
 interface SoilingDiagnosticProps {
@@ -39,6 +42,7 @@ interface SoilingDiagnosticProps {
   onSimulatedSoilingChange: (value: number) => void
   onDispatched?: (entry: { test: boolean; ok: boolean; title: string; message: string }) => void
   confirmed?: boolean
+  diagnosticResult?: DiagnosticResult
 }
 
 export function prescriptiveAction(diagnosticCase: DiagnosticCase) {
@@ -58,7 +62,6 @@ export function prescriptiveAction(diagnosticCase: DiagnosticCase) {
 
 const WEBHOOK_STORAGE_KEY = 'solar-dashboard:alert-webhook-url'
 const LAST_ALERT_SESSION_KEY = 'solar-step-last-alert-at'
-const SOILING_CONFIRM_MS = 3000
 const ALERT_COOLDOWN_MS = 10 * 60_000
 const GIMBAL_RETRY_MS = 5000
 const GIMBAL_REPEAT_MS = 15_000
@@ -92,18 +95,18 @@ export function SoilingDiagnostic({
   onSimulatedSoilingChange,
   onDispatched,
   confirmed,
+  diagnosticResult,
 }: SoilingDiagnosticProps) {
-  const raw = useMemo(
-    () =>
-      classifyDiagnostic({
-        measuredVoltage: telemetry.voltage,
-        expectedVoltage,
-        lux: telemetry.lux,
-        actualAngle: telemetry.servoAngle,
-        recommendedAngle,
-      }),
-    [telemetry, expectedVoltage, recommendedAngle],
-  )
+  const solar = useSolar()
+  const raw: DiagnosticResult = diagnosticResult ?? solar.rawDiagnostic
+  const isCurrentRatioMode =
+    solar.isCurrentRatioMode ||
+    (telemetry.fw != null && telemetry.fw >= 2) ||
+    telemetry.current != null ||
+    telemetry.refCurrent != null ||
+    raw.soilingIndex !== null ||
+    raw.currentDeficit !== null
+  const soilingConfirmMs = simulated ? SOILING_CONFIRM_MS_SIM : SOILING_CONFIRM_MS_HARDWARE
 
   const [soilingConfirmedInternal, setSoilingConfirmed] = useState(() => raw.case === 'soiling')
   useEffect(() => {
@@ -111,13 +114,18 @@ export function SoilingDiagnostic({
       setSoilingConfirmed(false)
       return
     }
-    const id = window.setTimeout(() => setSoilingConfirmed(true), SOILING_CONFIRM_MS)
+    const id = window.setTimeout(() => setSoilingConfirmed(true), soilingConfirmMs)
     return () => window.clearTimeout(id)
-  }, [raw.case])
+  }, [raw.case, soilingConfirmMs])
   const soilingConfirmed = confirmed !== undefined ? confirmed : soilingConfirmedInternal
   const result: DiagnosticResult =
     raw.case === 'soiling' && !soilingConfirmed
-      ? { ...raw, case: 'inconclusive', title: 'Verifying voltage deficit…', detail: `Soiling signature detected — confirming over ${SOILING_CONFIRM_MS / 1000} s to rule out passing shadows.` }
+      ? {
+          ...raw,
+          case: 'inconclusive',
+          title: isCurrentRatioMode ? 'Verifying output deficit…' : 'Verifying voltage deficit…',
+          detail: `Soiling signature detected — confirming over ${soilingConfirmMs / 1000} s to rule out passing shadows.`,
+        }
       : raw
 
   const [autoGimbal, setAutoGimbal] = useState(() => {
@@ -177,17 +185,20 @@ export function SoilingDiagnostic({
     else window.localStorage.removeItem(WEBHOOK_STORAGE_KEY)
   }
 
-  const latestRef = useRef({ result, telemetry, expectedVoltage })
-  latestRef.current = { result, telemetry, expectedVoltage }
+  const latestRef = useRef({ result, telemetry, expectedVoltage, isCurrentRatioMode })
+  latestRef.current = { result, telemetry, expectedVoltage, isCurrentRatioMode }
 
   const sendAlert = async (test: boolean) => {
     if (!webhookUrl) return
-    const { result: r, telemetry: t, expectedVoltage: ev } = latestRef.current
+    const { result: r, telemetry: t, expectedVoltage: ev, isCurrentRatioMode: currentMode } = latestRef.current
     setDispatch({ state: 'sending' })
     if (!test) {
       lastAlertRef.current = Date.now()
       try { window.sessionStorage.setItem(LAST_ALERT_SESSION_KEY, String(lastAlertRef.current)) } catch {}
     }
+    const summary = currentMode
+      ? `Soiling index ${r.soilingIndex?.toFixed(2) ?? '—'}: main ${t.current?.toFixed(0) ?? '—'} mA vs reference ${t.refCurrent?.toFixed(0) ?? '—'} mA (${pct(r.currentDeficit)} deficit, ~${pct(r.powerLoss)} output loss)`
+      : `PV ${t.voltage?.toFixed(2) ?? '—'} V vs expected ${ev.toFixed(2)} V (${pct(r.voltageDeficit)} deficit, ~${pct(r.powerLoss)} power loss)`
     try {
       const res = await fetch('/api/alert-webhook', {
         method: 'POST',
@@ -196,11 +207,14 @@ export function SoilingDiagnostic({
           url: webhookUrl,
           test,
           title: test ? 'Test alert — Solar Tracker' : 'Particulate Dust Soiling Deficit Detected — Clean Panel Immediately',
-          summary: `PV ${t.voltage?.toFixed(2) ?? '—'} V vs expected ${ev.toFixed(2)} V (${pct(r.voltageDeficit)} deficit, ~${pct(r.powerLoss)} power loss)`,
+          summary,
           detail: `${prescriptiveAction(r.case)} · Lux ${Math.round(t.lux ?? 0)} · servo ${Math.round(t.servoAngle ?? 0)}°`,
           measuredVoltage: t.voltage,
-          expectedVoltage: ev,
+          expectedVoltage: currentMode ? null : ev,
           voltageDeficit: r.voltageDeficit,
+          current: t.current,
+          refCurrent: t.refCurrent,
+          soilingIndex: r.soilingIndex,
           lux: t.lux,
           servoAngle: t.servoAngle,
         }),
@@ -240,7 +254,9 @@ export function SoilingDiagnostic({
     {
       id: 'soiling',
       label: 'Case 3 · Particulate Dust Soiling',
-      rule: `Ambient > ${HIGH_LUX_THRESHOLD} lx, aligned, V deficit > ${VOLTAGE_DEFICIT_THRESHOLD * 100}%`,
+      rule: isCurrentRatioMode
+        ? `Ambient > ${HIGH_LUX_THRESHOLD} lx, aligned, current deficit > ${CURRENT_DEFICIT_THRESHOLD * 100}%`
+        : `Ambient > ${HIGH_LUX_THRESHOLD} lx, aligned, V deficit > ${VOLTAGE_DEFICIT_THRESHOLD * 100}%`,
     },
   ]
 
@@ -253,8 +269,9 @@ export function SoilingDiagnostic({
             Soiling vs. Angle Deficit Diagnostic
           </CardTitle>
           <CardDescription className="text-pretty">
-            Compares the expected clear-sky PV voltage against measured voltage, ambient LDR lux and servo alignment
-            to isolate the cause of an energy shortfall.
+            {isCurrentRatioMode
+              ? 'Compares the main panel current against a clean reference cell (normalized to your clean baseline), BH1750 ambient lux, and servo alignment to isolate dust soiling from low light or tilt error.'
+              : 'Compares the expected clear-sky PV voltage against measured voltage, ambient lux and servo alignment to isolate the cause of an energy shortfall.'}
           </CardDescription>
         </div>
       </CardHeader>
@@ -284,26 +301,100 @@ export function SoilingDiagnostic({
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-3 md:grid-cols-5">
-          <Metric label="Expected clear-sky" value={expectedVoltage > 0 ? `${expectedVoltage.toFixed(2)} V` : '—'} />
-          <Metric label="Measured PV" value={telemetry.voltage === null ? '—' : `${telemetry.voltage.toFixed(2)} V`} />
-          <Metric
-            label="Voltage deficit"
-            value={pct(result.voltageDeficit)}
-            emphasis={result.voltageDeficit !== null && result.voltageDeficit > VOLTAGE_DEFICIT_THRESHOLD}
-            hint={`Est. power loss ${pct(result.powerLoss)}`}
-          />
-          <Metric
-            label="Ambient LDR"
-            value={telemetry.lux === null ? '—' : `${Math.round(telemetry.lux).toLocaleString('en-IN')} lx`}
-          />
-          <Metric
-            label="Angle error"
-            value={result.angleError === null ? '—' : `${result.angleError > 0 ? '+' : ''}${result.angleError.toFixed(0)}°`}
-            emphasis={result.angleError !== null && Math.abs(result.angleError) > ANGLE_TOLERANCE_DEG}
-            hint={recommendedAngle === null ? undefined : `Target ${Math.round(recommendedAngle)}°`}
-          />
-        </dl>
+        {!simulated && isCurrentRatioMode && (
+          <div className="flex flex-col gap-2 rounded-lg border border-dashed bg-muted/20 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-1">
+              <p className="text-sm font-medium">
+                Clean baseline ratio:{' '}
+                <span className="font-mono tabular-nums">
+                  {solar.baseline !== null ? solar.baseline.toFixed(3) : 'not set'}
+                </span>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Do this when both panels are clean, in bright light, under the same kind of light you will test with
+              </p>
+              {solar.baselineReason && (
+                <p className="text-xs text-muted-foreground" aria-live="polite">
+                  {solar.baselineReason}
+                </p>
+              )}
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                variant="secondary"
+                disabled={!solar.canSetBaseline}
+                onClick={() => solar.setCleanBaseline()}
+              >
+                Set clean baseline
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={solar.baseline === null}
+                onClick={() => solar.clearCleanBaseline()}
+              >
+                Clear baseline
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {isCurrentRatioMode ? (
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+            <Metric
+              label="Soiling index"
+              value={result.soilingIndex === null ? '—' : result.soilingIndex.toFixed(2)}
+              emphasis={result.currentDeficit !== null && result.currentDeficit > CURRENT_DEFICIT_THRESHOLD}
+              hint={solar.effectiveBaseline !== null ? `Baseline ${solar.effectiveBaseline.toFixed(2)}` : 'No baseline'}
+            />
+            <Metric
+              label="Main / ref current"
+              value={`${telemetry.current === null ? '—' : Math.round(telemetry.current)} / ${telemetry.refCurrent === null ? '—' : Math.round(telemetry.refCurrent)} mA`}
+            />
+            <Metric
+              label="Output loss"
+              value={pct(result.powerLoss)}
+              emphasis={result.currentDeficit !== null && result.currentDeficit > CURRENT_DEFICIT_THRESHOLD}
+              hint={`Current deficit ${pct(result.currentDeficit)}`}
+            />
+            <Metric
+              label="PV voltage (under load)"
+              value={telemetry.voltage === null ? '—' : `${telemetry.voltage.toFixed(2)} V`}
+            />
+            <Metric
+              label="Ambient light (BH1750)"
+              value={telemetry.lux === null ? '—' : `${Math.round(telemetry.lux).toLocaleString('en-IN')} lx`}
+            />
+            <Metric
+              label="Angle error"
+              value={result.angleError === null ? '—' : `${result.angleError > 0 ? '+' : ''}${result.angleError.toFixed(0)}°`}
+              emphasis={result.angleError !== null && Math.abs(result.angleError) > ANGLE_TOLERANCE_DEG}
+              hint={recommendedAngle === null ? undefined : `Target ${Math.round(recommendedAngle)}°`}
+            />
+          </dl>
+        ) : (
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-5">
+            <Metric label="Expected clear-sky" value={expectedVoltage > 0 ? `${expectedVoltage.toFixed(2)} V` : '—'} />
+            <Metric label="Measured PV" value={telemetry.voltage === null ? '—' : `${telemetry.voltage.toFixed(2)} V`} />
+            <Metric
+              label="Voltage deficit"
+              value={pct(result.voltageDeficit)}
+              emphasis={result.voltageDeficit !== null && result.voltageDeficit > VOLTAGE_DEFICIT_THRESHOLD}
+              hint={`Est. power loss ${pct(result.powerLoss)}`}
+            />
+            <Metric
+              label="Ambient light (BH1750)"
+              value={telemetry.lux === null ? '—' : `${Math.round(telemetry.lux).toLocaleString('en-IN')} lx`}
+            />
+            <Metric
+              label="Angle error"
+              value={result.angleError === null ? '—' : `${result.angleError > 0 ? '+' : ''}${result.angleError.toFixed(0)}°`}
+              emphasis={result.angleError !== null && Math.abs(result.angleError) > ANGLE_TOLERANCE_DEG}
+              hint={recommendedAngle === null ? undefined : `Target ${Math.round(recommendedAngle)}°`}
+            />
+          </dl>
+        )}
 
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="flex flex-col gap-3 rounded-lg border bg-muted/30 p-4">
@@ -340,7 +431,7 @@ export function SoilingDiagnostic({
               <div className="flex flex-col gap-2 border-t pt-3">
                 <label htmlFor={simSoilingId} className="flex items-center justify-between text-sm font-medium">
                   Simulated dust soiling
-                  <span className="font-mono text-xs text-muted-foreground">{simulatedSoiling}% V loss</span>
+                  <span className="font-mono text-xs text-muted-foreground">{simulatedSoiling}% output loss</span>
                 </label>
                 <input
                   id={simSoilingId}
