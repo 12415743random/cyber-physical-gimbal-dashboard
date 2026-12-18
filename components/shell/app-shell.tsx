@@ -16,6 +16,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [entered, setEntered] = useState(false)
 
   useEffect(() => {
     setMobileOpen(false)
@@ -32,9 +33,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <SolarPreloader />
+      {!entered && <SolarPreloader onEntered={() => setEntered(true)} />}
       <VisorFx />
-      <div className="flex flex-1">
+      <div
+        className={cn(
+          'flex flex-1 transition-opacity duration-500 ease-out',
+          entered ? 'opacity-100' : 'pointer-events-none opacity-0',
+        )}
+      >
         <aside
           className={cn(
             'sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground backdrop-blur-2xl transition-[width] duration-300 lg:flex',

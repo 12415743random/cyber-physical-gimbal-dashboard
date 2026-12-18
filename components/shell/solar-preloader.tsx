@@ -4,36 +4,28 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useSolar } from '@/components/solar/solar-provider'
 
-const EXIT_MS = 860
+const EXIT_MS = 520
 
 /**
  * Editorial full-bleed motorsport-style Cover Gate for Solar-Step.
- * Locks body scroll while open so the underlying page never drifts into blank space,
- * keeps the rotating degree protractor cleanly framed between header and footer dock,
- * and reveals Chapter 01 immediately when the upward clip-peel launches.
+ * Uses a solid opaque backdrop and a smooth opacity + subtle scale cross-fade
+ * (no harsh clip-path seam or double-page overlap).
  */
-export function SolarPreloader() {
+export function SolarPreloader({ onEntered }: { onEntered: () => void }) {
   const { derived, targetAngle } = useSolar()
-  const [phase, setPhase] = useState<'cover' | 'launching' | 'done'>('cover')
+  const [phase, setPhase] = useState<'cover' | 'launching'>('cover')
   const [pointer, setPointer] = useState({ x: 0, y: 0 })
 
   // Lock page scrolling while the cover gate is active and guarantee scroll starts at top
   useEffect(() => {
-    if (phase === 'done') {
-      document.documentElement.style.overflow = ''
-      document.body.style.overflow = ''
-      return
-    }
-    if (phase === 'cover') {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     document.documentElement.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
     return () => {
       document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
     }
-  }, [phase])
+  }, [])
 
   const launch = () => {
     if (phase !== 'cover') return
@@ -42,7 +34,7 @@ export function SolarPreloader() {
     const prefersReduced =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) {
-      setPhase('done')
+      onEntered()
       return
     }
     setPhase('launching')
@@ -62,11 +54,13 @@ export function SolarPreloader() {
 
   useEffect(() => {
     if (phase !== 'launching') return
-    const id = window.setTimeout(() => setPhase('done'), EXIT_MS)
+    const id = window.setTimeout(() => {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+      onEntered()
+    }, EXIT_MS)
     return () => window.clearTimeout(id)
-  }, [phase])
-
-  if (phase === 'done') return null
+  }, [phase, onEntered])
 
   const launching = phase === 'launching'
   const elev = derived ? `${derived.position.elevation.toFixed(1)}°` : '—'
