@@ -75,11 +75,11 @@ const TEAM: Member[] = [
     usn: '26UGDS1809',
     phone: '8340108060',
     email: 'pushkarmaurya6@proton.me',
-    accent: 'text-chart-4',
-    bar: 'bg-chart-5',
-    badge: 'bg-chart-5 text-primary-foreground',
-    border: 'border-chart-5',
-    tint: 'bg-chart-5/20',
+    accent: 'text-[#9A6F00] dark:text-chart-5',
+    bar: 'bg-[#C99600]',
+    badge: 'bg-[#B8860B] text-white',
+    border: 'border-[#C99600]',
+    tint: 'bg-[#C99600]/15 border-[#C99600]/40',
   },
 ]
 
@@ -221,11 +221,14 @@ function MemberCard({
       )}
     >
       {/* Signature member top bar */}
-      <span className={cn('h-1 w-full', member.bar)} aria-hidden="true" />
+      <span className={cn('h-1.5 w-full', member.bar)} aria-hidden="true" />
 
-      {/* Oversized faded motorsport index watermark */}
+      {/* Oversized motorsport index watermark (tinted for crisp light-mode visibility) */}
       <span
-        className="pointer-events-none absolute -right-2 -top-4 select-none font-mono text-[96px] font-black italic leading-none opacity-[0.045] transition-transform duration-300 group-hover:translate-x-[-4px] group-hover:opacity-[0.08] dark:opacity-[0.06]"
+        className={cn(
+          'pointer-events-none absolute -right-2 -top-4 select-none font-mono text-[96px] font-black italic leading-none opacity-[0.12] transition-transform duration-300 group-hover:translate-x-[-4px] group-hover:opacity-[0.18] dark:opacity-[0.09]',
+          member.accent,
+        )}
         aria-hidden="true"
       >
         {member.code}

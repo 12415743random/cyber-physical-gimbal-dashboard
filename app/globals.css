@@ -202,12 +202,12 @@
 .solar-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
   background-image:
-    linear-gradient(to right, oklch(0.3 0.02 60 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.3 0.02 60 / 0.035) 1px, transparent 1px);
+    linear-gradient(to right, oklch(0.3 0.02 60 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.3 0.02 60 / 0.04) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 

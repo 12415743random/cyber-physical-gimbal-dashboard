@@ -309,29 +309,29 @@ export function VisorFx() {
         <div ref={orbBRef} className="solar-orb solar-orb-teal" />
         <div ref={orbCRef} className="solar-orb solar-orb-terracotta" />
 
-        {/* Subtle F1-inspired vector telemetry geometry spanning the full viewport */}
+        {/* Crisp F1-inspired vector telemetry geometry spanning the full viewport */}
         <svg
           viewBox="0 0 1440 900"
           preserveAspectRatio="xMaxYMid slice"
           className="absolute inset-0 size-full text-foreground"
         >
           {/* Diagonal racing speed chevrons along the right edge */}
-          <g fill="currentColor" className="opacity-[0.028] dark:opacity-[0.038]">
+          <g fill="currentColor" className="opacity-[0.065] dark:opacity-[0.075]">
             <polygon points="990,0 1105,0 825,900 710,900" />
             <polygon points="1145,0 1210,0 930,900 865,900" />
             <polygon points="1250,0 1288,0 1008,900 970,900" />
           </g>
 
-          {/* Subtle apex contour rings & amber orbital ring */}
+          {/* Apex contour rings & amber orbital ring */}
           <circle
             cx="1240"
             cy="440"
             r="360"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.4"
             strokeDasharray="12 16"
-            className="opacity-[0.075] dark:opacity-[0.09]"
+            className="opacity-[0.16] dark:opacity-[0.18]"
           />
           <circle
             cx="1240"
@@ -339,8 +339,8 @@ export function VisorFx() {
             r="275"
             fill="none"
             stroke="var(--chart-1)"
-            strokeWidth="1.4"
-            className="opacity-[0.14] dark:opacity-[0.16]"
+            strokeWidth="1.8"
+            className="opacity-[0.3] dark:opacity-[0.32]"
           />
           <circle
             cx="1240"
@@ -348,8 +348,8 @@ export function VisorFx() {
             r="190"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1"
-            className="opacity-[0.05] dark:opacity-[0.06]"
+            strokeWidth="1.1"
+            className="opacity-[0.1] dark:opacity-[0.12]"
           />
 
           {/* Secondary subtle contour arc bottom-left */}
@@ -359,13 +359,13 @@ export function VisorFx() {
             r="260"
             fill="none"
             stroke="var(--chart-2)"
-            strokeWidth="1.2"
+            strokeWidth="1.5"
             strokeDasharray="8 14"
-            className="opacity-[0.1] dark:opacity-[0.12]"
+            className="opacity-[0.22] dark:opacity-[0.24]"
           />
 
           {/* Minimalist checkered timing strip along bottom-right corner */}
-          <g fill="currentColor" className="opacity-[0.055] dark:opacity-[0.06]">
+          <g fill="currentColor" className="opacity-[0.13] dark:opacity-[0.14]">
             {Array.from({ length: 10 }, (_, i) => (
               <rect key={`ga-${i}`} x={1230 + i * 20} y={856} width="10" height="10" />
             ))}
@@ -375,8 +375,8 @@ export function VisorFx() {
           </g>
         </svg>
 
-        {/* Subtle oversized racing group watermark behind frosted glass */}
-        <span className="pointer-events-none fixed -bottom-10 right-10 select-none font-mono text-[220px] font-black italic leading-none tracking-tighter text-foreground/[0.028] dark:text-white/[0.03] md:text-[290px]">
+        {/* Oversized soft racing group watermark behind frosted glass */}
+        <span className="pointer-events-none fixed -bottom-10 right-10 select-none font-mono text-[220px] font-black italic leading-none tracking-tighter text-foreground/[0.06] dark:text-white/[0.065] md:text-[290px]">
           G7
         </span>
       </div>

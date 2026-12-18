@@ -37,7 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {entered && <VisorFx />}
       <div
         className={cn(
-          'flex flex-1 transition-opacity duration-500 ease-out',
+          'relative z-10 flex flex-1 transition-opacity duration-500 ease-out',
           entered ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
