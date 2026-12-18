@@ -374,19 +374,27 @@ export function TeamView() {
             <circle cx="710" cy="160" r="190" fill="none" stroke="white" strokeOpacity="0.09" strokeWidth="1.2" strokeDasharray="10 14" />
             <circle cx="710" cy="160" r="145" fill="none" stroke="#F09B26" strokeOpacity="0.18" strokeWidth="1.4" />
             <circle cx="710" cy="160" r="98" fill="none" stroke="white" strokeOpacity="0.06" strokeWidth="1" />
+          </svg>
+
+          {/* Anchored bottom-right F7 watermark + checkered strip (never sliced on wide banners) */}
+          <svg
+            viewBox="0 0 320 200"
+            preserveAspectRatio="xMaxYMax meet"
+            className="absolute bottom-0 right-0 h-full w-auto"
+          >
+            {/* Precision-aligned F7 vector watermark locked to the 18.97° chevron angle */}
+            <g transform="translate(123, 26) skewX(-18.97) scale(0.66)" fill="white" fillOpacity="0.065">
+              <path d="M 0 0 H 126 V 40 H 42 V 82 H 106 V 120 H 42 V 200 H 0 Z" />
+              <path transform="translate(148, 0)" d="M 0 0 H 126 V 40 L 106 200 H 64 L 84 40 H 0 Z" />
+            </g>
             {/* Minimalist checkered timing strip along bottom-right edge */}
             <g fill="white" fillOpacity="0.07">
               {Array.from({ length: 8 }, (_, i) => (
-                <rect key={`a-${i}`} x={656 + i * 18} y={292} width="9" height="9" />
+                <rect key={`a-${i}`} x={165 + i * 18} y={172} width="9" height="9" />
               ))}
               {Array.from({ length: 8 }, (_, i) => (
-                <rect key={`b-${i}`} x={665 + i * 18} y={301} width="9" height="9" />
+                <rect key={`b-${i}`} x={174 + i * 18} y={181} width="9" height="9" />
               ))}
-            </g>
-            {/* Precision-aligned F7 vector watermark locked to the 18.97° chevron angle */}
-            <g transform="translate(620, 156) skewX(-18.97) scale(0.62)" fill="white" fillOpacity="0.06">
-              <path d="M 0 0 H 126 V 40 H 42 V 82 H 106 V 120 H 42 V 200 H 0 Z" />
-              <path transform="translate(148, 0)" d="M 0 0 H 126 V 40 L 106 200 H 64 L 84 40 H 0 Z" />
             </g>
           </svg>
         </div>
