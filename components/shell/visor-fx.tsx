@@ -98,9 +98,11 @@ export function VisorFx() {
       return
     }
 
-    targets.forEach((el) => {
+    targets.forEach((el, idx) => {
       el.classList.add(cls)
-      el.classList.remove('is-in-view')
+      // Always keep the FIRST block immediately visible so users never see an empty blank screen
+      if (idx === 0) el.classList.add('is-in-view')
+      else el.classList.remove('is-in-view')
     })
 
     if (slideCounterRef.current) {
@@ -121,28 +123,30 @@ export function VisorFx() {
                 slideCounterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
               }
             }
-          } else if (entry.boundingClientRect.top > vh * 0.85) {
-            // Reset blocks below the viewport so scrolling down replays the reveal smoothly
+          } else if (entry.target !== targets[0] && entry.boundingClientRect.top > vh * 0.85) {
+            // Reset blocks below the viewport (never target[0]) so scrolling down replays cleanly
             el.classList.remove('is-in-view')
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' },
     )
 
     const beginObserving = () => {
+      if (targets[0]) targets[0].classList.add('is-in-view')
       for (const el of targets) observer.observe(el)
     }
 
     const onEnterReveal = () => {
-      window.setTimeout(beginObserving, 240)
+      if (targets[0]) targets[0].classList.add('is-in-view')
+      window.setTimeout(beginObserving, 180)
     }
 
     let startId = 0
     if (!hasEnteredRef.current && document.querySelector('.cover-root')) {
       window.addEventListener('solar-step-enter', onEnterReveal, { once: true })
     } else {
-      startId = window.setTimeout(beginObserving, 100)
+      startId = window.setTimeout(beginObserving, 80)
     }
 
     // Observe dynamically mounted blocks (e.g. after client weather/solar state resolves)

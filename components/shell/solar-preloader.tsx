@@ -4,20 +4,41 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useSolar } from '@/components/solar/solar-provider'
 
-const EXIT_MS = 920
+const EXIT_MS = 860
 
 /**
  * Editorial full-bleed motorsport-style Cover Gate for Solar-Step.
- * Inspired by landonorris.com's monumental poster typography, live orbital instrument,
- * and sharp bottom enter dock — rendered purely in Solar-Step's midnight navy + warm solar palette.
+ * Locks body scroll while open so the underlying page never drifts into blank space,
+ * keeps the rotating degree protractor cleanly framed between header and footer dock,
+ * and reveals Chapter 01 immediately when the upward clip-peel launches.
  */
 export function SolarPreloader() {
   const { derived, targetAngle } = useSolar()
   const [phase, setPhase] = useState<'cover' | 'launching' | 'done'>('cover')
   const [pointer, setPointer] = useState({ x: 0, y: 0 })
 
+  // Lock page scrolling while the cover gate is active and guarantee scroll starts at top
+  useEffect(() => {
+    if (phase === 'done') {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+      return
+    }
+    if (phase === 'cover') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    }
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+    }
+  }, [phase])
+
   const launch = () => {
     if (phase !== 'cover') return
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+    window.dispatchEvent(new CustomEvent('solar-step-enter'))
     const prefersReduced =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReduced) {
@@ -25,7 +46,6 @@ export function SolarPreloader() {
       return
     }
     setPhase('launching')
-    window.dispatchEvent(new CustomEvent('solar-step-enter'))
   }
 
   useEffect(() => {
@@ -93,74 +113,8 @@ export function SolarPreloader() {
         aria-hidden="true"
       />
 
-      {/* Giant sculptural rotating precision degree protractor safely cleared between header & bottom dock */}
-      <div
-        className={`pointer-events-none absolute right-2 top-[52%] z-0 sm:right-6 md:right-12 lg:right-16 ${
-          launching ? 'scale-125 opacity-0' : 'scale-100 opacity-100'
-        }`}
-        style={{
-          width: 'min(54vh, 46vw, 490px)',
-          height: 'min(54vh, 46vw, 490px)',
-          transform: `translate3d(${(pointer.x * 16).toFixed(1)}px, calc(-50% + ${(pointer.y * 16).toFixed(1)}px), 0)`,
-          transition: 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms ease',
-        }}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 600 600" className="cover-orbit-spin size-full">
-          <defs>
-            <linearGradient id="cover-ring-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="var(--chart-1)" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="var(--chart-3)" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="var(--chart-2)" stopOpacity="0.7" />
-            </linearGradient>
-          </defs>
-          <circle cx="300" cy="300" r="286" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />
-          <circle
-            cx="300"
-            cy="300"
-            r="256"
-            fill="none"
-            stroke="url(#cover-ring-grad)"
-            strokeWidth="2"
-            strokeDasharray="120 42 22 42"
-          />
-          <circle cx="300" cy="300" r="212" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 11" />
-          <circle cx="300" cy="300" r="154" fill="none" stroke="var(--chart-1)" strokeOpacity="0.22" strokeWidth="1" />
-          {Array.from({ length: 24 }, (_, i) => {
-            const rad = (i * 15 * Math.PI) / 180
-            const r1 = i % 6 === 0 ? 236 : 246
-            const r2 = 256
-            return (
-              <line
-                key={i}
-                x1={300 + r1 * Math.cos(rad)}
-                y1={300 + r1 * Math.sin(rad)}
-                x2={300 + r2 * Math.cos(rad)}
-                y2={300 + r2 * Math.sin(rad)}
-                stroke="currentColor"
-                strokeOpacity={i % 6 === 0 ? 0.45 : 0.16}
-                strokeWidth={i % 6 === 0 ? 1.8 : 1}
-              />
-            )
-          })}
-          {/* Orbiting sun beacon */}
-          <circle cx="300" cy="44" r="7" fill="var(--chart-1)" />
-          <circle cx="300" cy="44" r="18" fill="none" stroke="var(--chart-1)" strokeOpacity="0.4" strokeWidth="1" />
-        </svg>
-        {/* Static center crosshair readout */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center font-mono">
-          <span className="text-[10px] uppercase tracking-[0.28em] text-muted-foreground">Target Tilt</span>
-          <span className="text-5xl font-bold italic tabular-nums tracking-tight text-foreground sm:text-6xl">
-            {targetAngle ?? 0}°
-          </span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.22em] text-primary">
-            α {elev} · γ {az}
-          </span>
-        </div>
-      </div>
-
       {/* Top hairline bar */}
-      <header className="relative z-10 flex items-center justify-between border-b border-border/80 px-6 py-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.24em] backdrop-blur-md md:px-10">
+      <header className="relative z-10 flex shrink-0 items-center justify-between border-b border-border/80 px-6 py-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.24em] backdrop-blur-md md:px-10">
         <span className="flex items-center gap-2.5 text-foreground">
           <span className="ln-live-dot size-1.5 bg-primary" aria-hidden="true" />
           00 // Solar-Step
@@ -169,21 +123,21 @@ export function SolarPreloader() {
         <span className="text-primary">ESP32 V2</span>
       </header>
 
-      {/* Monumental asymmetric poster typography */}
-      <div className="relative z-10 flex flex-1 flex-col justify-center px-6 py-8 md:px-10 lg:px-14">
-        <div className="flex max-w-4xl flex-col gap-2">
+      {/* Middle band: 2-column grid so the giant protractor NEVER clips behind header or bottom dock */}
+      <div className="relative z-10 grid min-h-0 flex-1 items-center gap-6 px-6 py-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14">
+        <div className="flex flex-col gap-2">
           <p className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.28em] text-primary">
             Cyber-Physical Telemetry Platform · 2026–27
           </p>
           <h1 className="cover-display flex flex-col leading-[0.86] tracking-[-0.04em]">
-            <span className="cover-stroke-text text-[clamp(4.2rem,14.5vw,12rem)] font-black italic uppercase">
+            <span className="cover-stroke-text text-[clamp(3.8rem,12vw,10.5rem)] font-black italic uppercase">
               Solar
             </span>
-            <span className="-mt-1 text-[clamp(4.2rem,14.5vw,12rem)] font-black italic uppercase text-foreground">
+            <span className="-mt-1 text-[clamp(3.8rem,12vw,10.5rem)] font-black italic uppercase text-foreground">
               Step<span className="text-primary">.</span>
             </span>
           </h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             <span>NOAA Sun Vectors</span>
             <span className="text-primary">/</span>
             <span>Diffuse Sky View-Factor</span>
@@ -191,10 +145,74 @@ export function SolarPreloader() {
             <span>Current-Ratio Soiling Engine</span>
           </div>
         </div>
+
+        {/* Fully visible rotating precision degree protractor */}
+        <div
+          className={`pointer-events-none relative mx-auto hidden items-center justify-center lg:flex ${
+            launching ? 'scale-110 opacity-0' : 'scale-100 opacity-100'
+          }`}
+          style={{
+            width: 'min(48vh, 420px)',
+            height: 'min(48vh, 420px)',
+            transform: `translate3d(${(pointer.x * 16).toFixed(1)}px, ${(pointer.y * 16).toFixed(1)}px, 0)`,
+            transition: 'transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease',
+          }}
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 600 600" className="cover-orbit-spin size-full">
+            <defs>
+              <linearGradient id="cover-ring-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="var(--chart-1)" stopOpacity="0.88" />
+                <stop offset="50%" stopColor="var(--chart-3)" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="var(--chart-2)" stopOpacity="0.75" />
+              </linearGradient>
+            </defs>
+            <circle cx="300" cy="300" r="282" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1" />
+            <circle
+              cx="300"
+              cy="300"
+              r="252"
+              fill="none"
+              stroke="url(#cover-ring-grad)"
+              strokeWidth="2.5"
+              strokeDasharray="120 42 22 42"
+            />
+            <circle cx="300" cy="300" r="210" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="1" strokeDasharray="3 11" />
+            <circle cx="300" cy="300" r="152" fill="none" stroke="var(--chart-1)" strokeOpacity="0.24" strokeWidth="1" />
+            {Array.from({ length: 24 }, (_, i) => {
+              const rad = (i * 15 * Math.PI) / 180
+              const r1 = i % 6 === 0 ? 232 : 242
+              const r2 = 252
+              return (
+                <line
+                  key={i}
+                  x1={300 + r1 * Math.cos(rad)}
+                  y1={300 + r1 * Math.sin(rad)}
+                  x2={300 + r2 * Math.cos(rad)}
+                  y2={300 + r2 * Math.sin(rad)}
+                  stroke="currentColor"
+                  strokeOpacity={i % 6 === 0 ? 0.5 : 0.18}
+                  strokeWidth={i % 6 === 0 ? 2 : 1}
+                />
+              )
+            })}
+            <circle cx="300" cy="48" r="8" fill="var(--chart-1)" />
+            <circle cx="300" cy="48" r="20" fill="none" stroke="var(--chart-1)" strokeOpacity="0.45" strokeWidth="1.2" />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center font-mono">
+            <span className="text-[10px] uppercase tracking-[0.26em] text-muted-foreground">Target Tilt</span>
+            <span className="text-5xl font-bold italic tabular-nums tracking-tight text-foreground">
+              {targetAngle ?? 0}°
+            </span>
+            <span className="mt-1 text-[11px] tracking-[0.18em] text-primary">
+              α {elev} · γ {az}
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Bottom full-bleed architectural Enter dock */}
-      <div className="relative z-10 grid border-t border-border/80 bg-background/55 backdrop-blur-xl sm:grid-cols-[1fr_auto]">
+      <div className="relative z-10 grid shrink-0 border-t border-border/80 bg-background/60 backdrop-blur-xl sm:grid-cols-[1fr_auto]">
         <div className="flex flex-col justify-center gap-1 px-6 py-5 md:px-10">
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Real-time astronomical tracking fused with dual INA219 current-ratio diagnostics on ESP32 to separate
