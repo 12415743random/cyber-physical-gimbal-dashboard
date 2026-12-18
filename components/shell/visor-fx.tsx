@@ -14,7 +14,7 @@ const TRANSITION_MS = 960
 
 /**
  * Clean, purposeful motion layer for Solar-Step:
- * - Observes `.chapter-slide` blocks so each full-viewport chapter reveals crisply AFTER scrolling past its break
+ * - Observes top-level blocks inside `<main>` for smooth, uniform scroll reveals on every page
  * - Subtle multi-layer scroll parallax on ambient solar orbs
  * - Top razor-thin scroll progress bar + compact floating scroll readout
  * - Desktop moving frosted-glass cursor lens + global spotlight coordinate tracking + sharp click ripple
@@ -24,11 +24,8 @@ export function VisorFx() {
   const pathname = usePathname()
   const [ripples, setRipples] = useState<Ripple[]>([])
   const [wipe, setWipe] = useState<{ key: number; code: string; label: string } | null>(null)
-  const [chapterDots, setChapterDots] = useState<number>(0)
-  const [activeDot, setActiveDot] = useState<number>(0)
   const firstMountRef = useRef(true)
   const rippleIdRef = useRef(0)
-  const chapterElsRef = useRef<HTMLElement[]>([])
 
   const lensRef = useRef<HTMLDivElement>(null)
   const dotRef = useRef<HTMLDivElement>(null)
@@ -70,28 +67,21 @@ export function VisorFx() {
     return () => window.removeEventListener('solar-step-enter', onEnter)
   }, [])
 
-  // Bi-directional scroll reveal across every chapter on `/` AND every top-level block on all other pages
+  // Bi-directional scroll reveal across every top-level block on every page
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    const chapters = Array.from(document.querySelectorAll<HTMLElement>('.chapter-slide'))
-    chapterElsRef.current = chapters
-    setChapterDots(chapters.length)
-    setActiveDot(0)
     const main = document.querySelector('main')
-    const targets: HTMLElement[] =
-      chapters.length > 0
-        ? chapters
-        : main
-          ? Array.from(main.children).filter(
-              (el): el is HTMLElement => el instanceof HTMLElement && el.tagName !== 'FOOTER',
-            )
-          : []
+    const targets: HTMLElement[] = main
+      ? Array.from(main.children).filter(
+          (el): el is HTMLElement => el instanceof HTMLElement && el.tagName !== 'FOOTER',
+        )
+      : []
 
     if (targets.length === 0) return
 
-    const cls = chapters.length > 0 ? 'chapter-reveal' : 'block-reveal'
+    const cls = 'block-reveal'
 
     if (prefersReduced) {
       targets.forEach((el) => el.classList.add('is-in-view'))
@@ -117,11 +107,8 @@ export function VisorFx() {
           if (entry.isIntersecting) {
             el.classList.add('is-in-view')
             const idx = targets.indexOf(el)
-            if (idx >= 0) {
-              if (chapters.length > 0) setActiveDot(idx)
-              if (slideCounterRef.current) {
-                slideCounterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
-              }
+            if (idx >= 0 && slideCounterRef.current) {
+              slideCounterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
             }
           } else if (entry.target !== targets[0] && entry.boundingClientRect.top > vh * 0.85) {
             // Reset blocks below the viewport (never target[0]) so scrolling down replays cleanly
@@ -167,7 +154,7 @@ export function VisorFx() {
       : null
     if (mo && main) mo.observe(main, { childList: true })
 
-    // Sync `100%` scroll indicator whenever the final chapter is visible & ensure bottom scroll reaches 100%
+    // Sync `100%` scroll indicator whenever the user reaches the bottom of the page
     const lastBlock = targets[targets.length - 1]
     const scrollBottomSync = () => {
       const y = window.scrollY
@@ -175,7 +162,6 @@ export function VisorFx() {
       if (y + window.innerHeight >= docHeight - 6) {
         if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)'
         if (progressLabelRef.current) progressLabelRef.current.textContent = '100%'
-        if (chapters.length > 0) setActiveDot(chapters.length - 1)
         if (slideCounterRef.current) {
           slideCounterRef.current.textContent = `${String(targets.length).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
         }
@@ -412,32 +398,6 @@ export function VisorFx() {
           style={{ transform: 'scaleX(0)' }}
         />
       </div>
-
-      {/* Right-edge interactive chapter dot-rail on Overview (/) */}
-      {chapterDots > 1 && (
-        <nav
-          aria-label="Page chapters"
-          className="fixed right-4 top-1/2 z-[60] hidden -translate-y-1/2 flex-col items-center gap-2 rounded-sm border bg-background/55 px-1.5 py-2.5 backdrop-blur-xl md:flex"
-        >
-          {Array.from({ length: chapterDots }, (_, i) => {
-            const active = i === activeDot
-            return (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Jump to chapter ${i + 1}`}
-                aria-current={active ? 'location' : undefined}
-                onClick={() => chapterElsRef.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className={
-                  active
-                    ? 'h-6 w-1.5 rounded-none bg-primary shadow-[0_0_12px_var(--primary)] transition-all duration-300'
-                    : 'h-2 w-1.5 rounded-none bg-muted-foreground/40 transition-all duration-300 hover:h-3.5 hover:bg-foreground'
-                }
-              />
-            )
-          })}
-        </nav>
-      )}
 
       {/* Right-edge telemetry scroll depth indicator */}
       <div

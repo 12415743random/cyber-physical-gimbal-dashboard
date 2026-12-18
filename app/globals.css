@@ -495,18 +495,7 @@
   animation: solar-pulse-wave 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Clean chapter-break slide reveals + uniform block reveal across every subpage */
-.chapter-slide {
-  min-height: calc(100dvh - 10rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 3rem;
-  scroll-snap-align: start;
-  scroll-margin-top: 7.5rem;
-}
-
-.chapter-reveal,
+/* Uniform block reveal across every subpage */
 .block-reveal {
   opacity: 0;
   transform: translate3d(0, 48px, 0) scale(0.975);
@@ -517,15 +506,13 @@
     filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform, filter;
 }
-.chapter-reveal.is-in-view,
 .block-reveal.is-in-view {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   filter: blur(0px);
 }
 
-/* Staggered inner child cascade inside each revealed block/chapter */
-.chapter-reveal > *,
+/* Staggered inner grid child cascade inside each revealed block */
 .block-reveal .grid > * {
   opacity: 0;
   transform: translate3d(0, 22px, 0);
@@ -533,28 +520,19 @@
     opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
     transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.chapter-reveal.is-in-view > *,
 .block-reveal.is-in-view .grid > * {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
-.chapter-reveal.is-in-view > *:nth-child(2),
 .block-reveal.is-in-view .grid > *:nth-child(2) { transition-delay: 80ms; }
-.chapter-reveal.is-in-view > *:nth-child(3),
 .block-reveal.is-in-view .grid > *:nth-child(3) { transition-delay: 150ms; }
-.chapter-reveal.is-in-view > *:nth-child(4),
 .block-reveal.is-in-view .grid > *:nth-child(4) { transition-delay: 220ms; }
-.chapter-reveal.is-in-view > *:nth-child(5),
 .block-reveal.is-in-view .grid > *:nth-child(5) { transition-delay: 280ms; }
-.chapter-reveal.is-in-view > *:nth-child(6),
 .block-reveal.is-in-view .grid > *:nth-child(6) { transition-delay: 340ms; }
-.chapter-reveal.is-in-view > *:nth-child(n + 7),
 .block-reveal.is-in-view .grid > *:nth-child(n + 7) { transition-delay: 390ms; }
 
-/* Gentle proximity snapping on desktop so chapters settle smoothly after a scroll break */
 @media (min-width: 1024px) {
   html {
-    scroll-snap-type: y proximity;
     scroll-behavior: smooth;
   }
 }
@@ -613,9 +591,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chapter-reveal,
   .block-reveal,
-  .chapter-reveal > *,
   .block-reveal .grid > * {
     opacity: 1 !important;
     transform: none !important;
