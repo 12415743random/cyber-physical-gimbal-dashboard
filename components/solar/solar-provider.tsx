@@ -198,6 +198,8 @@ function useSolarState() {
   const stickyFwRef = useRef<number | null>(null)
   const activeScenarioRef = useRef<ScenarioId | null>(null)
   activeScenarioRef.current = activeScenario
+  const panelProfileRef = useRef<PanelProfileId>(DEFAULT_PANEL_PROFILE)
+  panelProfileRef.current = panelProfile
 
   useEffect(() => {
     setNow(new Date())
@@ -223,6 +225,14 @@ function useSolarState() {
   }, [simulated])
 
   const setPanelProfile = useCallback((profile: PanelProfileId) => {
+    if (profile !== panelProfileRef.current) {
+      panelProfileRef.current = profile
+      setBaseline(null)
+      baselineBufferRef.current = []
+      try {
+        window.localStorage.removeItem(CLEAN_BASELINE_STORAGE_KEY)
+      } catch {}
+    }
     setPanelProfileRaw(profile)
     try {
       window.localStorage.setItem(PANEL_PROFILE_STORAGE_KEY, profile)

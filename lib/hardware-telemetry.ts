@@ -20,7 +20,7 @@ export const PANEL_PROFILES: Record<PanelProfileId, PanelProfile> = {
   '12v-10w': { id: '12v-10w', label: '12V 10W', iscMa: 620, loadOhms: 10, vCal: 9.0 },
 }
 
-export const DEFAULT_PANEL_PROFILE: PanelProfileId = '12v-5w'
+export const DEFAULT_PANEL_PROFILE: PanelProfileId = '12v-10w'
 export const SIM_REF_ISC_MA = 150
 export const simCleanRatio = (profile: PanelProfileId) => PANEL_PROFILES[profile].iscMa / SIM_REF_ISC_MA
 

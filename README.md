@@ -75,9 +75,9 @@ Firmware sketch: [`firmware/solar_step_esp32/solar_step_esp32.ino`](firmware/sol
 
 | Profile | Panel | Fixed Load Resistor | Typical Loaded Voltage | `V_CAL` | Divider Wiring |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `12v-5w` (default) | 12 V 5 W (`Isc` ~300 mA) | 22 Ω 5 W | ~6.6 V | `9.0` | 30 kΩ/7.5 kΩ + 3×10 kΩ series + 0.1 µF cap |
+| `12v-5w` | 12 V 5 W (`Isc` ~300 mA) | 22 Ω 5 W | ~6.6 V | `9.0` | 30 kΩ/7.5 kΩ + 3×10 kΩ series + 0.1 µF cap |
 | `6v-5w` | 6 V 5 W (`Isc` ~900 mA) | 3.3 Ω 5 W | ~3.0 V | `5.0` | 30 kΩ/7.5 kΩ (omit 3×10 kΩ) + 0.1 µF cap |
-| `12v-10w` | 12 V 10 W (`Isc` ~620 mA) | 10 Ω 10 W | ~6.2 V | `9.0` | 30 kΩ/7.5 kΩ + 3×10 kΩ series + 0.1 µF cap |
+| `12v-10w` (default) | 12 V 10 W (`Isc` ~620 mA) | 10 Ω 10 W | ~6.2 V | `9.0` | 30 kΩ/7.5 kΩ + 3×10 kΩ series + 0.1 µF cap |
 
 ### Sensors & Wiring Notes
 

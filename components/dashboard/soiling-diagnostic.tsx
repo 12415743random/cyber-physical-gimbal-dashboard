@@ -48,7 +48,7 @@ interface SoilingDiagnosticProps {
 export function prescriptiveAction(diagnosticCase: DiagnosticCase) {
   switch (diagnosticCase) {
     case 'soiling':
-      return 'Clean panel or tilt 15° South'
+      return 'Clean panel immediately (tilt 15° South to aid drainage)'
     case 'misaligned':
       return 'Re-align gimbal to recommended tilt'
     case 'low-light':
