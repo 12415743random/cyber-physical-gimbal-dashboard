@@ -127,7 +127,7 @@
       <tbody>
         <tr><td><strong>ESP32 30-Pin DevKit</strong> (CP2102, <strong>USB Type-C</strong>)</td><td><span class="pill pill-ok">GOOD</span></td><td>Pins ARE pre-soldered underneath! Buy a <strong>USB Type-C DATA cable</strong> (not Micro-USB).</td></tr>
         <tr><td><strong>0–25V Voltage Sensor</strong></td><td><span class="pill pill-ok">GOOD</span></td><td>Pre-soldered; <code>3002</code> (30kΩ) verified. Leave <code>+</code> pin empty.</td></tr>
-        <tr><td><strong>830-Point Breadboard</strong></td><td><span class="pill pill-warn">MARK RAILS</span></td><td>No red/blue stripes — see SVG below! Keep all parts in rows 1–28 (or bridge split).</td></tr>
+        <tr><td><strong>830/840-Point Breadboard</strong></td><td><span class="pill pill-warn">MARK RAILS</span></td><td>Box confirms <strong>8 buses × 25 holes (split in middle!)</strong>. Tape red <code>+</code> / black <code>−</code> and stay in <strong>cols 1–25</strong> (see SVG below).</td></tr>
         <tr><td><strong>MG996R Servo + Horns</strong></td><td><span class="pill pill-warn">TEST 180°</span></td><td>Verify it stops at 0°–180° (not 360°). Get a <strong>25T aluminum horn</strong> for the 835g 10W panel!</td></tr>
         <tr><td><strong>INA219 × 2</strong> (<code>R100</code>, <code>0x40</code>)</td><td><span class="pill pill-bad">UNSOLDERED</span></td><td>Right boards! Solder the 6-pin header + green 2-pin screw terminal on both.</td></tr>
         <tr><td><strong>BH1750 (GY-302)</strong></td><td><span class="pill pill-bad">UNSOLDERED</span></td><td>Right board! Solder the 5-pin header before using.</td></tr>
@@ -138,7 +138,48 @@
   </div>
 
   <div class="card">
-    <h2>2. Still Need to Buy (Rechecked — Includes Mechanical &amp; Hardware Extras!)</h2>
+    <h2>2. Simultaneous Offline Counter Card (One Trip — Works Offline!)</h2>
+    <p style="font-size:.86rem;color:#475569;margin:0 0 10px">
+      This page uses <strong>zero external scripts or fonts</strong> — click <strong>Print / Save PDF</strong> once before leaving, and it works 100% offline inside SP Road's low-signal lanes. Hand the matching list below straight to each shop counter:
+    </p>
+    <div class="grid">
+      <div>
+        <h3>Vishal Electronics (SP Road)</h3>
+        <ul class="check-list">
+          <li><span><code>10Ω 10W</code> cement/wirewound resistor ×2</span></li>
+          <li><span><code>10kΩ</code> ¼W resistors ×10</span></li>
+          <li><span><code>0.1µF (104)</code> ceramic disc caps ×5 <em>(if not in bag)</em></span></li>
+          <li><span><code>1000µF 25V</code> electrolytic cap ×2 <em>(if not in bag)</em></span></li>
+          <li><span><code>12-way</code> screw terminal strip ×1 + heat-shrink/tape</span></li>
+          <li><span><code>2m</code> 22 AWG hookup wire + 60/40 solder wire <em>(if DIY)</em></span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>NSK Electronics (SP Road)</h3>
+        <ul class="check-list">
+          <li><span>Clean ref cell: <code>6V 150mA</code> (or <code>5V 250mA</code>) ×1</span></li>
+          <li><span><code>5V 3A</code> sealed adapter (<code>5.5×2.1mm</code> center +) ×1</span></li>
+          <li><span>Female DC jack (<code>5.5×2.1mm</code> screw) ×1</span></li>
+          <li><span><code>30cm</code> servo extension (M–F) ×1</span></li>
+          <li><span>Full <code>40-pin</code> jumpers: M–F ×1 + M–M ×1</span></li>
+          <li><span><code>25T</code> aluminum horn + L/U servo bracket + <code>M3×8mm</code> bolts</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Solar / Hardware / Lab (SP Road)</h3>
+        <ul class="check-list">
+          <li><span><strong>KR Market / Solar dealer:</strong> <code>12V 10W</code> panel (~34×25cm; ask shop to test <code>Voc</code> ~20–21V!)</span></li>
+          <li><span><strong>Hardware lane:</strong> <code>608ZZ</code>/<code>KP08</code> bearing + <code>8mm</code> bolt/rod &amp; nuts + ≥1.5 kg base + 90° stop</span></li>
+          <li><span><strong>Tools (if missing):</strong> small flathead/Phillips screwdrivers, cutter/stripper, zip ties, foam tape, red/black marker</span></li>
+          <li><span><strong>USB Type-C DATA cable</strong> (not charge-only!)</span></li>
+          <li><span><strong>Repair counter / DSCE lab:</strong> solder 2× INA219 + 1× BH1750 (~₹50–₹100, 3 min)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Still Need to Buy (Online Links — Double-Checked Complete)</h2>
     <table>
       <thead><tr><th>✓</th><th>Component</th><th>Qty</th><th>Links</th><th>Why Needed / Note</th></tr></thead>
       <tbody id="buy-rows"></tbody>
@@ -146,7 +187,7 @@
   </div>
 
   <div class="card">
-    <h2>3. Breadboard &amp; Complete Wiring Schematic (SVG)</h2>
+    <h2>4. Breadboard &amp; Complete Wiring Schematic (SVG)</h2>
     <p style="font-size:.86rem;color:#475569;margin:0 0 10px">
       Zoomable diagram showing how to mark your unmarked breadboard, bridge the split power rail, and wire every component safely.
       <a href="/breadboard-wiring.svg" target="_blank">Open full-size SVG →</a>
@@ -157,7 +198,7 @@
   </div>
 
   <div class="card">
-    <h2>4. Trusted Bengaluru Stores (Call Ahead on Dec 25)</h2>
+    <h2>5. Trusted Bengaluru Stores (Call Ahead on Dec 25)</h2>
     <div class="grid">
       <div>
         <h3>SP Road (~8.5–10 km from DSCE)</h3>
@@ -181,7 +222,7 @@
   </div>
 
   <div class="card">
-    <h2>5. Bring-Along &amp; Bring-Up Checklist</h2>
+    <h2>6. Bring-Along &amp; Bring-Up Checklist</h2>
     <div class="grid">
       <div><h3>Electronics &amp; Power</h3><ul class="check-list" id="bring-elec"></ul></div>
       <div><h3>Mechanical &amp; Safety (10W!)</h3><ul class="check-list" id="bring-mech"></ul></div>
@@ -211,14 +252,16 @@ const BUY = [
   ["Passive Pivot Bearing (8mm bore)", "1–2", [["608ZZ","https://probots.co.in/608zz-radial-ball-bearing.html"],["KP08 Pillow Block","https://probots.co.in/kp08-8mm-bore-pillow-block-bearing-self-aligning-zinc-alloy-mount.html"]], "Opposite side of balanced centre pivot!"],
   ["8mm Bolt / Rod + Nuts (for bearing)", "1", [], "Buy at local hardware shop / SP Road to match 8mm bearing bore."],
   ["Heat-Shrink Tube (2.5–3.5mm) / Tape", "1 m", [["Probots 2.5mm","https://probots.co.in/probots-2-5-mm-heat-shrink-tube.html"]], "Insulate 3× 10kΩ series & 10Ω 10W joints."],
-  ["Soldron 25W Iron + Solder (OR lab)", "1", [["Probots Soldron 25W","https://probots.co.in/soldron-original-high-quality-25-watts-230volts-soldering-iron.html"]], "Needed ONLY if not getting 2×INA219 + BH1750 soldered at SP Road/DSCE lab."]
+  ["Heavy Base (≥1.5 kg) &amp; 90° Hard Stop", "1", [], "MDF/wood/metal base so the 835g 10W panel never tips or strips gears."],
+  ["Tools &amp; Consumables (if missing)", "1 set", [], "Small flathead/Phillips screwdrivers, wire cutter/stripper, zip ties, foam tape, red/black marker."],
+  ["Soldron 25W Iron + Stand + 60/40 Solder", "1", [["Probots Soldron 25W","https://probots.co.in/soldron-original-high-quality-25-watts-230volts-soldering-iron.html"]], "Needed ONLY if not getting 2×INA219 + BH1750 soldered at SP Road/DSCE lab."]
 ];
 
 const BRING = {
   "bring-elec": [
     "ESP32 30-pin (Type-C) + USB Type-C DATA cable",
     "Soldered 2× INA219 (R100) + soldered BH1750 + 0–25V sensor",
-    "Marked breadboard (red +, black −; bridge split if needed)",
+    "Marked breadboard (red +, black −; cols 1–25 ONLY!)",
     "12V 10W panel + clean ref cell (6V 150mA / 5V 250mA)",
     "10Ω 10W resistor (+1 spare) + 10kΩ resistors (5+)",
     "0.1µF ceramic (2+) + 1000µF 25V electrolytic (1+)",
