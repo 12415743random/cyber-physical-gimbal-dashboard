@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar-Step 12V 10W — Equipment &amp; Tomorrow Checklist</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
+    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; padding: 18px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  h1 { font-size: 1.45rem; margin: 0; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn-link {
+    display: inline-block; background: var(--accent); color: #fff; border: 0;
+    border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; text-decoration: none;
+  }
+  button.secondary, .btn-link.secondary {
+    background: #fff; color: var(--text); border: 1px solid var(--border);
+  }
+  .progress {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
+  .tip {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.88rem;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--accent); }
+  h3 { font-size: 0.88rem; margin: 12px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 600px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  tr.done td { opacity: 0.55; text-decoration: line-through; }
+  tr.done td a { pointer-events: none; }
+  a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .check-list { list-style: none; padding: 0; margin: 0; }
+  .check-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem;
+  }
+  .check-list li:last-child { border-bottom: 0; }
+  .check-list li.done span { opacity: 0.55; text-decoration: line-through; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions, .progress { display: none !important; }
+    .card { border-color: #cbd5e1; box-shadow: none; }
+    a { color: #0f172a; text-decoration: underline; }
+    table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Solar-Step (12V 10W) — Parts &amp; Field Checklist</h1>
+      <div class="sub">DSCE CSE-F Group 7 · Live Dashboard: <a href="/">luminatau1.vercel.app</a></div>
+    </div>
+    <div class="actions">
+      <a class="btn-link secondary" href="/">Open Dashboard</a>
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="secondary" onclick="resetAll()">Reset Checks</button>
+    </div>
+  </header>
+
+  <div class="progress">
+    <strong id="count">0 / 0</strong>
+    <div class="bar"><span id="fill"></span></div>
+    <span style="font-size:.82rem;color:#64748b">Saved on your device</span>
+  </div>
+
+  <div class="tip">
+    <strong>SP Road vs Probots (DSCE Route &amp; Christmas Note):</strong> Always <strong>call Probots Nagarbhavi first</strong> (<code>+91 9606138003</code> / <code>+91 8929839098</code>) before heading out on Dec 25. SP Road (~8.5–10 km) is partially open on Christmas (10–11 AM start) and cheaper for the <strong>12V 10W panel (₹500–₹800 vs ₹1,200)</strong>, <strong>10Ω 10W resistor</strong>, and <strong>5V 3A adapter</strong>.
+  </div>
+
+  <div class="card">
+    <h2>1. Shopping List (Probots + Cheaper Fast Indian Links)</h2>
+    <table>
+      <thead><tr><th>✓</th><th>Component</th><th>Qty</th><th>Links</th><th>Key Note</th></tr></thead>
+      <tbody id="buy-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Trusted Bengaluru Stores (Call Ahead on Dec 25)</h2>
+    <div class="grid">
+      <div>
+        <h3>SP Road (~8.5–10 km from DSCE)</h3>
+        <ul class="check-list">
+          <li><span><strong>NSK Electronics:</strong> ESP32, sensors, Arduino, mini solar panels.</span></li>
+          <li><span><strong>Vishal Electronics:</strong> Resistors, capacitors, passive parts (bring written list!).</span></li>
+          <li><span><strong>Chetan Electronics:</strong> Precise passives &amp; ICs at counter rates.</span></li>
+          <li><span><strong>KR Market / Avenue Rd:</strong> Larger 12V 10W solar panels if not at NSK.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Probots HQ — Nagarbhavi (~11 km)</h3>
+        <ul class="check-list">
+          <li><span>#530, Sankalpa, 5th Cross Rd, Vinayaka Layout, Nagarbhavi 9th Block, 2nd Stage, Bengaluru 560072</span></li>
+          <li><span>Regular: Mon–Sat 10 AM–8 PM · Sun 11 AM–6 PM</span></li>
+          <li><span>Call before going: <code>+91 9606138003</code> / <code>+91 8929839098</code></span></li>
+          <li><span>Best for: exact matching sensors, MG996R 180°, bearings &amp; clean one-stop pickup.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Bring-Along Checklist (12V 10W)</h2>
+    <div class="grid">
+      <div><h3>Electronics &amp; Power</h3><ul class="check-list" id="bring-elec"></ul></div>
+      <div><h3>Mechanical &amp; Safety (10W!)</h3><ul class="check-list" id="bring-mech"></ul></div>
+      <div><h3>Demo &amp; Laptop Prep</h3><ul class="check-list" id="bring-demo"></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Quick Wiring Card (No-Solder v2)</h2>
+    <table>
+      <thead><tr><th>Block</th><th>Connections</th></tr></thead>
+      <tbody>
+        <tr><td><strong>3.3V &amp; GND</strong></td><td>ESP32 <code>3V3</code> → breadboard <code>+</code> (+ <code>0.1 µF</code> ceramic to GND) · <code>GND</code> → common rail</td></tr>
+        <tr><td><strong>I²C Bus 0</strong></td><td><code>GPIO21</code> (SDA), <code>GPIO22</code> (SCL) → INA219 #1 Main (<code>0x40</code>) + BH1750 (<code>0x23</code>, <code>ADDR→GND</code>)</td></tr>
+        <tr><td><strong>I²C Bus 1</strong></td><td><code>GPIO25</code> (SDA), <code>GPIO26</code> (SCL) → INA219 #2 Ref (<code>0x40</code>)</td></tr>
+        <tr><td><strong>Main Panel</strong></td><td>Panel <code>+</code> → INA219 #1 top screw <code>VIN+</code> · <code>VIN−</code> → <code>10Ω 10W</code> → <code>GND</code> · Panel <code>−</code> → <code>GND</code></td></tr>
+        <tr><td><strong>Voltage Sensor</strong></td><td>Panel <code>+</code> → <strong>3× 10kΩ series</strong> → <code>VCC</code> · <code>GND→GND</code> · <code>S</code> → <code>GPIO34</code> (+ <code>0.1 µF</code> to GND) · <code>+</code> empty</td></tr>
+        <tr><td><strong>Ref Cell</strong></td><td>Cell <code>+</code> → INA219 #2 top screw <code>VIN+</code> · <code>VIN−</code> → <code>GND</code> · Cell <code>−</code> → <code>GND</code> <em>(no resistor)</em></td></tr>
+        <tr><td><strong>Servo Power</strong></td><td>5V 3A adapter → DC jack → strip (+ <code>1000 µF 25V</code>, stripe to GND) → Servo <code>+/−</code> · Strip <code>−</code> → ESP32 <code>GND</code></td></tr>
+        <tr><td><strong>Servo Signal</strong></td><td>Servo signal → <code>GPIO18</code> + <code>10kΩ</code> pull-down to <code>GND</code></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;margin:12px 0 0;color:#334155">
+      <strong>Bring-up order:</strong> (1) Hand balance test → (2) USB only: verify 9600 baud JSON &amp; <code># V check</code> within 3% → (3) Plug in 5V 3A servo PSU last → (4) Wait 10 clean bright frames on <code>/diagnostics</code> &amp; click <strong>Set clean baseline</strong>.
+    </p>
+  </div>
+</div>
+
+<script>
+const BUY = [
+  ["12V 10W Solar Panel", "1", [["ElectronicsComp (~₹838)","https://www.electronicscomp.com/12v-10w-polycrystalline-solar-panel"],["Probots","https://probots.co.in/12v-10-watt-solar-panel-for-diy-electronics-projects-robotics.html"]], "Cheapest on SP Road (₹500–₹800). ~835g, 34×25cm."],
+  ["Clean Ref Cell (6V 150mA)", "1", [["Probots 6V 150mA","https://probots.co.in/6v-150-ma-solar-panel-for-diy-electronics-projects-robotics.html"],["5V 250mA","https://probots.co.in/5v-250-ma-solar-panel-for-diy-electronics-projects-robotics.html"]], "Direct Isc across INA219 #2 (no load resistor)."],
+  ["10Ω 10W Cement/Wirewound Resistor", "2", [["Sharvi Wirewound","https://sharvielectronics.com/product/10-ohm-10-watt-wire-wound-resistor-5-tolerance/"],["Sharvi Cement","https://sharvielectronics.com/product/10-ohm-10-watt-fusible-cement-resistor-5-tolerance/"],["ElectronicsComp","https://www.electronicscomp.com/10ohm-10watt-fusible-cement-resistor"]], "Not on Probots! Easy on SP Road (₹10–₹25)."],
+  ["5V 3A Sealed DC Adapter", "1", [["Robu.in","https://robu.in/product/standard-5v-3a-power-supply-with-5-5mm-dc-plug/"],["ElectronicsComp","https://www.electronicscomp.com/5v-3a-dc-power-adapter"],["Sharvi","https://sharvielectronics.com/product/5v-3a-smps-power-adapter/"]], "Match 5.5×2.1mm plug. Skip bare SMPS."],
+  ["ESP32 30-Pin DevKit (CP2102)", "1–2", [["Micro-USB","https://probots.co.in/esp32-30-pin-development-board-cp2102-wifi-bluetooth-dual-core-iot-module.html"],["Type-C","https://probots.co.in/esp-wroom-32-esp-32s-development-board-30-pin-wifi-bluetooth-with-cp2102-type-c.html"]], "Bring matching USB DATA cable."],
+  ["INA219 Current Sensor (CJMCU-219)", "2", [["Probots","https://probots.co.in/ina219-dc-voltage-and-current-sensor-power-monitoring-module-cjmcu-219.html"]], "Check R100 shunt on both boards."],
+  ["BH1750 Light Sensor (GY-302)", "1", [["Probots","https://probots.co.in/light-intensity-bh1750-sensor-for-arduino-raspberry-pi-gy-302.html"]], "Fixed mast facing sky (<50cm I²C)."],
+  ["0–25V DC Voltage Sensor", "1", [["Probots","https://probots.co.in/voltage-detection-sensor-module-with-analog-output.html"]], "Leave '+' pin empty on 3-pin side."],
+  ["MG996R 180° Digital Servo", "1", [["Probots","https://probots.co.in/high-torque-mg996r-metal-gear-digital-servo-13kg-180.html"]], "180° positional ONLY (not 360°)."],
+  ["MB102 830-Point Breadboard", "1", [["Probots","https://probots.co.in/mb102-830-points-solderless-prototype-breadboard-2-54mm-pitch-power-rails.html"]], "Logic & sensors only."],
+  ["Passive Pivot Bearing (10W)", "1–2", [["608ZZ","https://probots.co.in/608zz-radial-ball-bearing.html"],["KP08 Pillow Block","https://probots.co.in/kp08-8mm-bore-pillow-block-bearing-self-aligning-zinc-alloy-mount.html"]], "Opposite side of centre pivot."],
+  ["10kΩ ¼W Resistors", "10", [["Probots","https://probots.co.in/10k-ohm-1-4w-resistor.html"]], "3× series divider + 1× GPIO18 pull-down."],
+  ["0.1µF Ceramic Disc Capacitors", "5", [["Probots","https://probots.co.in/0-1uf-ceramic-capacitor.html"]], "1× 3V3–GND, 1× GPIO34–GND."],
+  ["1000µF 25V Electrolytic Cap", "2", [["Probots","https://probots.co.in/1000uf-25v-electrolytic-capacitor.html"]], "White '−' stripe to GND on 5V strip."],
+  ["Female DC Jack (2.1×5.5mm screw)", "1", [["Probots","https://probots.co.in/dc-jack-to-2-pin-screw-terminal-power-adapter-plug-2-1-x-5-5mm.html"]], "Solderless adapter input."],
+  ["12-Way Screw Terminal Strip", "1", [["Probots","https://probots.co.in/terminal-blocks-12-positions-500v-15a-dual-row-wire-screw-terminal-block.html"]], "External 5V & common GND."],
+  ["Servo Extension 30cm (M–F)", "1", [["Probots","https://probots.co.in/servo-extension-cable-30cm-male-to-female-wire-jr-futaba-compatible.html"]], "Slack for 0°–90° tilt."],
+  ["Jumper Wires (20cm, 40 pcs)", "1 ea", [["M–F","https://probots.co.in/male-to-female-jumper-wires-40-pcs-20cm.html"],["M–M","https://probots.co.in/male-to-male-jumper-wires-40-pcs-20-cm.html"],["F–F","https://probots.co.in/jumper-wire-female-to-female-40-pcs-20-cm.html"]], "Keep I²C under 50cm."],
+  ["Thicker Hookup Wire (~2m, 22 AWG)", "2 m", [["Probots Roll","https://probots.co.in/probots-single-strand-wire-100-mts.html"]], "Buy 2m locally on SP Road for panel loop."],
+  ["Micro-USB Data Cable (1m)", "1", [["Probots","https://probots.co.in/usb-to-micro-usb-cable-wire-1m-for-nodemcu-raspberry-pi.html"]], "Skip if Type-C ESP32."],
+  ["Alligator Test Leads (optional)", "1 pk", [["Probots","https://probots.co.in/double-ended-alligator-crocodile-clip-electrical-diy-test-leads-10pcs.html"]], "Quick panel/load testing."],
+  ["Soldron 25W Iron (ONLY if headers unsoldered)", "1", [["Probots Soldron 25W","https://probots.co.in/soldron-original-high-quality-25-watts-230volts-soldering-iron.html"]], "Build is no-solder! Only buy if header pins aren't pre-soldered."]
+];
+
+const BRING = {
+  "bring-elec": [
+    "12V 10W panel + clean ref cell (6V 150mA / 5V 250mA)",
+    "10Ω 10W cement/wirewound resistor (+1 spare)",
+    "ESP32 30-pin (+ spare) + USB DATA cable",
+    "Breadboard, 2× INA219 (R100), BH1750, 0–25V sensor",
+    "MG996R 180° servo + horn/screws + 30cm extension",
+    "10kΩ resistors (5+), 0.1µF ceramic (2+), 1000µF 25V (1+)",
+    "5V 3A adapter + DC jack + 12-way strip + extension board",
+    "M–F / M–M / F–F jumpers + ~2m thicker panel wire"
+  ],
+  "bring-mech": [
+    "Balanced centre-pivot frame + passive bearing",
+    "Heavy base (≥1.5 kg) — never edge-hinge 835g panel!",
+    "Mechanical 90° hard stop",
+    "Short fixed mast for BH1750 facing sky",
+    "Elevated / non-flammable mount for 10Ω 10W resistor",
+    "Small flathead & Phillips screwdrivers",
+    "Multimeter, wire stripper/cutter, tape, zip ties"
+  ],
+  "bring-demo": [
+    "Talc/dust + microfiber cloth + opaque card for ref cell",
+    "100–150W halogen/incandescent lamp (if indoors)",
+    "Laptop + Chrome/Edge (luminatau1.vercel.app)",
+    "Arduino IDE + ESP32Servo, Adafruit INA219, BH1750",
+    "CP2102 USB driver installed",
+    "solar_step_esp32.ino pre-flashed (V_CAL = 9.0f)"
+  ]
+};
+
+const KEY = "solar-step-12v10w-checks-v2";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+function save() { localStorage.setItem(KEY, JSON.stringify(saved)); updateProgress(); }
+function updateProgress() {
+  const boxes = document.querySelectorAll("input[type=checkbox]");
+  const done = [...boxes].filter(b => b.checked).length;
+  document.getElementById("count").textContent = `${done} / ${boxes.length}`;
+  document.getElementById("fill").style.width = boxes.length ? `${(done/boxes.length)*100}%` : "0%";
+}
+function resetAll() {
+  Object.keys(saved).forEach(k => delete saved[k]);
+  document.querySelectorAll("input[type=checkbox]").forEach(b => { b.checked = false; b.closest("tr,li")?.classList.remove("done"); });
+  save();
+}
+const tbody = document.getElementById("buy-rows");
+BUY.forEach(([name, qty, links, note], i) => {
+  const id = `buy-${i}`;
+  const tr = document.createElement("tr");
+  if (saved[id]) tr.classList.add("done");
+  const linksHtml = links.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ");
+  tr.innerHTML = `<td><input type="checkbox" id="${id}" ${saved[id]?"checked":""}></td><td><strong>${name}</strong></td><td>${qty}</td><td>${linksHtml}</td><td>${note}</td>`;
+  tr.querySelector("input").addEventListener("change", e => { saved[id] = e.target.checked; tr.classList.toggle("done", e.target.checked); save(); });
+  tbody.appendChild(tr);
+});
+Object.entries(BRING).forEach(([elId, items]) => {
+  const ul = document.getElementById(elId);
+  items.forEach((text, i) => {
+    const id = `${elId}-${i}`;
+    const li = document.createElement("li");
+    if (saved[id]) li.classList.add("done");
+    li.innerHTML = `<input type="checkbox" id="${id}" ${saved[id]?"checked":""}><span>${text}</span>`;
+    li.querySelector("input").addEventListener("change", e => { saved[id] = e.target.checked; li.classList.toggle("done", e.target.checked); save(); });
+    ul.appendChild(li);
+  });
+});
+updateProgress();
+</script>
+</body>
+</html>
