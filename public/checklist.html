@@ -128,7 +128,7 @@
         <tr><td><strong>ESP32 30-Pin DevKit</strong> (CP2102, <strong>USB Type-C</strong>)</td><td><span class="pill pill-ok">GOOD</span></td><td>Pins ARE pre-soldered underneath! Buy a <strong>USB Type-C DATA cable</strong> (not Micro-USB).</td></tr>
         <tr><td><strong>0–25V Voltage Sensor</strong></td><td><span class="pill pill-ok">GOOD</span></td><td>Pre-soldered; <code>3002</code> (30kΩ) verified. Leave <code>+</code> pin empty.</td></tr>
         <tr><td><strong>830/840-Point Breadboard</strong></td><td><span class="pill pill-warn">MARK RAILS</span></td><td>Box confirms <strong>8 buses × 25 holes (split in middle!)</strong>. Tape red <code>+</code> / black <code>−</code> and stay in <strong>cols 1–25</strong> (see SVG below).</td></tr>
-        <tr><td><strong>MG996R Servo + Horns</strong></td><td><span class="pill pill-warn">TEST 180°</span></td><td>Verify it stops at 0°–180° (not 360°). Get a <strong>25T aluminum horn</strong> for the 835g 10W panel!</td></tr>
+        <tr><td><strong>MG996R Servo + Horns</strong></td><td><span class="pill pill-warn">TEST 180°</span></td><td><strong>Hand test (power OFF):</strong> gently turn shaft — hard stop at ~180° = <strong>GOOD</strong>. If it <strong>spins past 360° endlessly</strong>, it's continuous (wrong!) → replace with <a href="https://probots.co.in/high-torque-mg996r-metal-gear-digital-servo-13kg-180.html" target="_blank">MG996R 180° positional</a>. Also get a <strong>25T aluminum horn</strong>!</td></tr>
         <tr><td><strong>INA219 × 2</strong> (<code>R100</code>, <code>0x40</code>)</td><td><span class="pill pill-bad">UNSOLDERED</span></td><td>Right boards! Solder the 6-pin header + green 2-pin screw terminal on both.</td></tr>
         <tr><td><strong>BH1750 (GY-302)</strong></td><td><span class="pill pill-bad">UNSOLDERED</span></td><td>Right board! Solder the 5-pin header before using.</td></tr>
         <tr><td><strong>Jumper Wires × 3</strong> (M–F, F–F, M–M)</td><td><span class="pill pill-warn">ONLY 10 EA</span></td><td>Only ~10 wires per strip (30 total). Buy <strong>1 full 40-pin M–F + 1× 40-pin M–M</strong> extra!</td></tr>
@@ -163,6 +163,7 @@
           <li><span><code>30cm</code> servo extension (M–F) ×1</span></li>
           <li><span>Full <code>40-pin</code> jumpers: M–F ×1 + M–M ×1</span></li>
           <li><span><code>25T</code> aluminum horn + L/U servo bracket + <code>M3×8mm</code> bolts</span></li>
+          <li><span><em>(Only if yours fails 180° test):</em> <code>MG996R 180°</code> positional servo</span></li>
         </ul>
       </div>
       <div>
@@ -254,6 +255,7 @@ const BUY = [
   ["Heat-Shrink Tube (2.5–3.5mm) / Tape", "1 m", [["Probots 2.5mm","https://probots.co.in/probots-2-5-mm-heat-shrink-tube.html"]], "Insulate 3× 10kΩ series & 10Ω 10W joints."],
   ["Heavy Base (≥1.5 kg) &amp; 90° Hard Stop", "1", [], "MDF/wood/metal base so the 835g 10W panel never tips or strips gears."],
   ["Tools &amp; Consumables (if missing)", "1 set", [], "Small flathead/Phillips screwdrivers, wire cutter/stripper, zip ties, foam tape, red/black marker."],
+  ["MG996R 180° Servo (CONDITIONAL!)", "0–1", [["Probots 180°","https://probots.co.in/high-torque-mg996r-metal-gear-digital-servo-13kg-180.html"]], "ONLY buy if your existing MG996R spins past 360° with no hard stop! (Try turning shaft gently with power off.)"],
   ["Soldron 25W Iron + Stand + 60/40 Solder", "1", [["Probots Soldron 25W","https://probots.co.in/soldron-original-high-quality-25-watts-230volts-soldering-iron.html"]], "Needed ONLY if not getting 2×INA219 + BH1750 soldered at SP Road/DSCE lab."]
 ];
 
