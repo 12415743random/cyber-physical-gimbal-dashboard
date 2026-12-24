@@ -82,9 +82,20 @@
   .pill-ok { background: #dcfce7; color: #166534; }
   .pill-warn { background: #fef3c7; color: #92400e; }
   .pill-bad { background: #fee2e2; color: #991b1b; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
+    border-radius: 10px; margin-bottom: 14px;
+  }
+  .tabs a {
+    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
+    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none;
+    white-space: nowrap;
+  }
+  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
+  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
   @media print {
     body { background: #fff; padding: 0; }
-    .actions, .progress { display: none !important; }
+    .actions, .progress, .tabs { display: none !important; }
     .card { border-color: #cbd5e1; box-shadow: none; }
     a { color: #0f172a; text-decoration: underline; }
     table { min-width: 0; }
@@ -99,13 +110,17 @@
       <div class="sub">DSCE CSE-F Group 7 · Live Dashboard: <a href="/">luminatau1.vercel.app</a> (defaults to <code>12v-10w</code>)</div>
     </div>
     <div class="actions">
-      <a class="btn-link secondary" href="/">Dashboard</a>
-      <a class="btn-link secondary" href="/cost.html">Cost Analysis</a>
-      <a class="btn-link secondary" href="/breadboard-wiring.svg" target="_blank">Full SVG Schematic</a>
       <button onclick="window.print()">Print / Save PDF</button>
       <button class="secondary" onclick="resetAll()">Reset Checks</button>
     </div>
   </header>
+
+  <nav class="tabs" aria-label="Helper pages">
+    <a class="active" href="/checklist.html">Checklist</a>
+    <a href="/cost.html">Cost Analysis</a>
+    <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">SVG Schematic ↗</a>
+    <a href="/">Main Dashboard</a>
+  </nav>
 
   <div class="progress">
     <strong id="count">0 / 0</strong>

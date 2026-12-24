@@ -75,9 +75,20 @@
   a { color: var(--accent); text-decoration: none; font-weight: 600; }
   a:hover { text-decoration: underline; }
   code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
+    border-radius: 10px; margin-bottom: 14px;
+  }
+  .tabs a {
+    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
+    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none;
+    white-space: nowrap;
+  }
+  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
+  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
   @media print {
     body { background: #fff; padding: 0; }
-    .actions { display: none !important; }
+    .actions, .tabs { display: none !important; }
     .card { border-color: #cbd5e1; box-shadow: none; }
     table { min-width: 0; }
   }
@@ -91,12 +102,16 @@
       <div class="sub">Probots online prices (verified Dec 2026) vs SP Road offline · Already spent: <strong>₹1,600</strong> (your bill)</div>
     </div>
     <div class="actions">
-      <a class="btn-link secondary" href="/checklist.html">Checklist</a>
-      <a class="btn-link secondary" href="/breadboard-wiring.svg" target="_blank">SVG Schematic</a>
-      <a class="btn-link secondary" href="/">Dashboard</a>
       <button onclick="window.print()">Print / Save PDF</button>
     </div>
   </header>
+
+  <nav class="tabs" aria-label="Helper pages">
+    <a href="/checklist.html">Checklist</a>
+    <a class="active" href="/cost.html">Cost Analysis</a>
+    <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">SVG Schematic ↗</a>
+    <a href="/">Main Dashboard</a>
+  </nav>
 
   <div class="kpi-grid">
     <div class="kpi">
@@ -270,7 +285,18 @@ function recalc() {
   document.getElementById("kpi-sp-note").textContent = `Grand total ${fmt(1600 + sp)} · ${fmt((1600 + sp) / 4)} / student`;
   document.getElementById("split-note").textContent = `Grand: ${fmt(1600 + sp)} (SP Rd) / ${fmt(1600 + pro)} (Probots)`;
 }
-document.querySelectorAll(".toggles input").forEach(el => el.addEventListener("change", recalc));
+const mutuallyExclusive = [
+  ["opt-solder-lab", "opt-solder-buy"],
+  ["opt-base", "opt-granite"],
+];
+document.querySelectorAll(".toggles input").forEach(el => el.addEventListener("change", () => {
+  if (el.checked) {
+    mutuallyExclusive.forEach(pair => {
+      if (pair.includes(el.id)) pair.forEach(other => { if (other !== el.id) document.getElementById(other).checked = false; });
+    });
+  }
+  recalc();
+}));
 recalc();
 </script>
 </body>
