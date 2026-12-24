@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar-Step (12V 10W) — Cost Analysis &amp; Cheapest Base Options</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
+    --ok-bg: #f0fdf4; --ok-border: #22c55e; --ok-text: #166534;
+    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; padding: 18px; line-height: 1.45;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  h1 { font-size: 1.45rem; margin: 0; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn-link {
+    display: inline-block; background: var(--accent); color: #fff; border: 0;
+    border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; text-decoration: none;
+  }
+  button.secondary, .btn-link.secondary {
+    background: #fff; color: var(--text); border: 1px solid var(--border);
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi.best { background: var(--ok-bg); border-color: var(--ok-border); }
+  .kpi .lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+  .kpi .val { font-size: 1.65rem; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi .note { font-size: 0.8rem; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 600px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font-weight: 800; background: #f1f5f9; border-top: 2px solid var(--border); }
+  .toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  label.opt {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; font-size: 0.85rem; cursor: pointer;
+  }
+  label.opt input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent); }
+  .tip {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.86rem;
+  }
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+  }
+  .b-best { background: #dcfce7; color: #166534; }
+  .b-ok { background: #e0f2fe; color: #075985; }
+  .b-pricey { background: #fee2e2; color: #991b1b; }
+  a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions { display: none !important; }
+    .card { border-color: #cbd5e1; box-shadow: none; }
+    table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Solar-Step (12V 10W) — Cost Analysis &amp; Cheapest Base</h1>
+      <div class="sub">Probots online prices (verified Dec 2026) vs SP Road offline · Already spent: <strong>₹1,600</strong> (your bill)</div>
+    </div>
+    <div class="actions">
+      <a class="btn-link secondary" href="/checklist.html">Checklist</a>
+      <a class="btn-link secondary" href="/breadboard-wiring.svg" target="_blank">SVG Schematic</a>
+      <a class="btn-link secondary" href="/">Dashboard</a>
+      <button onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Already Spent (Bill)</div>
+      <div class="val">₹1,600</div>
+      <div class="note">ESP32, breadboard, 2× INA219, BH1750, V-sensor, MG996R, 30 jumpers</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Remaining · Probots / Online</div>
+      <div class="val" id="kpi-pro">₹2,668</div>
+      <div class="note" id="kpi-pro-note">Grand total ₹4,268 · ₹1,067 / student (4-way)</div>
+    </div>
+    <div class="kpi best">
+      <div class="lbl">Remaining · SP Road Offline</div>
+      <div class="val" id="kpi-sp">₹1,735</div>
+      <div class="note" id="kpi-sp-note">Grand total ₹3,335 · ₹834 / student (4-way)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">You Save on SP Road</div>
+      <div class="val" id="kpi-save">₹933</div>
+      <div class="note">Mainly from 12V 10W panel + ref cell + jumpers</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <strong>Minimum Needed Right Now:</strong> Toggle only the conditional extras below that actually apply to your group. Prices shown for Probots are real listed rates (incl. GST where displayed); items not stocked on Probots (<code>10Ω 10W</code> resistor, sealed <code>5V 3A</code> adapter, 2m wire) use Sharvi / ElectronicsComp / Robu prices. Note: <code>608ZZ</code> is currently out of stock on Probots, so <code>KP08</code> (₹99) is used.
+  </div>
+
+  <div class="card">
+    <h2>1. Conditional Add-Ons (Toggle to Recalculate Live)</h2>
+    <div class="toggles">
+      <label class="opt"><input type="checkbox" id="opt-solder-lab" checked><span><strong>SP Road / Lab Soldering</strong> (+₹80) — 3 min for 2× INA219 + BH1750</span></label>
+      <label class="opt"><input type="checkbox" id="opt-solder-buy"><span><strong>Buy Soldron 25W + Stand + Solder</strong> (+₹600) — only if doing DIY</span></label>
+      <label class="opt"><input type="checkbox" id="opt-typec"><span><strong>USB Type-C DATA Cable</strong> (+₹100) — skip if using phone cable</span></label>
+      <label class="opt"><input type="checkbox" id="opt-servo"><span><strong>MG996R 180° Replacement</strong> (+₹350) — ONLY if yours spins past 360°</span></label>
+      <label class="opt"><input type="checkbox" id="opt-base" checked><span><strong>Cheapest Weighted Base (DIY)</strong> (+₹50) — see Section 3 below</span></label>
+      <label class="opt"><input type="checkbox" id="opt-granite"><span><strong>Granite / Tile Offcut Base</strong> (+₹100) — cleanest ≥2 kg option</span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Itemized Remaining Must-Have Cost (Excludes ₹1,600 Already Bought)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Part (Must-Have Now)</th>
+          <th>Qty</th>
+          <th class="num">Probots / Online (₹)</th>
+          <th class="num">SP Road Est. (₹)</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody id="cost-rows"></tbody>
+      <tfoot>
+        <tr class="total">
+          <td colspan="2">Base Must-Have Subtotal</td>
+          <td class="num" id="sub-pro">₹2,668</td>
+          <td class="num" id="sub-sp">₹1,735</td>
+          <td>Before toggles above</td>
+        </tr>
+        <tr class="total">
+          <td colspan="2">With Selected Options</td>
+          <td class="num" id="tot-pro">₹2,798</td>
+          <td class="num" id="tot-sp">₹1,865</td>
+          <td id="split-note">÷ 4 teammates</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Cheapest ≥1.5 kg Base Options (for 835 g 12V 10W Panel)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Base Option</th>
+          <th class="num">Cost (₹)</th>
+          <th>Stability</th>
+          <th>How to Build It in 5 Min</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Scrap Wood / Ply + 1.5 L Sand/Water Bottle</strong></td>
+          <td class="num">₹0 – ₹30 <span class="badge b-best">CHEAPEST</span></td>
+          <td>Good (1.8–2.5 kg)</td>
+          <td>Tape a heavy scrap board/cardboard box bottom flat, strap a sand- or water-filled 1.5–2 L bottle onto the back half with zip ties/tape as counterweight.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Brick / Paver Block + Flat Cardboard/MDF Top</strong></td>
+          <td class="num">₹10 – ₹50 <span class="badge b-best">ZERO WORK</span></td>
+          <td>Very good (2.5–3 kg)</td>
+          <td>Wrap 1 red brick or concrete paver block in newspaper/tape so it looks neat for viva, glue/tape a flat plywood/MDF sheet on top to mount the servo bracket + breadboard.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Granite / Marble Offcut Tile</strong></td>
+          <td class="num">₹50 – ₹100 <span class="badge b-ok">BEST FOR VIVA</span></td>
+          <td>Rock solid (2–4 kg)</td>
+          <td>Ask any local tile/granite shop near Kumaraswamy Layout for a rejected/cut piece (~30×25 cm). Looks super clean, flat, non-flammable (safe near the hot <code>10Ω 10W</code> resistor!).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Thick MDF / Plywood Board (30×25 cm, 18 mm)</strong></td>
+          <td class="num">₹120 – ₹200 <span class="badge b-ok">EASY DRILL</span></td>
+          <td>Good (~1.2–1.6 kg)</td>
+          <td>Easy to screw the MG996R bracket + KP08 bearing directly with M3/wood screws (add a water bottle or brick if it feels light at 90°).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Ready-made Aluminum / Steel Gimbal Base</strong></td>
+          <td class="num">₹400 – ₹800+ <span class="badge b-pricey">OVERKILL</span></td>
+          <td>Excellent</td>
+          <td>Unnecessary for a 1st-year mini-project — save your budget for spare parts.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:.84rem;color:#475569;margin:10px 0 0">
+      <strong>90° Hard Stop (₹0):</strong> Glue/tape a small wooden block, thick eraser, or spare L-bracket edge right behind the tilted panel frame at 90° so the panel physically cannot overshoot and strip the MG996R gears.
+    </p>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  ["12V 10W Main Solar Panel", "1", 1199, 700, "Probots ₹1,199 · SP Road ₹600–₹800"],
+  ["Clean Ref Cell (5V 250mA / 6V 150mA)", "1", 399, 160, "Probots 5V 250mA ₹399 · SP Road ₹120–₹200"],
+  ["10Ω 10W Cement/Wirewound Resistor", "2", 50, 40, "Sharvi/ElectronicsComp ~₹25 ea (not on Probots)"],
+  ["10kΩ ¼W Resistors", "10", 30, 15, "Probots ₹3 ea (3× divider + 1× D18)"],
+  ["0.1µF (104) Ceramic Disc Caps", "5", 15, 10, "Probots ₹3 ea (skip if already in bag)"],
+  ["1000µF 25V Electrolytic Cap", "2", 24, 20, "Probots ₹12 ea (skip if already in bag)"],
+  ["5V 3A Sealed DC Adapter (5.5×2.1mm)", "1", 249, 250, "Robu ₹249 / ElectronicsComp ₹245"],
+  ["Female DC Jack (5.5×2.1mm screw)", "1", 25, 20, "Probots ₹25"],
+  ["12-Way Screw Terminal Strip", "1", 50, 35, "Est. Probots ₹40–₹60 · SP Road ₹30–₹45"],
+  ["30cm Servo Extension (M–F)", "1", 95, 50, "Probots ₹95"],
+  ["Extra Jumpers (40-pin M–F + M–M)", "2 pks", 138, 90, "Probots ₹69 × 2 (yours have 10 wires ea)"],
+  ["22 AWG Hookup Wire (10W loop)", "2 m", 30, 30, "Buy 2m locally (Probots only sells 100m roll)"],
+  ["25T Circular Aluminum Servo Horn", "1", 38, 60, "Probots ₹38 incl. GST"],
+  ["MG996R L-Bracket (metal mount)", "1", 97, 100, "Probots ₹97 incl. GST (U-bracket ₹119 opt.)"],
+  ["M3 × 8mm Bolts & Nuts (+ washers)", "1 pk", 40, 25, "Est. for 25T horn & frame"],
+  ["Passive Bearing (KP08) + 8mm Rod", "1 set", 139, 80, "Probots KP08 ₹99 + ~₹40 rod (608ZZ OOS)"],
+  ["Heat-Shrink / Tape / Zip Ties / Foam Tape", "1 set", 50, 50, "Insulate 3× 10kΩ legs & mount ref cell"]
+];
+
+const tbody = document.getElementById("cost-rows");
+let basePro = 0, baseSp = 0;
+ITEMS.forEach(([name, qty, pro, sp, note]) => {
+  basePro += pro; baseSp += sp;
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><strong>${name}</strong></td><td>${qty}</td><td class="num">₹${pro.toLocaleString("en-IN")}</td><td class="num">₹${sp.toLocaleString("en-IN")}</td><td>${note}</td>`;
+  tbody.appendChild(tr);
+});
+
+const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
+function recalc() {
+  let extra = 0;
+  if (document.getElementById("opt-solder-lab").checked) extra += 80;
+  if (document.getElementById("opt-solder-buy").checked) extra += 600;
+  if (document.getElementById("opt-typec").checked) extra += 100;
+  if (document.getElementById("opt-servo").checked) extra += 350;
+  if (document.getElementById("opt-base").checked) extra += 50;
+  if (document.getElementById("opt-granite").checked) extra += 100;
+
+  const pro = basePro + extra;
+  const sp = baseSp + extra;
+  document.getElementById("sub-pro").textContent = fmt(basePro);
+  document.getElementById("sub-sp").textContent = fmt(baseSp);
+  document.getElementById("tot-pro").textContent = fmt(pro);
+  document.getElementById("tot-sp").textContent = fmt(sp);
+  document.getElementById("kpi-pro").textContent = fmt(pro);
+  document.getElementById("kpi-sp").textContent = fmt(sp);
+  document.getElementById("kpi-save").textContent = fmt(pro - sp);
+  document.getElementById("kpi-pro-note").textContent = `Grand total ${fmt(1600 + pro)} · ${fmt((1600 + pro) / 4)} / student`;
+  document.getElementById("kpi-sp-note").textContent = `Grand total ${fmt(1600 + sp)} · ${fmt((1600 + sp) / 4)} / student`;
+  document.getElementById("split-note").textContent = `Grand: ${fmt(1600 + sp)} (SP Rd) / ${fmt(1600 + pro)} (Probots)`;
+}
+document.querySelectorAll(".toggles input").forEach(el => el.addEventListener("change", recalc));
+recalc();
+</script>
+</body>
+</html>
