@@ -305,47 +305,34 @@ function MemberCard({
       </span>
 
       <CardContent className="relative z-10 flex h-full flex-col gap-4 pt-5">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-3">
-            <span
+        <div className="flex items-center gap-3">
+          <span
+            className={cn(
+              'flex size-12 shrink-0 items-center justify-center rounded-sm font-mono text-base font-black italic tracking-tight shadow-sm transition-all duration-300 group-hover:-rotate-3',
+              selected ? member.selectedBadge : member.badge,
+            )}
+            aria-hidden="true"
+          >
+            {initials(member.name)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p
               className={cn(
-                'flex size-12 shrink-0 items-center justify-center rounded-sm font-mono text-base font-black italic tracking-tight shadow-sm transition-all duration-300 group-hover:-rotate-3',
-                selected ? member.selectedBadge : member.badge,
+                'font-mono text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300',
+                selected ? member.selectedMuted : 'text-muted-foreground',
               )}
-              aria-hidden="true"
             >
-              {initials(member.name)}
-            </span>
-            <div className="min-w-0">
-              <p
-                className={cn(
-                  'font-mono text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300',
-                  selected ? member.selectedMuted : 'text-muted-foreground',
-                )}
-              >
-                Member {member.code} · F7
-              </p>
-              <p
-                className={cn(
-                  'truncate text-base font-bold italic tracking-tight transition-colors duration-300',
-                  !selected && 'text-foreground',
-                )}
-              >
-                {member.name}
-              </p>
-            </div>
+              Member {member.code} · F7
+            </p>
+            <p
+              className={cn(
+                'text-base font-bold italic leading-tight tracking-tight transition-colors duration-300',
+                !selected && 'text-foreground',
+              )}
+            >
+              {member.name}
+            </p>
           </div>
-          {selected && (
-            <span
-              className={cn(
-                'inline-flex shrink-0 items-center gap-1 rounded-sm px-2 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.18em] shadow-sm',
-                member.selectedActivePill,
-              )}
-            >
-              <span className="size-1.5 animate-pulse rounded-full bg-current" aria-hidden="true" />
-              Selected
-            </span>
-          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
