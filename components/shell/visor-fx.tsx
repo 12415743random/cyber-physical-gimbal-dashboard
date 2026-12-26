@@ -228,10 +228,12 @@ export function VisorFx() {
   }, [pathname])
 
   // Smooth spring-lagged frosted glass cursor lens + global spotlight coordinate tracking
+  // Skips rAF loop completely on coarse/touch pointers and sleeps when idle on desktop.
   useEffect(() => {
     const lens = lensRef.current
     const dot = dotRef.current
     if (!lens || !dot) return
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return
 
     let targetX = -100
     let targetY = -100
@@ -239,15 +241,36 @@ export function VisorFx() {
     let curY = -100
     let visible = false
     let rafId = 0
+    let idleTimer = 0
 
     const animate = () => {
-      curX += (targetX - curX) * 0.2
-      curY += (targetY - curY) * 0.2
+      const dx = targetX - curX
+      const dy = targetY - curY
+      curX += dx * 0.22
+      curY += dy * 0.22
       lens.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`
       dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0) translate(-50%, -50%)`
-      rafId = window.requestAnimationFrame(animate)
+      if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+        rafId = window.requestAnimationFrame(animate)
+      } else {
+        curX = targetX
+        curY = targetY
+        lens.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%)`
+        rafId = 0
+      }
     }
-    rafId = window.requestAnimationFrame(animate)
+
+    const scheduleFrame = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(animate)
+    }
+
+    const resetIdleFade = () => {
+      window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => {
+        lens.style.opacity = '0'
+        dot.style.opacity = '0'
+      }, 1400)
+    }
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === 'touch') return
@@ -257,9 +280,11 @@ export function VisorFx() {
         curX = targetX
         curY = targetY
         visible = true
-        lens.style.opacity = '1'
-        dot.style.opacity = '1'
       }
+      lens.style.opacity = '1'
+      dot.style.opacity = '1'
+      scheduleFrame()
+      resetIdleFade()
 
       const interactive = Boolean(
         (event.target as HTMLElement | null)?.closest('a, button, [role="switch"], [role="radio"], input, select'),
@@ -275,6 +300,7 @@ export function VisorFx() {
     }
 
     const onPointerLeave = () => {
+      window.clearTimeout(idleTimer)
       visible = false
       lens.style.opacity = '0'
       dot.style.opacity = '0'
@@ -302,7 +328,8 @@ export function VisorFx() {
     document.documentElement.addEventListener('mouseleave', onPointerLeave)
 
     return () => {
-      window.cancelAnimationFrame(rafId)
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.clearTimeout(idleTimer)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
@@ -406,7 +433,7 @@ export function VisorFx() {
 
       {/* Right-edge telemetry scroll depth indicator */}
       <div
-        className="pointer-events-none fixed bottom-5 right-4 z-[60] hidden items-center gap-2 rounded-sm border bg-background/70 px-2.5 py-1.5 font-mono text-[9.5px] font-semibold tabular-nums tracking-[0.18em] text-muted-foreground backdrop-blur-xl md:flex"
+        className="pointer-events-none fixed bottom-3 right-3 z-[60] hidden items-center gap-2 rounded-sm border bg-background/80 px-2 py-1 font-mono text-[9px] font-semibold tabular-nums tracking-[0.16em] text-muted-foreground opacity-85 backdrop-blur-md md:flex"
         aria-hidden="true"
       >
         <span className="size-1.5 bg-primary" />

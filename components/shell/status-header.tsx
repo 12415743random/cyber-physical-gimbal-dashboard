@@ -32,9 +32,9 @@ export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
   ]
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/65 backdrop-blur-2xl">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-2.5 md:px-6">
-        <div className="flex min-w-0 items-center gap-3">
+    <header className="sticky top-0 z-40 border-b bg-background/72 backdrop-blur-xl lg:backdrop-blur-2xl">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 md:px-6">
+        <div className="flex min-w-0 shrink items-center gap-3">
           {menuButton}
           <ThemeToggle className="size-9 lg:hidden" />
           <div className="min-w-0">
@@ -45,7 +45,7 @@ export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
           </div>
         </div>
 
-        <dl className="hidden items-center divide-x rounded-sm border bg-secondary/50 px-1 font-mono text-[10.5px] tabular-nums backdrop-blur-md xl:flex">
+        <dl className="hidden shrink-0 items-center divide-x rounded-sm border bg-secondary/50 px-1 font-mono text-[10.5px] tabular-nums backdrop-blur-md 2xl:flex">
           <Stat label="Clock">
             <span className={cn('mr-1.5 inline-block size-1.5 rounded-full', isLive ? 'ln-live-dot bg-primary' : 'bg-muted-foreground')} aria-hidden="true" />
             {localDateTime?.time ?? '--:--'} {isLive ? tzLabel : 'SIM'}
@@ -63,7 +63,7 @@ export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
           </Stat>
         </dl>
 
-        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 flex-wrap items-center gap-1.5">
           <ScenarioPresetBar />
           <DownloadCsvButton label="CSV" />
         </div>
@@ -71,7 +71,7 @@ export function StatusHeader({ menuButton }: { menuButton: React.ReactNode }) {
 
       {/* Subtle frosted-glass telemetry ticker strip */}
       <div
-        className="ln-ticker overflow-hidden border-t border-border bg-secondary/35 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-md"
+        className="ln-ticker overflow-hidden border-t border-border bg-secondary/40 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground"
         aria-hidden="true"
       >
         <div className="ln-ticker-track">

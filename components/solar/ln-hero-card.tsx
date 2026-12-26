@@ -23,8 +23,8 @@ export function LnHeroCard() {
   const regime = derived?.decision ? REGIME_LABEL[derived.decision.regime].split(' · ')[0] : 'Standby'
   const clampedElev = Math.max(0, Math.min(90, elevation))
   const sunRad = ((180 - (clampedElev / 90) * 180) * Math.PI) / 180
-  const sunX = 160 + 104 * Math.cos(sunRad)
-  const sunY = 168 - 104 * Math.sin(sunRad)
+  const sunX = Number((160 + 104 * Math.cos(sunRad)).toFixed(1))
+  const sunY = Number((168 - 104 * Math.sin(sunRad)).toFixed(1))
 
   const replayTrace = () => {
     setTraceKey((k) => k + 1)
@@ -45,7 +45,7 @@ export function LnHeroCard() {
     <section
       onPointerMove={handleMove}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      className="ln-glass ln-spot relative grid gap-8 overflow-hidden rounded-sm p-6 md:p-9 lg:grid-cols-[1.22fr_0.88fr] lg:items-center"
+      className="ln-glass ln-spot relative grid gap-6 overflow-hidden rounded-sm p-6 md:p-8 lg:grid-cols-[1.35fr_0.8fr] lg:items-center"
       aria-label="Solar-Step telemetry hero"
     >
       {/* Left column — crisp editorial typography + frosted status pills + CTAs */}
@@ -78,18 +78,18 @@ export function LnHeroCard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <Link
             href="/studio"
-            className="ln-sweep inline-flex items-center gap-2 rounded-sm bg-primary px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/35"
+            className="ln-sweep inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm bg-primary px-3.5 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/35"
           >
             Open Live Studio
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
           <button
             type="button"
             onClick={() => applyScenario('C')}
-            className="ln-sweep ln-glass inline-flex items-center gap-2 rounded-sm px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 hover:-translate-y-0.5"
+            className="ln-sweep ln-glass inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm px-3.5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] transition-all duration-200 hover:-translate-y-0.5"
           >
             <Play className="size-3.5 text-chart-3" aria-hidden="true" />
             Run Soiling Demo
@@ -97,7 +97,7 @@ export function LnHeroCard() {
           <button
             type="button"
             onClick={replayTrace}
-            className="ln-sweep inline-flex items-center gap-1.5 rounded-sm border border-transparent px-3.5 py-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+            className="ln-sweep inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm border border-transparent px-2.5 py-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-border hover:text-foreground"
           >
             <RotateCw className="size-3.5" aria-hidden="true" />
             Replay Arc
@@ -196,20 +196,31 @@ export function LnHeroCard() {
             {/* Gimbal pivot node */}
             <circle cx="160" cy="168" r="6" fill="var(--chart-2)" stroke="var(--card)" strokeWidth="2" />
 
-            {/* Live numeric overlay */}
+            {/* Live numeric overlay with crisp frosted plate so low solar rays never cut through text */}
+            <rect
+              x="88"
+              y="108"
+              width="144"
+              height="48"
+              rx="4"
+              fill="var(--background)"
+              fillOpacity="0.86"
+              stroke="var(--border)"
+              strokeWidth="0.8"
+            />
             <text
               x="160"
               y="134"
               textAnchor="middle"
-              className="fill-foreground font-mono text-[26px] font-bold tabular-nums"
+              className="fill-foreground font-mono text-[25px] font-bold tabular-nums"
             >
               {`${targetAngle ?? 0}°`}
             </text>
             <text
               x="160"
-              y="151"
+              y="149"
               textAnchor="middle"
-              className="fill-muted-foreground font-mono text-[9.5px] tracking-[0.18em]"
+              className="fill-muted-foreground font-mono text-[9.5px] tracking-[0.16em]"
             >
               {`α ${elevation.toFixed(1)}° · γ ${azimuth.toFixed(0)}°`}
             </text>

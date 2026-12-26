@@ -102,7 +102,7 @@ export const SCENARIOS: Scenario[] = [
     cloud: 12,
     soiling: 38,
     lux: 900,
-    spec: '12:00 PM · 900 lux · 38% output loss',
+    spec: '12:00 PM · 900 lux · 38% current deficit',
   },
 ]
 
@@ -193,6 +193,7 @@ function useSolarState() {
   const [activeScenario, setActiveScenario] = useState<ScenarioId | null>(null)
   const [history, setHistory] = useState<TelemetryRecord[]>([])
   const [alerts, setAlerts] = useState<AlertEntry[]>([])
+  const [simStarted, setSimStarted] = useState(false)
   const alertIdRef = useRef(0)
   const baselineBufferRef = useRef<BaselineSample[]>([])
   const stickyFwRef = useRef<number | null>(null)
@@ -205,6 +206,18 @@ function useSolarState() {
     setNow(new Date())
     const id = window.setInterval(() => setNow(new Date()), 30_000)
     return () => window.clearInterval(id)
+  }, [])
+
+  // Start the 1 Hz virtual ESP32 telemetry loop once the user launches the cover gate
+  // (or immediately if no cover gate is present), avoiding re-render storms during initial load.
+  useEffect(() => {
+    const start = () => setSimStarted(true)
+    if (!document.querySelector('.cover-root')) {
+      setSimStarted(true)
+      return
+    }
+    window.addEventListener('solar-step-enter', start, { once: true })
+    return () => window.removeEventListener('solar-step-enter', start)
   }, [])
 
   useEffect(() => {
@@ -389,7 +402,7 @@ function useSolarState() {
       ...simulationInputs,
       soiling: simulated ? simulatedSoiling / 100 : 0,
     },
-    { ready: derived !== null, initialAngle: targetAngle, onConnected: onHardwareConnected, onFirstFrame },
+    { ready: derived !== null && (simStarted || !simulated), initialAngle: targetAngle, onConnected: onHardwareConnected, onFirstFrame },
   )
   const { status, telemetry, sendTilt, keyLastSeen } = link
   sendTiltRef.current = sendTilt

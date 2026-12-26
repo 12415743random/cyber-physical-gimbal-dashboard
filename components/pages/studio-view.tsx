@@ -1,12 +1,13 @@
 'use client'
 
+import Link from 'next/link'
+import { ArrowUpRight, Cpu } from 'lucide-react'
 import { useSolar } from '@/components/solar/solar-provider'
 import { LoadingBlock, PageIntro } from '@/components/solar/page-intro'
-import { ScenarioPresetBar } from '@/components/solar/scenario-controls'
 import { LocationControls } from '@/components/dashboard/location-controls'
 import { KpiCards } from '@/components/dashboard/kpi-cards'
 import { PanelDiagram } from '@/components/dashboard/panel-diagram'
-import { HardwarePanel, LUX_TICKS, VOLTAGE_TICKS, formatLux } from '@/components/dashboard/hardware-panel'
+import { LUX_TICKS, VOLTAGE_TICKS, formatLux } from '@/components/dashboard/hardware-panel'
 import { RadialGauge } from '@/components/dashboard/radial-gauge'
 import { SunEventsStrip } from '@/components/dashboard/sun-events-strip'
 import { VOLTAGE_RANGE, luxToFraction } from '@/lib/hardware-telemetry'
@@ -48,13 +49,9 @@ export function StudioView() {
     <>
       <PageIntro eyebrow="02 / Live Gimbal & Telemetry Studio" title="Sun vector, servo twin and live sensor dials">
         Scrub the clock or move the observer. The twin below redraws the panel at the servo&apos;s actual angle, and
-        every new frame from the board (or the simulator) lands on the dials.
+        every new frame from the board (or the simulator) lands on the dials. Use the sticky Viva presets in the
+        header to jump scenarios at any time.
       </PageIntro>
-
-      <div className="flex flex-col gap-2 rounded-lg border border-dashed p-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">Jump the whole rig to a viva scenario:</p>
-        <ScenarioPresetBar />
-      </div>
 
       <LocationControls
         key={controlsKey}
@@ -131,7 +128,23 @@ export function StudioView() {
 
           <SunEventsStrip events={derived.events} position={derived.position} />
           <KpiCards position={derived.position} decision={derived.decision} />
-          <HardwarePanel />
+          <Link
+            href="/hardware"
+            className="ln-glass ln-sweep group flex items-center justify-between gap-4 rounded-sm border px-5 py-4 transition-colors hover:border-primary/60"
+          >
+            <div className="flex items-center gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-sm border bg-secondary/70 text-primary">
+                <Cpu className="size-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-bold italic uppercase tracking-tight">ESP32 Web Serial &amp; Hardware Lab</p>
+                <p className="text-xs text-muted-foreground">
+                  Connect physical rig, inspect sensor health, serial monitor, wiring &amp; firmware in Sector 05.
+                </p>
+              </div>
+            </div>
+            <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+          </Link>
         </>
       ) : (
         <LoadingBlock />

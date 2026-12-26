@@ -4,11 +4,11 @@ import { REGIME_LABEL, type SkyRegime } from '@/lib/diffuse-model'
 import { cn } from '@/lib/utils'
 
 const W = 520
-const H = 320
-const GROUND_Y = 262
-const ARC = { cx: 260, rx: 220, ry: 200 }
-const PIVOT = { x: 260, y: 196 }
-const PANEL_HALF = 92
+const H = 344
+const GROUND_Y = 286
+const ARC = { cx: 260, rx: 220, ry: 204 }
+const PIVOT = { x: 260, y: 190 }
+const PANEL_HALF = 84
 const PANEL_THICK = 9
 
 interface PanelDiagramProps {
@@ -205,7 +205,7 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
           </text>
 
           <rect x={PIVOT.x - 30} y={GROUND_Y - 6} width={60} height={6} rx={1.5} fill="oklch(0.35 0.02 60)" />
-          <rect x={PIVOT.x - 4} y={PIVOT.y + 14} width={8} height={GROUND_Y - PIVOT.y - 20} fill="oklch(0.55 0.01 260)" />
+          <rect x={PIVOT.x - 4} y={PIVOT.y} width={8} height={GROUND_Y - PIVOT.y - 6} fill="oklch(0.55 0.01 260)" />
 
           {/* Fixed BH1750 light sensor mast on the base */}
           <g aria-label="BH1750 light sensor mast">
@@ -217,10 +217,10 @@ export function PanelDiagram({ position, servoAngle, cloudCover = null, soiling 
             </text>
           </g>
 
-          <g>
-            <rect x={PIVOT.x - 19} y={PIVOT.y + 8} width={38} height={20} rx={2.5} fill="#1f2228" stroke="rgba(255,255,255,0.22)" strokeWidth={1} />
-            <rect x={PIVOT.x - 25} y={PIVOT.y + 14} width={50} height={4} rx={1} fill="#2c3038" />
-            <text x={PIVOT.x} y={PIVOT.y + 21} textAnchor="middle" fontSize={6.5} fill="white" className="font-mono">
+          <g aria-label="MG996R servo base housing">
+            <rect x={PIVOT.x - 24} y={GROUND_Y + 4} width={48} height={22} rx={3} fill="#1f2228" stroke="rgba(255,255,255,0.22)" strokeWidth={1} />
+            <rect x={PIVOT.x - 30} y={GROUND_Y + 11} width={60} height={4} rx={1} fill="#2c3038" />
+            <text x={PIVOT.x} y={GROUND_Y + 18} textAnchor="middle" fontSize={7} fill="white" className="font-mono font-semibold">
               MG996R
             </text>
           </g>

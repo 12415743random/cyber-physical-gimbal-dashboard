@@ -17,10 +17,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [entered, setEntered] = useState(false)
+  const [revealing, setRevealing] = useState(false)
 
   useEffect(() => {
     setMobileOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    const onEnter = () => setRevealing(true)
+    window.addEventListener('solar-step-enter', onEnter, { once: true })
+    return () => window.removeEventListener('solar-step-enter', onEnter)
+  }, [])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -32,19 +48,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [mobileOpen])
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col" data-entered={entered || revealing ? 'true' : 'false'}>
       {!entered && <SolarPreloader onEntered={() => setEntered(true)} />}
       {entered && <VisorFx />}
       <div
         className={cn(
-          'relative z-10 flex flex-1 transition-opacity duration-500 ease-out',
-          entered ? 'opacity-100' : 'pointer-events-none opacity-0',
+          'ln-shell relative z-10 flex flex-1 transition-opacity duration-500 ease-out',
+          entered || revealing ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
         <aside
           className={cn(
-            'sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground backdrop-blur-2xl transition-[width] duration-300 lg:flex',
-            collapsed ? 'w-[72px]' : 'w-[294px]',
+            'sticky top-0 hidden h-dvh shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground backdrop-blur-xl transition-[width] duration-300 lg:flex',
+            collapsed ? 'w-[72px]' : 'w-[252px]',
           )}
           aria-label="Primary"
         >
@@ -110,10 +126,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <main
             key={pathname}
-            className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 md:px-6 md:py-8"
+            className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 pb-16 pt-6 md:px-6 md:pb-20 md:pt-8"
           >
             {children}
-            <footer className="ln-glass mt-auto rounded-sm border px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+            <footer className="ln-glass mt-auto rounded-sm border px-4 py-3 text-xs leading-relaxed text-muted-foreground md:pr-36">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <p>
                   NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}

@@ -431,7 +431,7 @@ export function SoilingDiagnostic({
               <div className="flex flex-col gap-2 border-t pt-3">
                 <label htmlFor={simSoilingId} className="flex items-center justify-between text-sm font-medium">
                   Simulated dust soiling
-                  <span className="font-mono text-xs text-muted-foreground">{simulatedSoiling}% output loss</span>
+                  <span className="font-mono text-xs text-muted-foreground">{simulatedSoiling}% current deficit</span>
                 </label>
                 <input
                   id={simSoilingId}

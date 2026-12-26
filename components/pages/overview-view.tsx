@@ -220,7 +220,7 @@ export function OverviewView() {
         {kpis.map((k) => (
           <div
             key={k.label}
-            className="ln-sweep group flex flex-col gap-1.5 bg-background/70 p-4 backdrop-blur-xl transition-colors duration-200 hover:bg-accent/60"
+            className="ln-sweep group flex flex-col gap-1.5 bg-background/72 p-4 transition-colors duration-200 hover:bg-accent/60"
           >
             <dt className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               <span>{k.label}</span>

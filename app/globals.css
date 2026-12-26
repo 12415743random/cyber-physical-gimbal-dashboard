@@ -176,8 +176,8 @@
   [data-slot='card'] {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(26px) saturate(1.65);
-    -webkit-backdrop-filter: blur(26px) saturate(1.65);
+    backdrop-filter: blur(12px) saturate(1.3);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
       0 0 0 1px var(--glass-outer-ring),
@@ -189,12 +189,19 @@
   .ln-glass {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(26px) saturate(1.65);
-    -webkit-backdrop-filter: blur(26px) saturate(1.65);
+    backdrop-filter: blur(12px) saturate(1.3);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
       0 0 0 1px var(--glass-outer-ring),
       var(--glass-shadow);
+  }
+  @media (min-width: 1024px) {
+    [data-slot='card'],
+    .ln-glass {
+      backdrop-filter: blur(22px) saturate(1.55);
+      -webkit-backdrop-filter: blur(22px) saturate(1.55);
+    }
   }
 }
 
@@ -220,45 +227,81 @@
 .solar-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(78px);
   will-change: transform;
+  contain: strict;
 }
 
 .solar-orb-amber {
-  width: 46rem;
-  height: 46rem;
-  top: -12rem;
-  left: -6rem;
-  background: radial-gradient(circle, oklch(0.75 0.17 62 / 0.36), transparent 66%);
+  width: 58rem;
+  height: 58rem;
+  top: -18rem;
+  left: -12rem;
+  background: radial-gradient(
+    circle,
+    oklch(0.75 0.17 62 / 0.34) 0%,
+    oklch(0.75 0.17 62 / 0.2) 28%,
+    oklch(0.75 0.17 62 / 0.08) 52%,
+    transparent 72%
+  );
   animation: orb-drift-a 17s ease-in-out infinite alternate;
 }
 
 .solar-orb-teal {
-  width: 42rem;
-  height: 42rem;
-  top: 10%;
-  right: -8rem;
-  background: radial-gradient(circle, oklch(0.56 0.11 205 / 0.3), transparent 66%);
+  width: 54rem;
+  height: 54rem;
+  top: 4%;
+  right: -14rem;
+  background: radial-gradient(
+    circle,
+    oklch(0.56 0.11 205 / 0.28) 0%,
+    oklch(0.56 0.11 205 / 0.16) 28%,
+    oklch(0.56 0.11 205 / 0.06) 52%,
+    transparent 72%
+  );
   animation: orb-drift-b 21s ease-in-out infinite alternate;
 }
 
 .solar-orb-terracotta {
-  width: 40rem;
-  height: 40rem;
-  bottom: -10rem;
-  left: 30%;
-  background: radial-gradient(circle, oklch(0.64 0.17 35 / 0.28), transparent 66%);
+  width: 52rem;
+  height: 52rem;
+  bottom: -16rem;
+  left: 24%;
+  background: radial-gradient(
+    circle,
+    oklch(0.64 0.17 35 / 0.26) 0%,
+    oklch(0.64 0.17 35 / 0.14) 28%,
+    oklch(0.64 0.17 35 / 0.05) 52%,
+    transparent 72%
+  );
   animation: orb-drift-a 25s ease-in-out infinite alternate-reverse;
 }
 
 .dark .solar-orb-amber {
-  background: radial-gradient(circle, oklch(0.8 0.17 72 / 0.24), transparent 66%);
+  background: radial-gradient(
+    circle,
+    oklch(0.8 0.17 72 / 0.22) 0%,
+    oklch(0.8 0.17 72 / 0.12) 28%,
+    oklch(0.8 0.17 72 / 0.04) 52%,
+    transparent 72%
+  );
 }
 .dark .solar-orb-teal {
-  background: radial-gradient(circle, oklch(0.72 0.13 205 / 0.22), transparent 66%);
+  background: radial-gradient(
+    circle,
+    oklch(0.72 0.13 205 / 0.2) 0%,
+    oklch(0.72 0.13 205 / 0.11) 28%,
+    oklch(0.72 0.13 205 / 0.035) 52%,
+    transparent 72%
+  );
 }
 .dark .solar-orb-terracotta {
-  background: radial-gradient(circle, oklch(0.68 0.19 38 / 0.2), transparent 66%);
+  background: radial-gradient(
+    circle,
+    oklch(0.68 0.19 38 / 0.18) 0%,
+    oklch(0.68 0.19 38 / 0.095) 28%,
+    oklch(0.68 0.19 38 / 0.03) 52%,
+    transparent 72%
+  );
 }
 
 /* Interactive cursor-tracking frosted glass spotlight */
@@ -495,21 +538,43 @@
   animation: solar-pulse-wave 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Skip layout, paint, and animations for the hidden dashboard behind the cover gate
+   while keeping the full SSR HTML intact for SEO and instant launch on Enter. */
+[data-entered='false'] .ln-shell {
+  content-visibility: hidden;
+  contain: strict;
+}
+[data-entered='false'] .ln-shell .ln-ticker-track,
+[data-entered='false'] .ln-shell .ln-live-dot,
+[data-entered='false'] .ln-shell .solar-arc-path {
+  animation-play-state: paused !important;
+}
+[data-entered='false'] .ln-shell [data-slot='card'],
+[data-entered='false'] .ln-shell .ln-glass,
+[data-entered='false'] .ln-shell header,
+[data-entered='false'] .ln-shell aside {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Defer layout/paint of offscreen sections while scrolling inside <main> */
+main > section:nth-child(n + 3),
+main > footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
 /* Uniform block reveal across every subpage */
 .block-reveal {
   opacity: 0;
-  transform: translate3d(0, 48px, 0) scale(0.975);
-  filter: blur(4px);
+  transform: translate3d(0, 36px, 0) scale(0.98);
   transition:
-    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform, filter;
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 .block-reveal.is-in-view {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0px);
 }
 
 /* Staggered inner grid child cascade inside each revealed block */
@@ -539,12 +604,14 @@
 
 /* Editorial cover gate styles & launch peel */
 .cover-stroke-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px oklch(0.95 0.012 80 / 0.6);
+  color: var(--background);
+  -webkit-text-stroke: 2.5px oklch(0.95 0.012 80 / 0.68);
   paint-order: stroke fill;
 }
 :root:not(.dark) .cover-stroke-text {
-  -webkit-text-stroke: 1.5px oklch(0.2 0.02 55 / 0.5);
+  color: var(--background);
+  -webkit-text-stroke: 2.5px oklch(0.2 0.02 55 / 0.56);
+  paint-order: stroke fill;
 }
 
 @keyframes cover-orbit {
