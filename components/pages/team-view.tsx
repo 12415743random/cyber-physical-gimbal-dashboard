@@ -31,6 +31,17 @@ interface Member {
   badge: string
   border: string
   tint: string
+  selectedCard: string
+  selectedWatermark: string
+  selectedMuted: string
+  selectedDivider: string
+  selectedBadge: string
+  selectedChip: string
+  selectedBtnPrimary: string
+  selectedBtnSecondary: string
+  selectedBar: string
+  selectedActivePill: string
+  selectedCopyHover: string
 }
 
 const TEAM: Member[] = [
@@ -45,6 +56,17 @@ const TEAM: Member[] = [
     badge: 'bg-chart-1 text-primary-foreground',
     border: 'border-chart-1',
     tint: 'bg-chart-1/12',
+    selectedCard: 'border-2 border-[#FFD27D] bg-gradient-to-br from-[#FFA826] via-[#F09B26] to-[#DC7E0B] text-[#1A1308] shadow-[0_0_0_3px_rgba(255,180,50,0.45),0_28px_72px_-12px_rgba(240,155,38,0.85)] ring-4 ring-[#F09B26]/35',
+    selectedWatermark: 'text-[#1A1308] opacity-[0.12]',
+    selectedMuted: 'text-[#1A1308]/80',
+    selectedDivider: 'border-[#1A1308]/20',
+    selectedBadge: 'bg-[#1A1308] text-[#F8C46C]',
+    selectedChip: 'border-[#1A1308]/25 bg-[#1A1308]/10 text-[#1A1308] hover:bg-[#1A1308]/20',
+    selectedBtnPrimary: 'border-[#1A1308] bg-[#1A1308] text-[#F8C46C] hover:bg-[#2B200E]',
+    selectedBtnSecondary: 'border-[#1A1308]/35 bg-[#1A1308]/10 text-[#1A1308] hover:border-[#1A1308] hover:bg-[#1A1308]/20',
+    selectedBar: 'bg-[#1A1308]/25',
+    selectedActivePill: 'bg-[#1A1308] text-[#F8C46C]',
+    selectedCopyHover: 'text-[#1A1308]/75 hover:border-[#1A1308]/30 hover:bg-[#1A1308]/12 hover:text-[#1A1308]',
   },
   {
     code: '02',
@@ -57,6 +79,17 @@ const TEAM: Member[] = [
     badge: 'bg-chart-2 text-white',
     border: 'border-chart-2',
     tint: 'bg-chart-2/12',
+    selectedCard: 'border-2 border-[#67E8F9] bg-gradient-to-br from-[#1E8898] via-[#166673] to-[#0D4650] text-white shadow-[0_0_0_3px_rgba(45,212,191,0.42),0_28px_72px_-12px_rgba(20,145,165,0.85)] ring-4 ring-[#22D3EE]/30',
+    selectedWatermark: 'text-white opacity-[0.12]',
+    selectedMuted: 'text-white/82',
+    selectedDivider: 'border-white/22',
+    selectedBadge: 'bg-white text-[#124E57]',
+    selectedChip: 'border-white/30 bg-white/14 text-white hover:bg-white/22',
+    selectedBtnPrimary: 'border-white bg-white text-[#124E57] hover:bg-white/90',
+    selectedBtnSecondary: 'border-white/35 bg-white/12 text-white hover:border-white hover:bg-white/22',
+    selectedBar: 'bg-white/30',
+    selectedActivePill: 'bg-white text-[#124E57]',
+    selectedCopyHover: 'text-white/75 hover:border-white/35 hover:bg-white/15 hover:text-white',
   },
   {
     code: '03',
@@ -69,6 +102,17 @@ const TEAM: Member[] = [
     badge: 'bg-chart-3 text-white',
     border: 'border-chart-3',
     tint: 'bg-chart-3/12',
+    selectedCard: 'border-2 border-[#FDBA74] bg-gradient-to-br from-[#DC522C] via-[#B83E1E] to-[#8C290F] text-white shadow-[0_0_0_3px_rgba(251,146,60,0.45),0_28px_72px_-12px_rgba(200,66,30,0.88)] ring-4 ring-[#F97316]/32',
+    selectedWatermark: 'text-white opacity-[0.12]',
+    selectedMuted: 'text-white/82',
+    selectedDivider: 'border-white/22',
+    selectedBadge: 'bg-white text-[#8E2D13]',
+    selectedChip: 'border-white/30 bg-white/14 text-white hover:bg-white/22',
+    selectedBtnPrimary: 'border-white bg-white text-[#8E2D13] hover:bg-white/90',
+    selectedBtnSecondary: 'border-white/35 bg-white/12 text-white hover:border-white hover:bg-white/22',
+    selectedBar: 'bg-white/30',
+    selectedActivePill: 'bg-white text-[#8E2D13]',
+    selectedCopyHover: 'text-white/75 hover:border-white/35 hover:bg-white/15 hover:text-white',
   },
   {
     code: '04',
@@ -81,6 +125,17 @@ const TEAM: Member[] = [
     badge: 'bg-[#B8860B] text-white',
     border: 'border-[#C99600]',
     tint: 'bg-[#C99600]/15 border-[#C99600]/40',
+    selectedCard: 'border-2 border-[#FEF08A] bg-gradient-to-br from-[#F0BE1E] via-[#D19D08] to-[#A67900] text-[#1A1308] shadow-[0_0_0_3px_rgba(250,204,21,0.48),0_28px_72px_-12px_rgba(209,157,8,0.85)] ring-4 ring-[#EAB308]/35',
+    selectedWatermark: 'text-[#1A1308] opacity-[0.12]',
+    selectedMuted: 'text-[#1A1308]/80',
+    selectedDivider: 'border-[#1A1308]/20',
+    selectedBadge: 'bg-[#1A1308] text-[#F7DC72]',
+    selectedChip: 'border-[#1A1308]/25 bg-[#1A1308]/10 text-[#1A1308] hover:bg-[#1A1308]/20',
+    selectedBtnPrimary: 'border-[#1A1308] bg-[#1A1308] text-[#F7DC72] hover:bg-[#2A2006]',
+    selectedBtnSecondary: 'border-[#1A1308]/35 bg-[#1A1308]/10 text-[#1A1308] hover:border-[#1A1308] hover:bg-[#1A1308]/20',
+    selectedBar: 'bg-[#1A1308]/25',
+    selectedActivePill: 'bg-[#1A1308] text-[#F7DC72]',
+    selectedCopyHover: 'text-[#1A1308]/75 hover:border-[#1A1308]/30 hover:bg-[#1A1308]/12 hover:text-[#1A1308]',
   },
 ]
 
@@ -159,7 +214,7 @@ function SectionCard({
   )
 }
 
-function CopyButton({ value, label }: { value: string; label: string }) {
+function CopyButton({ value, label, className }: { value: string; label: string; className?: string }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async (e: React.MouseEvent) => {
@@ -177,9 +232,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       onClick={(e) => void handleCopy(e)}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
       title={copied ? 'Copied!' : `Copy ${label}`}
-      className="ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-sm border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className={cn(
+        'ml-auto inline-flex size-6 shrink-0 items-center justify-center rounded-sm border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        className,
+      )}
     >
-      {copied ? <Check className="size-3 text-chart-2" aria-hidden="true" /> : <Copy className="size-3" aria-hidden="true" />}
+      {copied ? <Check className="size-3" aria-hidden="true" /> : <Copy className="size-3" aria-hidden="true" />}
     </button>
   )
 }
@@ -187,10 +245,12 @@ function CopyButton({ value, label }: { value: string; label: string }) {
 function MemberCard({
   member,
   selected,
+  hasSelection,
   onSelect,
 }: {
   member: Member
   selected: boolean
+  hasSelection: boolean
   onSelect: () => void
 }) {
   const [copiedUsn, setCopiedUsn] = useState(false)
@@ -217,18 +277,27 @@ function MemberCard({
         }
       }}
       className={cn(
-        'ln-spot ln-sweep group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-sm transition-all duration-200 hover:-translate-y-1',
-        selected && cn(member.border, 'ring-1 ring-current/20 shadow-lg'),
+        'ln-spot ln-sweep group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        selected
+          ? cn('z-20 -translate-y-2.5 scale-[1.06] backdrop-blur-none', member.selectedCard)
+          : hasSelection
+            ? 'z-0 scale-[0.96] opacity-55 saturate-50 hover:z-10 hover:scale-[0.99] hover:opacity-92 hover:saturate-100'
+            : 'z-0 hover:z-10 hover:-translate-y-1.5 hover:scale-[1.025]',
       )}
     >
       {/* Signature member top bar */}
-      <span className={cn('h-1.5 w-full', member.bar)} aria-hidden="true" />
+      <span
+        className={cn('h-1.5 w-full transition-colors duration-300', selected ? member.selectedBar : member.bar)}
+        aria-hidden="true"
+      />
 
-      {/* Oversized motorsport index watermark (tinted for crisp light-mode visibility) */}
+      {/* Oversized motorsport index watermark */}
       <span
         className={cn(
-          'pointer-events-none absolute -right-2 -top-4 select-none font-mono text-[96px] font-black italic leading-none opacity-[0.12] transition-transform duration-300 group-hover:translate-x-[-4px] group-hover:opacity-[0.18] dark:opacity-[0.09]',
-          member.accent,
+          'pointer-events-none absolute -right-2 -top-4 select-none font-mono text-[96px] font-black italic leading-none transition-all duration-300 group-hover:translate-x-[-4px]',
+          selected
+            ? member.selectedWatermark
+            : cn('opacity-[0.12] group-hover:opacity-[0.18] dark:opacity-[0.09]', member.accent),
         )}
         aria-hidden="true"
       >
@@ -236,24 +305,47 @@ function MemberCard({
       </span>
 
       <CardContent className="relative z-10 flex h-full flex-col gap-4 pt-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-3">
             <span
               className={cn(
-                'flex size-12 shrink-0 items-center justify-center rounded-sm font-mono text-base font-black italic tracking-tight shadow-sm transition-transform duration-200 group-hover:-rotate-3',
-                member.badge,
+                'flex size-12 shrink-0 items-center justify-center rounded-sm font-mono text-base font-black italic tracking-tight shadow-sm transition-all duration-300 group-hover:-rotate-3',
+                selected ? member.selectedBadge : member.badge,
               )}
               aria-hidden="true"
             >
               {initials(member.name)}
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <p
+                className={cn(
+                  'font-mono text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300',
+                  selected ? member.selectedMuted : 'text-muted-foreground',
+                )}
+              >
                 Member {member.code} · F7
               </p>
-              <p className="truncate text-base font-bold italic tracking-tight text-foreground">{member.name}</p>
+              <p
+                className={cn(
+                  'truncate text-base font-bold italic tracking-tight transition-colors duration-300',
+                  !selected && 'text-foreground',
+                )}
+              >
+                {member.name}
+              </p>
             </div>
           </div>
+          {selected && (
+            <span
+              className={cn(
+                'inline-flex shrink-0 items-center gap-1 rounded-sm px-2 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.18em] shadow-sm',
+                member.selectedActivePill,
+              )}
+            >
+              <span className="size-1.5 animate-pulse rounded-full bg-current" aria-hidden="true" />
+              Selected
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -261,42 +353,70 @@ function MemberCard({
             type="button"
             onClick={(e) => void copyUsn(e)}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors hover:border-foreground/30',
-              member.tint,
+              'inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors',
+              selected ? member.selectedChip : cn('hover:border-foreground/30', member.tint),
             )}
             title="Click to copy USN"
           >
             <span>USN {member.usn}</span>
-            {copiedUsn ? <Check className="size-3 text-chart-2" aria-hidden="true" /> : <Copy className="size-2.5 opacity-60" aria-hidden="true" />}
+            {copiedUsn ? <Check className="size-3" aria-hidden="true" /> : <Copy className="size-2.5 opacity-60" aria-hidden="true" />}
           </button>
-          <span className="rounded-sm border bg-secondary/60 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <span
+            className={cn(
+              'rounded-sm border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors duration-300',
+              selected ? member.selectedChip : 'bg-secondary/60 text-muted-foreground',
+            )}
+          >
             CSE-F
           </span>
         </div>
 
-        <div className="flex flex-col gap-1.5 border-t pt-3">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Phone className={cn('size-3.5 shrink-0', member.accent)} aria-hidden="true" />
+        <div
+          className={cn(
+            'flex flex-col gap-1.5 border-t pt-3 transition-colors duration-300',
+            selected && member.selectedDivider,
+          )}
+        >
+          <div
+            className={cn(
+              'flex items-center gap-2 text-xs transition-colors duration-300',
+              selected ? member.selectedMuted : 'text-muted-foreground',
+            )}
+          >
+            <Phone className={cn('size-3.5 shrink-0', !selected && member.accent)} aria-hidden="true" />
             <a
               href={`tel:+91${member.phone}`}
               onClick={(e) => e.stopPropagation()}
-              className="font-mono tabular-nums hover:text-foreground hover:underline"
+              className="font-mono tabular-nums hover:underline"
             >
               +91 {member.phone}
             </a>
-            <CopyButton value={member.phone} label={`${member.name} phone`} />
+            <CopyButton
+              value={member.phone}
+              label={`${member.name} phone`}
+              className={selected ? member.selectedCopyHover : undefined}
+            />
           </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Mail className={cn('size-3.5 shrink-0', member.accent)} aria-hidden="true" />
+          <div
+            className={cn(
+              'flex items-center gap-2 text-xs transition-colors duration-300',
+              selected ? member.selectedMuted : 'text-muted-foreground',
+            )}
+          >
+            <Mail className={cn('size-3.5 shrink-0', !selected && member.accent)} aria-hidden="true" />
             <a
               href={`mailto:${member.email}`}
               onClick={(e) => e.stopPropagation()}
-              className="min-w-0 truncate text-[11px] hover:text-foreground hover:underline"
+              className="min-w-0 truncate text-[11px] hover:underline"
               title={member.email}
             >
               {member.email}
             </a>
-            <CopyButton value={member.email} label={`${member.name} email`} />
+            <CopyButton
+              value={member.email}
+              label={`${member.name} email`}
+              className={selected ? member.selectedCopyHover : undefined}
+            />
           </div>
         </div>
 
@@ -304,7 +424,12 @@ function MemberCard({
           <a
             href={`mailto:${member.email}`}
             onClick={(e) => e.stopPropagation()}
-            className="ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border bg-secondary/60 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+            className={cn(
+              'ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-colors',
+              selected
+                ? member.selectedBtnPrimary
+                : 'bg-secondary/60 hover:border-primary hover:bg-primary hover:text-primary-foreground',
+            )}
           >
             <Mail className="size-3" aria-hidden="true" />
             Email
@@ -312,7 +437,12 @@ function MemberCard({
           <a
             href={`tel:+91${member.phone}`}
             onClick={(e) => e.stopPropagation()}
-            className="ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border bg-secondary/60 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-foreground/40 hover:bg-accent"
+            className={cn(
+              'ln-sweep inline-flex flex-1 items-center justify-center gap-1.5 rounded-sm border px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] transition-colors',
+              selected
+                ? member.selectedBtnSecondary
+                : 'bg-secondary/60 hover:border-foreground/40 hover:bg-accent',
+            )}
           >
             <Phone className="size-3" aria-hidden="true" />
             Call
@@ -324,7 +454,7 @@ function MemberCard({
 }
 
 export function TeamView() {
-  const [selectedUsn, setSelectedUsn] = useState<string | null>(TEAM[0].usn)
+  const [selectedUsn, setSelectedUsn] = useState<string | null>(null)
 
   return (
     <>
@@ -339,16 +469,17 @@ export function TeamView() {
             Team Roster · CSE &apos;F&apos; Group 7
           </h3>
           <p className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:block">
-            Click a card to highlight · Copy USN, phone, or email
+            {selectedUsn ? 'Click selected card to reset · Copy USN, phone, or email' : 'Click a card to select · Copy USN, phone, or email'}
           </p>
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid gap-5 py-3 sm:grid-cols-2 xl:grid-cols-4">
           {TEAM.map((m) => (
-            <li key={m.usn}>
+            <li key={m.usn} className={cn('relative', selectedUsn === m.usn && 'z-20')}>
               <MemberCard
                 member={m}
                 selected={selectedUsn === m.usn}
+                hasSelection={selectedUsn !== null}
                 onSelect={() => setSelectedUsn((cur) => (cur === m.usn ? null : m.usn))}
               />
             </li>

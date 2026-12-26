@@ -129,16 +129,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="mx-auto flex w-full max-w-[1220px] flex-1 flex-col gap-8 px-5 pb-20 pt-7 md:gap-10 md:px-8 md:pb-24 md:pt-10"
           >
             {children}
-            <footer className="ln-glass mt-auto rounded-sm border px-5 py-4 text-xs leading-relaxed text-muted-foreground md:pr-36">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                <p>
+            <footer className="ln-glass mt-auto rounded-sm border px-5 py-4 text-xs leading-relaxed text-muted-foreground md:pr-32">
+              <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
+                <p className="min-w-0 text-pretty">
                   NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}
                   <a href="https://open-meteo.com" target="_blank" rel="noreferrer" className="font-medium text-foreground underline decoration-primary underline-offset-2 hover:text-primary">
                     Open-Meteo
                   </a>{' '}
                   (CC BY 4.0)
                 </p>
-                <p className="font-mono font-semibold uppercase tracking-wider text-primary">DSCE · CSE-F · F7 · 2026–27</p>
+                <p className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary md:text-right">
+                  DSCE · CSE-F · F7 · 2026–27
+                </p>
               </div>
             </footer>
           </main>

@@ -45,11 +45,18 @@ export function WeatherView() {
             </div>
           </div>
           <CollapsibleSection
-            tag="Raw Data"
-            title="24-hour servo schedule & 7-day solar outlook"
-            subtitle="Full hourly table (elevation, DNI, DHI, cloud %, regime, angle) and weekly radiation forecast."
+            tag="24-Hour Table"
+            title="Daylight hourly servo schedule"
+            subtitle="Hour-by-hour elevation, DNI, DHI, cloud %, sky regime, and recommended servo tilt angle."
           >
             <HourlyTable data={derived.series} />
+          </CollapsibleSection>
+
+          <CollapsibleSection
+            tag="7-Day Forecast"
+            title="7-day solar radiation outlook"
+            subtitle="Daily radiation trends and cloud cover forecast from Open-Meteo for the selected location."
+          >
             <WeeklyForecast latitude={location.latitude} longitude={location.longitude} date={localDateTime?.date} />
           </CollapsibleSection>
         </>
