@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageIntro } from '@/components/solar/page-intro'
+import { CollapsibleSection } from '@/components/solar/collapsible-section'
 import { cn } from '@/lib/utils'
 
 interface Member {
@@ -452,85 +453,94 @@ export function TeamView() {
         </div>
       </div>
 
-      {/* Synopsis cards */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <SectionCard code="S01" icon={GraduationCap} title="Introduction" accentBar="bg-chart-1" className="h-full">
-          <p>
-            Solar photovoltaic output depends on how directly sunlight strikes the panel and how clean its surface is.
-            Most rooftop and rural installations use a fixed tilt and are cleaned on guesswork, so energy is silently
-            lost through seasonal sun shifts, cloudy-sky diffuse light and dust. Solar Step combines a physics-based sun
-            model, live weather forecasts and an edge-controlled servo gimbal to recover that energy and diagnose losses
-            automatically.
-          </p>
-        </SectionCard>
-        <SectionCard code="S02" icon={Target} title="Problem Statement" accentBar="bg-chart-3" className="h-full">
-          <p>
-            Rooftop and rural solar installations suffer 25% to 35% power degradation due to particulate dust deposition
-            (soiling) and static tilt angles. Expensive thermal imaging drones or monthly inverter bills fail to isolate
-            whether the loss comes from dirt, misalignment or simply low light.
-          </p>
-        </SectionCard>
-        <SectionCard code="S03" icon={Lightbulb} title="Proposed Solution" accentBar="bg-chart-2" className="h-full">
-          <p>
-            An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
-            forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
-            overcast skies using the Diffuse Sky View-Factor model, and uses dual INA219 current sensors, a clean
-            reference cell, a 0–25V divider, and a BH1750 lux sensor to isolate soiling and dispatch Blynk/IFTTT mobile
-            alerts.
-          </p>
-        </SectionCard>
-      </div>
-
-      {/* Platform stack */}
-      <SectionCard code="STACK" icon={Wrench} title="Platform Used for Implementation" accentBar="bg-chart-1">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="flex flex-col gap-2.5">
-            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-1">
-              Hardware ({HARDWARE.length})
+      <CollapsibleSection
+        tag="Synopsis"
+        title="Introduction, problem statement & proposed solution"
+        subtitle="Academic project abstract and engineering motivation for DSCE CSE 'F' Group 7."
+      >
+        <div className="grid gap-4 lg:grid-cols-3">
+          <SectionCard code="S01" icon={GraduationCap} title="Introduction" accentBar="bg-chart-1" className="h-full">
+            <p>
+              Solar photovoltaic output depends on how directly sunlight strikes the panel and how clean its surface is.
+              Most rooftop and rural installations use a fixed tilt and are cleaned on guesswork, so energy is silently
+              lost through seasonal sun shifts, cloudy-sky diffuse light and dust. Solar Step combines a physics-based sun
+              model, live weather forecasts and an edge-controlled servo gimbal to recover that energy and diagnose losses
+              automatically.
             </p>
-            <ul className="flex flex-wrap gap-1.5">
-              {HARDWARE.map((h) => (
-                <li
-                  key={h}
-                  className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10"
-                >
-                  {h}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-2.5">
-            <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-2">
-              Software ({SOFTWARE.length})
+          </SectionCard>
+          <SectionCard code="S02" icon={Target} title="Problem Statement" accentBar="bg-chart-3" className="h-full">
+            <p>
+              Rooftop and rural solar installations suffer 25% to 35% power degradation due to particulate dust deposition
+              (soiling) and static tilt angles. Expensive thermal imaging drones or monthly inverter bills fail to isolate
+              whether the loss comes from dirt, misalignment or simply low light.
             </p>
-            <ul className="flex flex-wrap gap-1.5">
-              {SOFTWARE.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-chart-2/60 hover:bg-chart-2/10"
-                >
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
+          </SectionCard>
+          <SectionCard code="S03" icon={Lightbulb} title="Proposed Solution" accentBar="bg-chart-2" className="h-full">
+            <p>
+              An integrated cyber-physical platform that fuses Spencer/NOAA sun vectors with Open-Meteo hourly DNI/DHI
+              forecasts. The panel actively tracks the sun under clear skies, predictively flattens to 0°–12° under
+              overcast skies using the Diffuse Sky View-Factor model, and uses dual INA219 current sensors, a clean
+              reference cell, a 0–25V divider, and a BH1750 lux sensor to isolate soiling and dispatch Blynk/IFTTT mobile
+              alerts.
+            </p>
+          </SectionCard>
         </div>
-      </SectionCard>
+      </CollapsibleSection>
 
-      {/* IEEE References */}
-      <SectionCard code="IEEE" icon={BookOpen} title="References (IEEE)" accentBar="bg-chart-3">
-        <ol className="flex flex-col divide-y">
-          {REFERENCES.map((ref, i) => (
-            <li
-              key={ref}
-              className="flex gap-3 py-3 first:pt-0 last:pb-0 transition-colors hover:text-foreground"
-            >
-              <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-primary">[{i + 1}]</span>
-              <span>{ref}</span>
-            </li>
-          ))}
-        </ol>
-      </SectionCard>
+      <CollapsibleSection
+        tag="Stack & IEEE"
+        title="Hardware/software stack & IEEE references"
+        subtitle={`${HARDWARE.length} hardware parts, ${SOFTWARE.length} software modules, and ${REFERENCES.length} IEEE citations.`}
+      >
+        <SectionCard code="STACK" icon={Wrench} title="Platform Used for Implementation" accentBar="bg-chart-1">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="flex flex-col gap-2.5">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-1">
+                Hardware ({HARDWARE.length})
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {HARDWARE.map((h) => (
+                  <li
+                    key={h}
+                    className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-primary/50 hover:bg-primary/10"
+                  >
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-chart-2">
+                Software ({SOFTWARE.length})
+              </p>
+              <ul className="flex flex-wrap gap-1.5">
+                {SOFTWARE.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-sm border bg-secondary/55 px-2.5 py-1 text-xs text-foreground transition-colors hover:border-chart-2/60 hover:bg-chart-2/10"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </SectionCard>
+
+        <SectionCard code="IEEE" icon={BookOpen} title="References (IEEE)" accentBar="bg-chart-3">
+          <ol className="flex flex-col divide-y">
+            {REFERENCES.map((ref, i) => (
+              <li
+                key={ref}
+                className="flex gap-3 py-3 first:pt-0 last:pb-0 transition-colors hover:text-foreground"
+              >
+                <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-primary">[{i + 1}]</span>
+                <span>{ref}</span>
+              </li>
+            ))}
+          </ol>
+        </SectionCard>
+      </CollapsibleSection>
     </>
   )
 }

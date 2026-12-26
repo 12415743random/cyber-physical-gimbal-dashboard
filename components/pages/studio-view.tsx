@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowUpRight, Cpu } from 'lucide-react'
 import { useSolar } from '@/components/solar/solar-provider'
 import { LoadingBlock, PageIntro } from '@/components/solar/page-intro'
+import { CollapsibleSection } from '@/components/solar/collapsible-section'
 import { LocationControls } from '@/components/dashboard/location-controls'
 import { KpiCards } from '@/components/dashboard/kpi-cards'
 import { PanelDiagram } from '@/components/dashboard/panel-diagram'
@@ -126,8 +127,14 @@ export function StudioView() {
             daylightMinutes={derived.events.daylightMinutes}
           />
 
-          <SunEventsStrip events={derived.events} position={derived.position} />
-          <KpiCards position={derived.position} decision={derived.decision} />
+          <CollapsibleSection
+            tag="Astronomical Data"
+            title="Sun events & detailed solar vector KPIs"
+            subtitle="Sunrise, solar noon, sunset, hour angle, declination, zenith, and clear-sky tilt readouts."
+          >
+            <SunEventsStrip events={derived.events} position={derived.position} />
+            <KpiCards position={derived.position} decision={derived.decision} />
+          </CollapsibleSection>
           <Link
             href="/hardware"
             className="ln-glass ln-sweep group flex items-center justify-between gap-4 rounded-sm border px-5 py-4 transition-colors hover:border-primary/60"

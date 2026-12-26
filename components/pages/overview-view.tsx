@@ -23,6 +23,7 @@ import { REGIME_LABEL } from '@/lib/diffuse-model'
 import { MAX_HISTORY, useSolar } from '@/components/solar/solar-provider'
 import { ScenarioPresetBar } from '@/components/solar/scenario-controls'
 import { LnHeroCard } from '@/components/solar/ln-hero-card'
+import { CollapsibleSection } from '@/components/solar/collapsible-section'
 import { NAV_ITEMS } from '@/components/shell/nav-items'
 
 const LAYERS = [
@@ -212,26 +213,52 @@ export function OverviewView() {
     },
   ]
 
+  const primaryKpis = kpis.slice(0, 4)
+  const secondaryKpis = kpis.slice(4)
+
   return (
     <>
       <LnHeroCard />
 
-      <dl className="ln-glass grid grid-cols-2 gap-px overflow-hidden rounded-sm border bg-border md:grid-cols-4">
-        {kpis.map((k) => (
-          <div
-            key={k.label}
-            className="ln-sweep group flex flex-col gap-1.5 bg-background/72 p-4 transition-colors duration-200 hover:bg-accent/60"
-          >
-            <dt className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              <span>{k.label}</span>
-              <span className="inline-block size-1.5 rounded-full bg-border transition-colors group-hover:bg-primary" aria-hidden="true" />
-            </dt>
-            <dd className="font-mono text-2xl font-black italic capitalize tabular-nums tracking-tight">{k.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <section className="flex flex-col gap-3" aria-label="Primary telemetry summary">
+        <dl className="ln-glass grid grid-cols-2 gap-px overflow-hidden rounded-sm border bg-border lg:grid-cols-4">
+          {primaryKpis.map((k) => (
+            <div
+              key={k.label}
+              className="ln-sweep group flex flex-col gap-1.5 bg-background/72 p-5 transition-colors duration-200 hover:bg-accent/60"
+            >
+              <dt className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <span>{k.label}</span>
+                <span className="inline-block size-1.5 rounded-full bg-border transition-colors group-hover:bg-primary" aria-hidden="true" />
+              </dt>
+              <dd className="font-mono text-2xl font-black italic capitalize tabular-nums tracking-tight">{k.value}</dd>
+            </div>
+          ))}
+        </dl>
 
-      <section className="flex flex-col gap-3" aria-labelledby="viva-heading">
+        <CollapsibleSection
+          tag="Telemetry"
+          title="Additional live sensor metrics"
+          subtitle="PV voltage, soiling index, diagnostic state, and rolling buffer sample count."
+        >
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border bg-border lg:grid-cols-4">
+            {secondaryKpis.map((k) => (
+              <div
+                key={k.label}
+                className="ln-sweep group flex flex-col gap-1.5 bg-background/72 p-5 transition-colors duration-200 hover:bg-accent/60"
+              >
+                <dt className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <span>{k.label}</span>
+                  <span className="inline-block size-1.5 rounded-full bg-border transition-colors group-hover:bg-primary" aria-hidden="true" />
+                </dt>
+                <dd className="font-mono text-2xl font-black italic capitalize tabular-nums tracking-tight">{k.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </CollapsibleSection>
+      </section>
+
+      <section className="flex flex-col gap-4" aria-labelledby="viva-heading">
         <div className="flex items-end justify-between gap-4">
           <h3 id="viva-heading" className="text-xl font-black italic uppercase tracking-tight">
             Faculty viva demo presets
@@ -241,11 +268,12 @@ export function OverviewView() {
         <ScenarioPresetBar variant="full" />
       </section>
 
-      <section className="flex flex-col gap-3" aria-labelledby="arch-heading">
-        <h3 id="arch-heading" className="text-xl font-black italic uppercase tracking-tight">
-          Cyber-physical system architecture
-        </h3>
-        <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <CollapsibleSection
+        tag="Architecture"
+        title="System architecture & block diagram"
+        subtitle="Explore the 6-layer data pipeline (L1–L6) and interactive DSCE synopsis block diagram."
+      >
+        <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {LAYERS.map((layer, i) => {
             const Icon = layer.icon
             return (
@@ -273,13 +301,15 @@ export function OverviewView() {
             )
           })}
         </ol>
-      </section>
+
+        <BlockDiagram />
+      </CollapsibleSection>
 
       <section className="flex flex-col gap-4" aria-labelledby="ps-heading">
         <h3 id="ps-heading" className="text-balance text-2xl font-black italic uppercase tracking-tight sm:text-3xl">
           Recovering ~30% soiling &amp; tilt loss
         </h3>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2">
           <div className="ln-sweep flex flex-col justify-between gap-6 rounded-sm bg-[#B83E1E] p-7 text-white shadow-2xl md:p-9">
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/90">
               <AlertTriangle className="size-4" aria-hidden="true" />
@@ -313,13 +343,12 @@ export function OverviewView() {
         </div>
       </section>
 
-      <BlockDiagram />
-
-      <section className="flex flex-col gap-3" aria-labelledby="apps-heading">
-        <h3 id="apps-heading" className="text-xl font-black italic uppercase tracking-tight">
-          Real-world applications
-        </h3>
-        <ul className="grid gap-3 md:grid-cols-3">
+      <CollapsibleSection
+        tag="Impact"
+        title="Real-world applications"
+        subtitle="Residential rooftops, agricultural solar pumps, and off-grid telecom towers."
+      >
+        <ul className="grid gap-4 md:grid-cols-3">
           {APPLICATIONS.map((app) => {
             const Icon = app.icon
             return (
@@ -337,7 +366,7 @@ export function OverviewView() {
             )
           })}
         </ul>
-      </section>
+      </CollapsibleSection>
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-5" aria-label="Explore modules">
         {NAV_ITEMS.slice(1).map((item) => {

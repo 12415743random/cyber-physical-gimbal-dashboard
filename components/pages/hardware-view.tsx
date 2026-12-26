@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Check, Copy, Cpu } from 'lucide-react'
+import { Check, Copy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageIntro } from '@/components/solar/page-intro'
+import { CollapsibleSection } from '@/components/solar/collapsible-section'
 import { DownloadCsvButton } from '@/components/solar/scenario-controls'
 import { HardwarePanel } from '@/components/dashboard/hardware-panel'
 
@@ -202,14 +202,12 @@ export function HardwareView() {
 
       <HardwarePanel />
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Cpu className="size-4 text-primary" aria-hidden="true" />
-            Wiring &amp; pinout — ESP32 30-pin DevKit (Uno legacy)
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
+      <CollapsibleSection
+        tag="Specs"
+        title="ESP32 30-pin wiring & pinout table"
+        subtitle="Pin assignments, I²C addresses, divider ratios, legacy Uno mapping, and power guidelines."
+      >
+        <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr className="border-b text-left text-xs uppercase tracking-wider text-muted-foreground">
@@ -222,31 +220,30 @@ export function HardwareView() {
             <tbody>
               {PINOUT.map((row) => (
                 <tr key={row.part} className="border-b last:border-0">
-                  <td className="py-2.5 pr-3 font-mono text-primary">{row.esp32}</td>
-                  <td className="py-2.5 pr-3 font-mono text-muted-foreground">{row.uno}</td>
-                  <td className="py-2.5 pr-3 font-medium">{row.part}</td>
-                  <td className="py-2.5 text-muted-foreground">{row.note}</td>
+                  <td className="py-3 pr-3 font-mono text-primary">{row.esp32}</td>
+                  <td className="py-3 pr-3 font-mono text-muted-foreground">{row.uno}</td>
+                  <td className="py-3 pr-3 font-medium">{row.part}</td>
+                  <td className="py-3 text-muted-foreground">{row.note}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </CardContent>
-      </Card>
+        </div>
+      </CollapsibleSection>
 
-      <Card className="min-w-0">
-        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
-          <CardTitle className="text-base">Reference firmware sketch (.ino)</CardTitle>
-          <div className="flex flex-wrap items-center gap-2">
-            <CopyFirmwareButton />
-            <DownloadCsvButton />
-          </div>
-        </CardHeader>
-        <CardContent>
-          <pre className="max-h-96 overflow-auto rounded-md border bg-muted/40 p-4 font-mono text-xs leading-relaxed">
-            <code>{FIRMWARE}</code>
-          </pre>
-        </CardContent>
-      </Card>
+      <CollapsibleSection
+        tag="C++ Code"
+        title="Reference firmware sketch (.ino)"
+        subtitle="Full Arduino/ESP32 firmware v2 with dual INA219, BH1750, slew-limited servo, and # V check."
+      >
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <CopyFirmwareButton />
+          <DownloadCsvButton />
+        </div>
+        <pre className="max-h-96 overflow-auto rounded-md border bg-muted/40 p-4 font-mono text-xs leading-relaxed">
+          <code>{FIRMWARE}</code>
+        </pre>
+      </CollapsibleSection>
     </>
   )
 }

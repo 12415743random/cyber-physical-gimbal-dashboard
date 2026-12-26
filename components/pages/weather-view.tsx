@@ -2,6 +2,7 @@
 
 import { useSolar } from '@/components/solar/solar-provider'
 import { LoadingBlock, PageIntro } from '@/components/solar/page-intro'
+import { CollapsibleSection } from '@/components/solar/collapsible-section'
 import { WeatherModelPanel } from '@/components/dashboard/weather-model-panel'
 import { ElevationTiltChart } from '@/components/dashboard/elevation-tilt-chart'
 import { IrradianceChart } from '@/components/dashboard/irradiance-chart'
@@ -43,8 +44,14 @@ export function WeatherView() {
               <IrradianceChart data={derived.series} currentHour={derived.currentHour} isSimulation={isSimulation} isFallback={isWeatherFallback} />
             </div>
           </div>
-          <HourlyTable data={derived.series} />
-          <WeeklyForecast latitude={location.latitude} longitude={location.longitude} date={localDateTime?.date} />
+          <CollapsibleSection
+            tag="Raw Data"
+            title="24-hour servo schedule & 7-day solar outlook"
+            subtitle="Full hourly table (elevation, DNI, DHI, cloud %, regime, angle) and weekly radiation forecast."
+          >
+            <HourlyTable data={derived.series} />
+            <WeeklyForecast latitude={location.latitude} longitude={location.longitude} date={localDateTime?.date} />
+          </CollapsibleSection>
         </>
       ) : (
         <LoadingBlock />

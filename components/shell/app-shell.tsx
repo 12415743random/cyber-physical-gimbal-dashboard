@@ -126,10 +126,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <main
             key={pathname}
-            className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 pb-16 pt-6 md:px-6 md:pb-20 md:pt-8"
+            className="mx-auto flex w-full max-w-[1220px] flex-1 flex-col gap-8 px-5 pb-20 pt-7 md:gap-10 md:px-8 md:pb-24 md:pt-10"
           >
             {children}
-            <footer className="ln-glass mt-auto rounded-sm border px-4 py-3 text-xs leading-relaxed text-muted-foreground md:pr-36">
+            <footer className="ln-glass mt-auto rounded-sm border px-5 py-4 text-xs leading-relaxed text-muted-foreground md:pr-36">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <p>
                   NOAA General Solar Position + Spencer (1971) series · Liu–Jordan isotropic transposition · Weather by{' '}
