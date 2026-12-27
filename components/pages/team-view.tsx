@@ -455,9 +455,6 @@ export function TeamView() {
           <h3 id="roster-heading" className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-foreground">
             Team Roster · CSE &apos;F&apos; Group 7
           </h3>
-          <p className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:block">
-            {selectedUsn ? 'Click selected card to reset · Copy USN, phone, or email' : 'Click a card to select · Copy USN, phone, or email'}
-          </p>
         </div>
 
         <ul className="grid gap-5 py-3 sm:grid-cols-2 xl:grid-cols-4">

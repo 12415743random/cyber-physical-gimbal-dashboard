@@ -33,8 +33,6 @@ export function VisorFx() {
   const orbBRef = useRef<HTMLDivElement>(null)
   const orbCRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
-  const progressLabelRef = useRef<HTMLSpanElement>(null)
-  const slideCounterRef = useRef<HTMLSpanElement>(null)
 
   // Visible 960ms frosted route transition curtain with target sector indicator
   useEffect(() => {
@@ -95,10 +93,6 @@ export function VisorFx() {
       else el.classList.remove('is-in-view')
     })
 
-    if (slideCounterRef.current) {
-      slideCounterRef.current.textContent = `01 / ${String(targets.length).padStart(2, '0')}`
-    }
-
     const observer = new IntersectionObserver(
       (entries) => {
         const vh = window.innerHeight
@@ -106,10 +100,6 @@ export function VisorFx() {
           const el = entry.target as HTMLElement
           if (entry.isIntersecting) {
             el.classList.add('is-in-view')
-            const idx = targets.indexOf(el)
-            if (idx >= 0 && slideCounterRef.current) {
-              slideCounterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
-            }
           } else if (entry.target !== targets[0] && entry.boundingClientRect.top > vh * 0.85) {
             // Reset blocks below the viewport (never target[0]) so scrolling down replays cleanly
             el.classList.remove('is-in-view')
@@ -161,10 +151,6 @@ export function VisorFx() {
       const docHeight = document.documentElement.scrollHeight
       if (y + window.innerHeight >= docHeight - 6) {
         if (progressBarRef.current) progressBarRef.current.style.transform = 'scaleX(1)'
-        if (progressLabelRef.current) progressLabelRef.current.textContent = '100%'
-        if (slideCounterRef.current) {
-          slideCounterRef.current.textContent = `${String(targets.length).padStart(2, '0')} / ${String(targets.length).padStart(2, '0')}`
-        }
         lastBlock?.classList.add('is-in-view')
       }
     }
@@ -195,9 +181,6 @@ export function VisorFx() {
       const pct = nearBottom ? 1 : Math.max(0, Math.min(1, y / maxScroll))
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`
-      }
-      if (progressLabelRef.current) {
-        progressLabelRef.current.textContent = `${String(Math.round(pct * 100)).padStart(3, '0')}%`
       }
       if (orbARef.current) {
         orbARef.current.style.transform = `translate3d(${(y * 0.04).toFixed(1)}px, ${(-y * 0.09).toFixed(1)}px, 0)`
@@ -429,16 +412,6 @@ export function VisorFx() {
           className="h-full origin-left bg-gradient-to-r from-chart-1 via-chart-3 to-chart-2"
           style={{ transform: 'scaleX(0)' }}
         />
-      </div>
-
-      {/* Right-edge telemetry scroll depth indicator */}
-      <div
-        className="pointer-events-none fixed bottom-3 right-3 z-[60] hidden items-center gap-2 rounded-sm border bg-background/80 px-2 py-1 font-mono text-[9px] font-semibold tabular-nums tracking-[0.16em] text-muted-foreground opacity-85 backdrop-blur-md md:flex"
-        aria-hidden="true"
-      >
-        <span className="size-1.5 bg-primary" />
-        <span ref={slideCounterRef} className="text-foreground empty:hidden" />
-        <span ref={progressLabelRef}>000%</span>
       </div>
 
       {/* Moving frosted-glass cursor lens + surgical amber core dot */}
