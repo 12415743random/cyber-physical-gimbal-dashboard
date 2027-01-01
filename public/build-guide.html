@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar-Step (12V 10W) — Step-by-Step Build &amp; Wiring Guide</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
+    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
+    --ok-bg: #f0fdf4; --ok-border: #22c55e; --ok-text: #166534;
+    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
+    --bad-bg: #fef2f2; --bad-border: #ef4444; --bad-text: #991b1b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); margin: 0; padding: 18px; line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  h1 { font-size: 1.45rem; margin: 0; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    padding: 9px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+  }
+  button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
+    border-radius: 10px; margin-bottom: 14px;
+  }
+  .tabs a {
+    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
+    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none; white-space: nowrap;
+  }
+  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
+  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
+  .progress {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
+  }
+  .bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
+  .banner { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.88rem; }
+  .ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
+  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+  .bad { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad-text); }
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
+  }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .num {
+    width: 34px; height: 34px; border-radius: 99px; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0;
+  }
+  .step h2 { font-size: 1.08rem; margin: 0; }
+  .step .meta { font-size: 0.8rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; min-width: 560px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: #f8fafc; }
+  tr:last-child td { border-bottom: 0; }
+  .clist { list-style: none; padding: 0; margin: 10px 0 0; }
+  .clist li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem;
+  }
+  .clist li:last-child { border-bottom: 0; }
+  .clist li.done span { opacity: 0.52; text-decoration: line-through; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+  code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+  .wire {
+    display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+  }
+  .w-red { background: #fee2e2; color: #991b1b; }
+  .w-org { background: #ffedd5; color: #9a3412; }
+  .w-blk { background: #e2e8f0; color: #0f172a; }
+  .w-blu { background: #e0f2fe; color: #075985; }
+  .w-yel { background: #fef9c3; color: #854d0e; }
+  .w-grn { background: #dcfce7; color: #166534; }
+  .w-pur { background: #f3e8ff; color: #6b21a8; }
+  .tip-box {
+    background: #f1f5f9; border-left: 4px solid var(--accent); padding: 10px 12px;
+    border-radius: 6px; font-size: 0.84rem; margin-top: 10px;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .actions, .progress, .tabs { display: none !important; }
+    .step { border-color: #cbd5e1; box-shadow: none; }
+    table { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Solar-Step (12V 10W) — Step-by-Step Build Guide</h1>
+      <div class="sub">Beginner wire-by-wire instructions · Exact pin names for your ESP32, INA219 ×2, BH1750, 0–25V sensor &amp; MG996R</div>
+    </div>
+    <div class="actions">
+      <button onclick="window.print()">Print / Save PDF</button>
+      <button class="secondary" onclick="resetAll()">Reset Steps</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Helper pages">
+    <a class="active" href="/build-guide.html">Build Guide</a>
+    <a href="/checklist.html">Checklist</a>
+    <a href="/cost.html">Cost Analysis</a>
+    <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">SVG Schematic ↗</a>
+    <a href="/">Main Dashboard</a>
+  </nav>
+
+  <div class="progress">
+    <strong id="count">0 / 0</strong>
+    <div class="bar"><span id="fill"></span></div>
+    <span style="font-size:.82rem;color:#64748b">Saved on your device</span>
+  </div>
+
+  <div class="banner bad">
+    <strong>3 Golden Safety Rules (Read Once!):</strong>
+    1. Keep the <strong>5V 2A servo adapter UNPLUGGED</strong> until Step 7.
+    2. Power <strong>both INA219s and BH1750 from 3.3V — NEVER 5V</strong>.
+    3. Keep the <strong>ESP32 FLAT on the table</strong> (your board is too wide for the breadboard — use <code>M–F</code> jumpers directly on its pins!).
+  </div>
+
+  <div class="banner warn">
+    <strong>About Your Breadboard (Ignore Missing Letters!):</strong> You do <em>not</em> need printed <code>A–J</code> letters. Hold your breadboard sideways (long edge left-to-right). Look at the <strong>two narrow power-rail tracks</strong> at the top edge: they come in groups of <strong>5 holes</strong>. Only use the <strong>FIRST 5 groups on the left (25 holes)</strong> — because your box confirmed the rail <strong>splits in the middle</strong> after group 5! Each short vertical strip of <strong>5 holes</strong> in the main body connects together (top half ≠ bottom half across the center trench).
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">1</div>
+      <div>
+        <h2>Mark Your Breadboard &amp; Label the 2 INA219s</h2>
+        <div class="meta">Takes 2 minutes · Stops 90% of wiring mistakes</div>
+      </div>
+    </div>
+    <ul class="clist" id="s1"></ul>
+    <div class="tip-box">
+      <strong>Easy Splitter Trick:</strong> On the main body of your breadboard (left half, away from the center trench), pick <strong>4 empty vertical 5-hole strips</strong> and stick tiny tape labels next to them: <code>SDA0</code>, <code>SCL0</code>, <code>V_ADC</code>, and <code>SERVO</code>. Now any wire plugged into the same 5-hole strip is automatically connected together!
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Solder the 3 Modules + Bare Reference Cell</h2>
+        <div class="meta">Takes 10–15 minutes · Use your Soldron iron + solder wire</div>
+      </div>
+    </div>
+    <ul class="clist" id="s2"></ul>
+    <div class="tip-box">
+      <strong>Soldering Tip:</strong> Hold the hot iron tip on the gold pad + pin together for ~2 seconds, touch the solder wire to the <em>opposite</em> side of the pin (not the iron tip), pull wire away, then lift iron. A good joint looks like a shiny tiny cone — <strong>no blobs touching the next pin!</strong>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">3</div>
+      <div>
+        <h2>Power Rails (3.3V &amp; GND) + Decoupling Capacitor</h2>
+        <div class="meta">Feeds clean 3.3V power &amp; common GND to all sensors</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>From</th><th>Wire Type</th><th>To (Left Half of Breadboard)</th><th>Tag</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ESP32 <code>3V3</code></strong></td><td><code>M–F</code> jumper</td><td>Top <strong>OUTER</strong> rail (RED <code>+3.3V</code>, first 25 holes)</td><td><span class="wire w-org">3.3V</span></td></tr>
+        <tr><td><strong>ESP32 <code>GND</code></strong></td><td><code>M–F</code> jumper</td><td>Top <strong>INNER</strong> rail (BLACK <code>−GND</code>, first 25 holes)</td><td><span class="wire w-blk">GND</span></td></tr>
+        <tr><td><strong><code>0.1 µF (104)</code> Cap #1</strong></td><td>Bare legs</td><td>1 leg in <strong>OUTER</strong> rail (<code>+3.3V</code>), 1 leg in <strong>INNER</strong> rail (<code>−GND</code>)</td><td><span class="wire w-org">DECOUPLE</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="clist" id="s3"></ul>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">4</div>
+      <div>
+        <h2>Connect Both Current Sensors (INA219) &amp; Light Sensor (BH1750)</h2>
+        <div class="meta">Separate I²C buses = both INA219s stay at address <code>0x40</code> with NO address soldering!</div>
+      </div>
+    </div>
+    <p style="font-size:.86rem;color:#334155;margin:4px 0 8px">
+      Look at the <strong>6-pin header</strong> on your INA219 (left → right on the blue board): <code>VCC · GND · SCL · SDA · VIN− · VIN+</code>.
+      <strong>Ignore the header <code>VIN−</code> and <code>VIN+</code> pins</strong> — we use the big <strong>green screw terminal on top</strong> for solar panel current!
+    </p>
+    <table>
+      <thead><tr><th>Module</th><th>Module Pin</th><th>Wire Type</th><th>Connect To</th><th>Bus</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>INA219 #1<br>(MAIN)</strong></td><td><code>VCC</code></td><td><code>M–F</code></td><td>Breadboard <strong>RED <code>+3.3V</code></strong> rail</td><td><span class="wire w-org">3.3V</span></td></tr>
+        <tr><td><code>GND</code></td><td><code>M–F</code></td><td>Breadboard <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-blk">GND</span></td></tr>
+        <tr><td><code>SCL</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SCL0</code></strong></td><td><span class="wire w-yel">BUS 0</span></td></tr>
+        <tr><td><code>SDA</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SDA0</code></strong></td><td><span class="wire w-blu">BUS 0</span></td></tr>
+
+        <tr><td rowspan="5"><strong>BH1750<br>(GY-302)</strong></td><td><code>VCC</code></td><td><code>M–F</code></td><td>Breadboard <strong>RED <code>+3.3V</code></strong> rail</td><td><span class="wire w-org">3.3V</span></td></tr>
+        <tr><td><code>GND</code></td><td><code>M–F</code></td><td>Breadboard <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-blk">GND</span></td></tr>
+        <tr><td><code>SCL</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SCL0</code></strong> (same strip!)</td><td><span class="wire w-yel">BUS 0</span></td></tr>
+        <tr><td><code>SDA</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SDA0</code></strong> (same strip!)</td><td><span class="wire w-blu">BUS 0</span></td></tr>
+        <tr><td><code>ADDR</code></td><td><code>M–F</code></td><td>Breadboard <strong>BLACK <code>−GND</code></strong> rail (locks <code>0x23</code>)</td><td><span class="wire w-blk">GND</span></td></tr>
+
+        <tr><td rowspan="2"><strong>ESP32<br>(Bus 0)</strong></td><td><code>D22</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SCL0</code></strong> (same strip!)</td><td><span class="wire w-yel">SCL0</span></td></tr>
+        <tr><td><code>D21</code></td><td><code>M–F</code></td><td>Breadboard strip labeled <strong><code>SDA0</code></strong> (same strip!)</td><td><span class="wire w-blu">SDA0</span></td></tr>
+
+        <tr><td rowspan="4"><strong>INA219 #2<br>(REF)</strong></td><td><code>VCC</code></td><td><code>M–F</code></td><td>Breadboard <strong>RED <code>+3.3V</code></strong> rail</td><td><span class="wire w-org">3.3V</span></td></tr>
+        <tr><td><code>GND</code></td><td><code>M–F</code></td><td>Breadboard <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-blk">GND</span></td></tr>
+        <tr><td><code>SCL</code></td><td><code>F–F</code> direct</td><td><strong>ESP32 <code>D26</code></strong></td><td><span class="wire w-yel">BUS 1</span></td></tr>
+        <tr><td><code>SDA</code></td><td><code>F–F</code> direct</td><td><strong>ESP32 <code>D25</code></strong></td><td><span class="wire w-blu">BUS 1</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="clist" id="s4"></ul>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">5</div>
+      <div>
+        <h2>Wire Main 12V 10W Solar Panel + 10Ω 10W Resistor + 0–25V Sensor</h2>
+        <div class="meta">Uses the top green screw terminals on INA219 #1 · Keep the white resistor clear of plastic!</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Connection (Screw Tight!)</th><th>Why / Check</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Main Panel <code>+</code> (Red)</strong> → <strong>INA219 #1 top screw <code>VIN+</code></strong></td><td>Current enters <code>VIN+</code> (if reading is <code>0 mA</code> later, swap <code>VIN+</code> / <code>VIN−</code>!).</td></tr>
+        <tr><td><strong>INA219 #1 top screw <code>VIN−</code></strong> → one leg of <strong><code>MEGA 10E 10W</code></strong></td><td>White cement block gets <strong>HOT (~4–6 W)</strong> in sun — keep off plastic!</td></tr>
+        <tr><td>Other leg of <strong><code>MEGA 10E 10W</code></strong> → <strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Completes the fixed resistive load loop.</td></tr>
+        <tr><td><strong>Main Panel <code>−</code> (Black)</strong> → <strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Tie panel negative to common ground.</td></tr>
+        <tr><td><strong>Twist 3× <code>10 kΩ</code> resistors end-to-end in a chain</strong> → wrap bare joints in <strong>electrical tape</strong></td><td>Makes <code>30 kΩ</code> series resistance → sets exact <code>V_CAL = 9.0</code>.</td></tr>
+        <tr><td><strong>Main Panel <code>+</code></strong> → <strong><code>3× 10 kΩ</code> chain</strong> → <strong>0–25V Sensor blue screw <code>VCC</code></strong></td><td>Tap right at panel <code>+</code> (same screw as INA219 #1 <code>VIN+</code>).</td></tr>
+        <tr><td><strong>0–25V Sensor blue screw <code>GND</code></strong> → <strong>Common <code>GND</code></strong></td><td>Reference for voltage divider.</td></tr>
+        <tr><td><strong>0–25V Sensor 3-pin <code>S</code></strong> → Breadboard strip <strong><code>V_ADC</code></strong> → <strong>ESP32 <code>D34</code></strong></td><td>Add <strong><code>0.1 µF (104)</code> Cap #2</strong> from <code>V_ADC</code> strip to <code>GND</code> rail!</td></tr>
+        <tr><td><strong>0–25V Sensor 3-pin <code>−</code></strong> → <strong>Common <code>GND</code></strong> &nbsp;|&nbsp; <strong><code>+</code> pin</strong> → <strong>LEAVE EMPTY!</strong></td><td><span class="wire w-red">DO NOT WIRE +</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="clist" id="s5"></ul>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">6</div>
+      <div>
+        <h2>Wire Clean Reference Solar Cell (Direct Short-Circuit <code>Isc</code>)</h2>
+        <div class="meta">NO load resistor on the reference cell!</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Ref Cell <code>+</code></strong></td><td><strong>INA219 #2 top screw <code>VIN+</code></strong></td><td><span class="wire w-grn">Isc IN</span></td></tr>
+        <tr><td><strong>INA219 #2 top screw <code>VIN−</code></strong></td><td><strong>Common <code>GND</code></strong> (BLACK rail)</td><td>No resistor — direct <code>Isc</code>!</td></tr>
+        <tr><td><strong>Ref Cell <code>−</code></strong></td><td><strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Same common ground.</td></tr>
+      </tbody>
+    </table>
+    <ul class="clist" id="s6"></ul>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">7</div>
+      <div>
+        <h2>External 5V 2A Servo Power &amp; MG996R (Connect LAST!)</h2>
+        <div class="meta">Use the 12-way white terminal strip — NEVER route servo power through ESP32 or breadboard!</div>
+      </div>
+    </div>
+    <p style="font-size:.86rem;color:#334155;margin:4px 0 8px">
+      Your white 12-way strip has 12 separate screw pairs. Pick <strong>Pair #1–2</strong> and label it <strong><code>+5V</code></strong>, and <strong>Pair #3–4</strong> and label it <strong><code>−GND</code></strong> (twist a short wire between #1 &amp; #2 if needed so both share <code>+5V</code>, and between #3 &amp; #4 for <code>−GND</code>!).
+    </p>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Tag</th></tr></thead>
+      <tbody>
+        <tr><td><strong>5V 2A Adapter</strong></td><td>Plug into <strong>Female DC Barrel Jack</strong> <em>(leave wall plug OFF!)</em></td><td><span class="wire w-red">5V PSU</span></td></tr>
+        <tr><td><strong>Female DC Jack <code>+</code> screw</strong></td><td>12-way strip <strong><code>+5V</code></strong> screw</td><td><span class="wire w-red">+5V</span></td></tr>
+        <tr><td><strong>Female DC Jack <code>−</code> screw</strong></td><td>12-way strip <strong><code>−GND</code></strong> screw</td><td><span class="wire w-blk">GND</span></td></tr>
+        <tr><td><strong><code>1000 µF</code> Blue Cap</strong></td><td><strong>Long leg (+)</strong> → strip <code>+5V</code> · <strong>White stripe (−)</strong> → strip <code>−GND</code></td><td><span class="wire w-red">POLARITY!</span></td></tr>
+        <tr><td><strong>12-way strip <code>−GND</code></strong></td><td>Breadboard <strong>BLACK <code>−GND</code></strong> rail (<strong>MANDATORY common ground!</strong>)</td><td><span class="wire w-blk">COMMON GND</span></td></tr>
+        <tr><td><strong>MG996R RED wire</strong></td><td>12-way strip <strong><code>+5V</code></strong> screw</td><td><span class="wire w-red">SERVO 5V</span></td></tr>
+        <tr><td><strong>MG996R BROWN wire</strong></td><td>12-way strip <strong><code>−GND</code></strong> screw</td><td><span class="wire w-blk">SERVO GND</span></td></tr>
+        <tr><td><strong>MG996R ORANGE/YELLOW</strong></td><td>Breadboard strip <strong><code>SERVO</code></strong> → <strong>ESP32 <code>D18</code></strong></td><td><span class="wire w-pur">PWM D18</span></td></tr>
+        <tr><td><strong><code>10 kΩ</code> Pull-Down Resistor</strong></td><td>1 leg in <strong><code>SERVO</code></strong> strip → 1 leg in <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-pur">PULL-DOWN</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="clist" id="s7"></ul>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">8</div>
+      <div>
+        <h2>First Power-On Test &amp; Quick Troubleshooting</h2>
+        <div class="meta">USB ONLY first → Verify JSON → Plug in 5V 2A adapter LAST</div>
+      </div>
+    </div>
+    <ul class="clist" id="s8"></ul>
+    <table>
+      <thead><tr><th>Problem You See</th><th>Instant Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code># INA219 main not found</code></td><td>Check <code>INA219 #1</code> has <code>3.3V</code>, <code>GND</code>, <code>SDA→D21</code>, <code>SCL→D22</code> (not swapped!), and clean solder joints.</td></tr>
+        <tr><td><code># INA219 reference not found</code></td><td>Check <code>INA219 #2</code> has <code>3.3V</code>, <code>GND</code>, <code>SDA→D25</code>, <code>SCL→D26</code>.</td></tr>
+        <tr><td><code># BH1750 not found</code></td><td>Check <code>BH1750</code> <code>ADDR→GND</code>, <code>SDA→D21</code>, <code>SCL→D22</code>, <code>VCC→3.3V</code>.</td></tr>
+        <tr><td><code>current: 0.0</code> in bright light</td><td>Swap the two panel wires on <code>INA219 #1</code> green screw <code>VIN+</code> / <code>VIN−</code> (negative current clamps to 0!).</td></tr>
+        <tr><td><code># V check</code> off by &gt;3%</td><td>Update <code>V_CAL</code> in <code>solar_step_esp32.ino</code> to the printed <code>suggested V_CAL</code> and re-flash.</td></tr>
+        <tr><td>Servo jitters or ESP32 reboots</td><td>Check common <code>GND</code> wire from 12-way strip <code>−</code> to breadboard BLACK rail, and verify <code>1000 µF</code> cap is across <code>+5V</code>/<code>−GND</code>.</td></tr>
+        <tr><td>Servo spins forever past 180°</td><td>It's a 360° continuous servo — unplug and swap for an MG996R <strong>180° positional</strong> servo.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+const STEPS = {
+  s1: [
+    "Stick RED tape on the TOP OUTER rail (= +3.3V, first 25 holes only)",
+    "Stick BLACK tape on the TOP INNER rail (= −GND, first 25 holes only)",
+    "Stick tiny tape labels on 4 empty 5-hole vertical strips: SDA0, SCL0, V_ADC, SERVO",
+    "Stick tape on one INA219 labeled '#1 MAIN' and on the other '#2 REF'",
+    "Place ESP32 flat on table/foam beside the breadboard (NOT plugged into it)"
+  ],
+  s2: [
+    "Rest hot Soldron iron on a ceramic plate or steel bowl",
+    "INA219 #1 & #2: solder the 6-pin header + the green 2-pin screw terminal",
+    "BH1750: solder the 5-pin header",
+    "Ref mini solar cell: solder 2 short wires to its back +/− tabs & wrap tape for strain relief",
+    "Inspect all joints: zero bridges between neighboring pins"
+  ],
+  s3: [
+    "Double-check 0.1µF (104) #1 has ONE leg in outer RED rail and ONE leg in inner BLACK rail",
+    "Confirm ESP32 3V3 → RED rail and ESP32 GND → BLACK rail"
+  ],
+  s4: [
+    "Verify ALL THREE sensors (INA219 #1, #2, BH1750) VCC go to RED 3.3V rail (NEVER 5V!)",
+    "Verify BH1750 ADDR connects to BLACK GND rail",
+    "Verify Bus 0 (D21/D22) goes to INA219 #1 + BH1750, and Bus 1 (D25/D26) goes ONLY to INA219 #2"
+  ],
+  s5: [
+    "Make sure bare legs of the 3× 10kΩ series chain are completely covered with electrical tape",
+    "Make sure the MEGA 10E 10W cement resistor sits on air/non-flammable surface away from plastic",
+    "Verify 0–25V sensor '+' pin on 3-pin header is completely EMPTY",
+    "Verify 0.1µF (104) #2 goes from V_ADC strip to BLACK GND rail"
+  ],
+  s6: [
+    "Verify NO load resistor is connected to the reference cell (direct Isc through INA219 #2)"
+  ],
+  s7: [
+    "Double-check 1000µF cap white '−' stripe faces BLACK −GND (NOT +5V!)",
+    "Confirm common GND wire connects 12-way strip −GND to breadboard BLACK −GND rail",
+    "If servo extension cable is F–F, plug 3 M–M pins into one end to join the MG996R cable",
+    "Keep 5V 2A adapter UNPLUGGED until USB-only test passes in Step 8!"
+  ],
+  s8: [
+    "Install Arduino IDE libraries: ESP32Servo, Adafruit INA219, BH1750 (Christopher Laws)",
+    "Flash firmware/solar_step_esp32/solar_step_esp32.ino (V_CAL = 9.0f, 9600 baud)",
+    "Plug USB Type-C ONLY → Serial Monitor shows JSON every 500 ms with NO '# ... not found'",
+    "Point panel + ref cell at sun/lamp → confirm '# V check' matches within 3%",
+    "Plug in 5V 2A servo adapter LAST → send TILT:0, TILT:30, TILT:60, TILT:90",
+    "Open luminatau1.vercel.app/hardware in Chrome/Edge → Connect ESP32 (Web Serial)",
+    "On /diagnostics: wait for 10 clean bright frames → click Set clean baseline!"
+  ]
+};
+
+const KEY = "solar-step-build-guide-v1";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+function save() { localStorage.setItem(KEY, JSON.stringify(saved)); updateProgress(); }
+function updateProgress() {
+  const boxes = document.querySelectorAll("input[type=checkbox]");
+  const done = [...boxes].filter(b => b.checked).length;
+  document.getElementById("count").textContent = `${done} / ${boxes.length} steps`;
+  document.getElementById("fill").style.width = boxes.length ? `${(done/boxes.length)*100}%` : "0%";
+}
+function resetAll() {
+  Object.keys(saved).forEach(k => delete saved[k]);
+  document.querySelectorAll("input[type=checkbox]").forEach(b => { b.checked = false; b.closest("li")?.classList.remove("done"); });
+  save();
+}
+Object.entries(STEPS).forEach(([id, items]) => {
+  const ul = document.getElementById(id);
+  items.forEach((txt, i) => {
+    const k = `${id}-${i}`;
+    const li = document.createElement("li");
+    if (saved[k]) li.classList.add("done");
+    li.innerHTML = `<input type="checkbox" id="${k}" ${saved[k]?"checked":""}><span>${txt}</span>`;
+    li.querySelector("input").addEventListener("change", e => { saved[k] = e.target.checked; li.classList.toggle("done", e.target.checked); save(); });
+    ul.appendChild(li);
+  });
+});
+updateProgress();
+</script>
+</body>
+</html>
