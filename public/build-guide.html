@@ -168,9 +168,20 @@
       <strong>Individual-Pin Soldering Rule:</strong> <strong>YES — solder every single pin separately to its own gold ring!</strong> Never let solder touch the neighboring pin (that creates a short circuit). Insert the green 2-pin screw block on the TOP printed side of INA219; insert headers from the back/bottom so pins stick out neatly. Hold hot iron tip on gold pad + pin for ~2 sec → touch solder wire on the opposite side → shiny tiny volcano cone = perfect!
       <a href="/soldering-guide.svg" target="_blank" rel="noopener" style="margin-left:6px;font-weight:700">Open full-size Soldering SVG →</a>
     </div>
-    <a href="/soldering-guide.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
-      <img src="/soldering-guide.svg" alt="Soldering Guide — Pin Lengths, Front vs Back &amp; Which Side to Solder" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
-    </a>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px">
+      <figure style="margin:0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+        <a href="/images/soldering-photo.jpg" target="_blank" rel="noopener">
+          <img src="/images/soldering-photo.jpg" alt="Real-world 3D close-up showing INA219 and BH1750 header pins inserted from bottom and soldered individually on top" style="width:100%;height:auto;display:block;background:#fff">
+        </a>
+        <figcaption style="padding:7px 10px;font-size:.78rem;color:#334155"><strong>Real-World Look (Easy View):</strong> Long pins go <em>underneath</em>; solder the 6 / 5 short tips individually on <em>top</em> into neat silver cones (click to zoom).</figcaption>
+      </figure>
+      <figure style="margin:0;background:#0b1220;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+        <a href="/soldering-guide.svg" target="_blank" rel="noopener">
+          <img src="/soldering-guide.svg" alt="Soldering Guide — Pin Lengths, Front vs Back &amp; Which Side to Solder" style="width:100%;height:auto;display:block">
+        </a>
+        <figcaption style="padding:7px 10px;font-size:.78rem;color:#e2e8f0"><strong>Cross-Section Diagram:</strong> Exact pin lengths, front vs back side, and bare ref cell solder pads (click to zoom).</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- STEP 3 -->
@@ -278,7 +289,13 @@
         <tr><td><strong>Ref Cell <code>−</code></strong></td><td><strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Same common ground.</td></tr>
       </tbody>
     </table>
-    <a href="/step-5-6-solar.svg" target="_blank" rel="noopener" style="display:block;margin-top:12px">
+    <figure style="margin:12px 0 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+      <a href="/images/solar-parts-photo.jpg" target="_blank" rel="noopener">
+        <img src="/images/solar-parts-photo.jpg" alt="Real-world solar panel, INA219, 10 ohm cement resistor, 3x10k taped series resistors, 0-25V sensor, and bare ref solar cell" style="width:100%;height:auto;display:block;background:#fff">
+      </a>
+      <figcaption style="padding:8px 12px;font-size:.8rem;color:#334155"><strong>Real-World Parts Reference (Click to zoom):</strong> Recognize your exact parts! Remember: tie <strong>every black wire / return leg</strong> (Panel <code>−</code>, right leg of white <code>10Ω 10W</code> resistor, <code>0–25V</code> <code>GND</code>, Ref Cell <code>−</code> / <code>VIN−</code>) to the breadboard's <strong>Common <code>GND</code></strong> rail, and tap the left leg of the taped <code>3× 10kΩ</code> chain onto <strong>Panel <code>+</code></strong>.</figcaption>
+    </figure>
+    <a href="/step-5-6-solar.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
       <img src="/step-5-6-solar.svg" alt="Steps 5 &amp; 6 — Main 12V 10W Panel, MEGA 10E 10W, 0–25V Sensor &amp; Ref Cell Wiring" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
     </a>
     <ul class="clist" id="s6"></ul>
@@ -310,7 +327,13 @@
         <tr><td><strong><code>10 kΩ</code> Pull-Down Resistor</strong></td><td>1 leg in <strong><code>SERVO</code></strong> strip → 1 leg in <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-pur">PULL-DOWN</span></td></tr>
       </tbody>
     </table>
-    <a href="/step-7-servo.svg" target="_blank" rel="noopener" style="display:block;margin-top:12px">
+    <figure style="margin:12px 0 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+      <a href="/images/servo-mount-photo.jpg" target="_blank" rel="noopener">
+        <img src="/images/servo-mount-photo.jpg" alt="Real-world 5V DC jack, 12-way choc-block, 1000uF cap, MG996R servo, and balanced solar panel gimbal mount with 25T horn and KP08 bearing on granite base" style="width:100%;height:auto;display:block;background:#fff">
+      </a>
+      <figcaption style="padding:8px 12px;font-size:.8rem;color:#334155"><strong>Left:</strong> Real-world 5V DC jack → white 12-way choc-block → blue <code>1000µF</code> cap (white stripe to <code>−GND</code>!) → MG996R power. <em>(Remember: connect Orange signal to <code>D18</code> + <code>10kΩ</code> pull-down, and tie choc-block <code>−GND</code> to breadboard BLACK rail!)</em> &nbsp;|&nbsp; <strong>Right:</strong> Balanced center-pivot seesaw mount for 1.2–1.5 kg panel (MG996R + 25T horn on left, KP08 8 mm bearing + M8 bolt on right, granite tile base).</figcaption>
+    </figure>
+    <a href="/step-7-servo.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
       <img src="/step-7-servo.svg" alt="Step 7 — External 5V 2A Servo Power, Choc-Block Strip, 1000µF Cap &amp; MG996R Wiring" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
     </a>
     <ul class="clist" id="s7"></ul>
@@ -368,15 +391,18 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
       <li><span><strong>4. Extra-gentle ramp on 5V 2A:</strong> If the servo dips/resets at start, increase <code>SLEW_MS</code> from <code>30</code> to <code>40</code> in <code>solar_step_esp32.ino</code>.</span></li>
     </ul>
 
-    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">In-Stock Online Replacements (Since Probots Mount Is Out of Stock)</h3>
+    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">Verified Online Links (Probots Bengaluru Pick-Up First + Backups)</h3>
     <table>
-      <thead><tr><th>Part Needed</th><th>Robu.in Link</th><th>ElectronicsComp Link</th></tr></thead>
+      <thead><tr><th>Part Needed</th><th>Probots (Bengaluru Pick-Up)</th><th>Robu / ElectronicsComp Backup</th></tr></thead>
       <tbody>
-        <tr><td><strong>MG995/MG996 Mount Brackets (U+L)</strong></td><td><a href="https://robu.in/product/servo-mount-brackets-for-mg995-mg996-servo-motor/" target="_blank" rel="noopener">Robu Servo Brackets</a></td><td>Buy locally at NSK (SP Road) or Robu</td></tr>
-        <tr><td><strong>25T Aluminum Round Horn</strong></td><td><a href="https://robu.in/product/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996/" target="_blank" rel="noopener">Robu 25T Horn</a></td><td><a href="https://www.electronicscomp.com/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996" target="_blank" rel="noopener">ElectronicsComp 25T Horn</a></td></tr>
-        <tr><td><strong>KP08 8 mm Pillow Block Bearing</strong></td><td><a href="https://robu.in/product/kp08-8mm-bore-inner-ball-mounted-pillow-block-insert-bearing/" target="_blank" rel="noopener">Robu KP08</a></td><td><a href="https://www.electronicscomp.com/8mm-bore-inner-ball-mounted-pillow-block-insert-bearing-kp08" target="_blank" rel="noopener">ElectronicsComp KP08</a> · <a href="https://www.electronicscomp.com/radial-ball-bearing-608zz-for-3d-printer-robot" target="_blank" rel="noopener">608ZZ</a></td></tr>
+        <tr><td><strong>25T Aluminum Round Horn</strong></td><td><a href="https://probots.co.in/25t-circular-metal-servo-horn-mg996r-mg995.html" target="_blank" rel="noopener">Probots 25T Horn (~₹39)</a></td><td><a href="https://robu.in/product/aluminum-servo-hornarm-25t-round-type-disc-mg995-mg996/" target="_blank" rel="noopener">Robu</a> · <a href="https://www.electronicscomp.com/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996" target="_blank" rel="noopener">ElectronicsComp</a></td></tr>
+        <tr><td><strong>MG995/MG996 Mount Brackets (L / U)</strong></td><td><a href="https://probots.co.in/l-shaped-interconnect-servo-bracket.html" target="_blank" rel="noopener">Probots L</a> · <a href="https://probots.co.in/short-u-shape-aluminium-servo-bracket.html" target="_blank" rel="noopener">Short-U (₹119)</a> · <a href="https://probots.co.in/wide-u-shape-aluminium-servo-bracket-mount-black.html" target="_blank" rel="noopener">Wide-U</a></td><td><a href="https://robu.in/product/servo-mount-brackets-for-mg995-mg996-servo-motor/" target="_blank" rel="noopener">Robu U+L</a> · NSK (SP Road)</td></tr>
+        <tr><td><strong>KP08 8 mm Bearing / 608ZZ Ball Bearing</strong></td><td><a href="https://probots.co.in/kp08-8mm-pillow-block-insert-bearing-zinc-alloy.html" target="_blank" rel="noopener">Probots KP08 (₹99)</a> · <a href="https://probots.co.in/radial-ball-bearing-608zz-for-rep-rap-3d-printer-robot.html" target="_blank" rel="noopener">Probots 608ZZ (₹59)</a></td><td><a href="https://robu.in/product/8mm-bore-inner-ball-mounted-pillow-block-insert-bearing-kp08/" target="_blank" rel="noopener">Robu KP08</a> · <a href="https://www.electronicscomp.com/radial-ball-bearing-608zz-for-3d-printer-robot" target="_blank" rel="noopener">EC 608ZZ</a></td></tr>
+        <tr><td><strong>M3×8mm Bolts &amp; Nuts</strong></td><td><a href="https://probots.co.in/m3x8mm-bolts-and-nuts.html" target="_blank" rel="noopener">Probots M3×8mm (₹3/set)</a></td><td>Local hardware shop (also buy M8 bolt + 2 nuts)</td></tr>
+        <tr><td><strong>MG996R 180° (ONLY if yours is 360°)</strong></td><td><a href="https://probots.co.in/mg996r-13kg-metal-gear-servo-180.html" target="_blank" rel="noopener">Probots MG996R 180°</a></td><td>SP Road (Vishal / Chetan)</td></tr>
       </tbody>
     </table>
+    <p style="font-size:.78rem;color:#64748b;margin:6px 0 0">Tip: Confirm live stock/pick-up availability directly on each Probots product page before visiting Nagarbhavi (all URLs above were corrected from earlier broken slugs).</p>
   </section>
 </div>
 
