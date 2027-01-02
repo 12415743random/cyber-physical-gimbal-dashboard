@@ -122,6 +122,7 @@
   </footer>
 </div>
 
+<script src="/ui.js"></script>
 <script>
 const TASKS = {
   "chk-pre": [
@@ -214,8 +215,6 @@ MECH.forEach(([name, qty, links, note], i) => {
   mtbody.appendChild(tr);
 });
 updateProgress();
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.06 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
