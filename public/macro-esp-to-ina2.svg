@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" font-family="'IBM Plex Mono', system-ui, monospace">
+  <rect width="1400" height="500" fill="#faf6ed"/>
+  <rect x="20" y="18" width="1360" height="52" fill="#16253b"/>
+  <text x="42" y="51" fill="#faf6ed" font-size="20" font-weight="600" letter-spacing="0.6">EXACT ZOOM — HOW ESP32 CONNECTS TO INA219 #2 (DIRECT F–F, NO BREADBOARD!)</text>
+
+  <!-- ESP32 exact real pinout (top row facing right!) -->
+  <g transform="translate(46, 108)">
+    <rect width="300" height="330" fill="#1d232a" stroke="#16253b" stroke-width="2.5"/>
+    <rect x="-12" y="112" width="18" height="106" fill="#94a3b8"/>
+    <text x="148" y="34" text-anchor="middle" fill="#faf6ed" font-size="16" font-weight="700">YOUR ESP32 30-PIN</text>
+    <text x="148" y="54" text-anchor="middle" fill="#ebd999" font-size="11">Right/Top header edge (USB-C left)</text>
+
+    <!-- Actual pin list matching real board -->
+    <g font-size="12" font-weight="600">
+      <text x="262" y="88" text-anchor="end" fill="#64748b">D14 · D27</text>
+      <circle cx="282" cy="84" r="7" fill="#475569"/>
+
+      <!-- D26 highlight -->
+      <rect x="140" y="106" width="150" height="38" fill="#c89a45"/>
+      <text x="262" y="130" text-anchor="end" fill="#16253b" font-size="15" font-weight="800">D26 (SCL1)</text>
+      <circle cx="282" cy="125" r="9" fill="#fef08a" stroke="#16253b" stroke-width="2"/>
+
+      <!-- D25 highlight -->
+      <rect x="140" y="160" width="150" height="38" fill="#355872"/>
+      <text x="262" y="184" text-anchor="end" fill="#faf6ed" font-size="15" font-weight="800">D25 (SDA1)</text>
+      <circle cx="282" cy="179" r="9" fill="#7dd3fc" stroke="#16253b" stroke-width="2"/>
+
+      <text x="262" y="228" text-anchor="end" fill="#64748b">D33 · D32 · D35</text>
+      <circle cx="282" cy="224" r="7" fill="#475569"/>
+
+      <rect x="140" y="250" width="150" height="34" fill="#3f523a"/>
+      <text x="262" y="272" text-anchor="end" fill="#faf6ed" font-size="12.5" font-weight="700">D34 → Step 5</text>
+      <circle cx="282" cy="267" r="7" fill="#86efac"/>
+    </g>
+    <text x="148" y="312" text-anchor="middle" fill="#cbd5e1" font-size="11">Plug FEMALE ends onto D26 &amp; D25</text>
+  </g>
+
+  <!-- Clean 2 direct F-F jumpers -->
+  <path d="M 336 233 C 510 233, 560 264, 760 264" fill="none" stroke="#c89a45" stroke-width="9"/>
+  <rect x="466" y="196" width="212" height="32" fill="#f3e8ce" stroke="#16253b" stroke-width="1.5"/>
+  <text x="572" y="217" text-anchor="middle" fill="#16253b" font-size="12.5" font-weight="700">F–F YELLOW → SCL</text>
+
+  <path d="M 336 287 C 510 287, 560 302, 760 302" fill="none" stroke="#355872" stroke-width="9"/>
+  <rect x="466" y="316" width="212" height="32" fill="#e2eaf0" stroke="#16253b" stroke-width="1.5"/>
+  <text x="572" y="337" text-anchor="middle" fill="#16253b" font-size="12.5" font-weight="700">F–F BLUE → SDA</text>
+
+  <!-- Breadboard rails tag for VCC/GND -->
+  <g transform="translate(466, 108)">
+    <rect width="212" height="60" fill="#f3ede0" stroke="#16253b" stroke-width="1.5"/>
+    <text x="106" y="24" text-anchor="middle" fill="#c55347" font-size="11.5" font-weight="700">VCC → RED +3.3V RAIL</text>
+    <text x="106" y="46" text-anchor="middle" fill="#16253b" font-size="11.5" font-weight="700">GND → BLACK −GND RAIL</text>
+  </g>
+  <path d="M 678 128 L 722 128 L 722 192 L 760 192" fill="none" stroke="#c55347" stroke-width="5"/>
+  <path d="M 678 148 L 708 148 L 708 228 L 760 228" fill="none" stroke="#16253b" stroke-width="5"/>
+
+  <!-- INA219 #2 exact 6-pin header -->
+  <g transform="translate(760, 108)">
+    <rect width="380" height="330" fill="#1e3a5f" stroke="#16253b" stroke-width="2.5"/>
+    <text x="190" y="32" text-anchor="middle" fill="#faf6ed" font-size="17" font-weight="700">INA219 #2 (#2 REF)</text>
+    <text x="190" y="52" text-anchor="middle" fill="#ebd999" font-size="11">6-pin header (top→bottom)</text>
+
+    <!-- Header pins -->
+    <g font-size="13.5" font-weight="700">
+      <rect x="0" y="68" width="148" height="32" fill="#c55347"/><text x="74" y="89" text-anchor="middle" fill="#fff">VCC (3.3V)</text>
+      <rect x="0" y="104" width="148" height="32" fill="#1d232a"/><text x="74" y="125" text-anchor="middle" fill="#fff">GND</text>
+      <rect x="0" y="140" width="148" height="32" fill="#c89a45"/><text x="74" y="161" text-anchor="middle" fill="#16253b">SCL ← D26</text>
+      <rect x="0" y="178" width="148" height="32" fill="#355872"/><text x="74" y="199" text-anchor="middle" fill="#fff">SDA ← D25</text>
+
+      <!-- Unused VIN- / VIN+ header pins -->
+      <rect x="0" y="218" width="148" height="32" fill="#475569"/><text x="74" y="239" text-anchor="middle" fill="#cbd5e1">VIN− (EMPTY)</text>
+      <rect x="0" y="254" width="148" height="32" fill="#475569"/><text x="74" y="275" text-anchor="middle" fill="#cbd5e1">VIN+ (EMPTY)</text>
+      <line x1="10" y1="224" x2="138" y2="280" stroke="#f87171" stroke-width="3"/>
+    </g>
+
+    <!-- Green screw block on right -->
+    <rect x="282" y="108" width="76" height="146" fill="#3f523a" stroke="#bbf7d0" stroke-width="2"/>
+    <text x="320" y="152" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">VIN+</text>
+    <text x="320" y="170" text-anchor="middle" fill="#ebd999" font-size="10">Ref +</text>
+    <text x="320" y="212" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">VIN−</text>
+    <text x="320" y="230" text-anchor="middle" fill="#cbd5e1" font-size="10">→ GND</text>
+  </g>
+
+  <!-- Quick summary box right -->
+  <g transform="translate(1172, 108)">
+    <rect width="188" height="330" fill="#f3ede0" stroke="#16253b" stroke-width="2"/>
+    <text x="94" y="34" text-anchor="middle" fill="#16253b" font-size="13" font-weight="700">SAME FOR #1</text>
+    <line x1="18" y1="48" x2="170" y2="48" stroke="#16253b"/>
+    <text x="18" y="80" fill="#16253b" font-size="11.5" font-weight="700">INA219 #1:</text>
+    <text x="18" y="100" fill="#4d514d" font-size="11">• VCC → RED 3.3V</text>
+    <text x="18" y="120" fill="#4d514d" font-size="11">• GND → BLK GND</text>
+    <text x="18" y="140" fill="#355872" font-size="11" font-weight="700">• SDA → SDA0 strip</text>
+    <text x="18" y="160" fill="#8c631a" font-size="11" font-weight="700">• SCL → SCL0 strip</text>
+    <text x="18" y="182" fill="#4d514d" font-size="10.5">(ESP32 D21 &amp; D22</text>
+    <text x="18" y="198" fill="#4d514d" font-size="10.5">also in SDA0/SCL0!)</text>
+    <line x1="18" y1="220" x2="170" y2="220" stroke="#16253b"/>
+    <text x="18" y="250" fill="#8c2d23" font-size="11.5" font-weight="700">BOTH STAY 0x40!</text>
+    <text x="18" y="270" fill="#4d514d" font-size="10.5">Separate I²C buses</text>
+    <text x="18" y="286" fill="#4d514d" font-size="10.5">= ZERO address</text>
+    <text x="18" y="302" fill="#4d514d" font-size="10.5">soldering needed.</text>
+  </g>
+
+  <text x="46" y="476" fill="#8c2d23" font-size="12.5" font-weight="700">Note: NEVER wire sensor VCC to 5V / VIN. Both INA219s and BH1750 run strictly on 3.3V!</text>
+</svg>
