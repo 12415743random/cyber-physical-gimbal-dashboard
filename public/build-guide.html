@@ -123,11 +123,16 @@
     <span style="font-size:.82rem;color:#64748b">Saved on your device</span>
   </div>
 
-  <div class="banner bad">
-    <strong>3 Golden Safety Rules (Read Once!):</strong>
-    1. Keep the <strong>5V 2A servo adapter UNPLUGGED</strong> until Step 7.
-    2. Power <strong>both INA219s and BH1750 from 3.3V — NEVER 5V</strong>.
-    3. Keep the <strong>ESP32 FLAT on the table</strong> (your board is too wide for the breadboard — use <code>M–F</code> jumpers directly on its pins!).
+  <div class="banner ok">
+    <strong>100% Electrically Complete!</strong> You have every electrical part, soldering iron, solder wire, screwdriver set, electrical tape, <strong>choc-block (= your white 12-way screw terminal strip!)</strong>, and female DC barrel jack to build &amp; test right now.
+  </div>
+
+  <div class="banner warn">
+    <strong>Visual Build Steps (NEW — Easy 4-Panel Diagram):</strong> Shows individual-pin soldering (no bridges!), ESP32 <strong>flat off the breadboard</strong> with exact photo-verified breadboard count (<strong>64 cols × 10 rows + 10×5 rail holes = 840 holes, split after block 5</strong>), solar divider, and <strong>1.2–1.5 kg balanced seesaw mount</strong>!
+    <a href="/build-steps-visual.svg" target="_blank" rel="noopener" style="margin-left:6px">Open full-size SVG →</a>
+    <a href="/build-steps-visual.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
+      <img src="/build-steps-visual.svg" alt="Solar-Step 4-Panel Visual Build Steps" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
+    </a>
   </div>
 
   <div class="banner warn">
@@ -160,7 +165,7 @@
     </div>
     <ul class="clist" id="s2"></ul>
     <div class="tip-box">
-      <strong>Soldering Tip:</strong> Hold the hot iron tip on the gold pad + pin together for ~2 seconds, touch the solder wire to the <em>opposite</em> side of the pin (not the iron tip), pull wire away, then lift iron. A good joint looks like a shiny tiny cone — <strong>no blobs touching the next pin!</strong>
+      <strong>Individual-Pin Soldering Rule:</strong> <strong>YES — solder every single pin separately to its own gold ring!</strong> Never let solder touch the neighboring pin (that creates a short circuit). Insert the green 2-pin screw block on the TOP printed side of INA219; insert headers from the back/bottom so pins stick out neatly. Hold hot iron tip on gold pad + pin for ~2 sec → touch solder wire on the opposite side → shiny tiny volcano cone = perfect!
     </div>
   </section>
 
@@ -318,6 +323,45 @@
         <tr><td><code># V check</code> off by &gt;3%</td><td>Update <code>V_CAL</code> in <code>solar_step_esp32.ino</code> to the printed <code>suggested V_CAL</code> and re-flash.</td></tr>
         <tr><td>Servo jitters or ESP32 reboots</td><td>Check common <code>GND</code> wire from 12-way strip <code>−</code> to breadboard BLACK rail, and verify <code>1000 µF</code> cap is across <code>+5V</code>/<code>−GND</code>.</td></tr>
         <tr><td>Servo spins forever past 180°</td><td>It's a 360° continuous servo — unplug and swap for an MG996R <strong>180° positional</strong> servo.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- STEP 9: ASAP SERVO TEST + 1.5KG MOUNT + IN-STOCK REPLACEMENTS -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">9</div>
+      <div>
+        <h2>ASAP Servo 180° Test Sketch + 1.2–1.5 kg Mount Guide &amp; In-Stock Links</h2>
+        <div class="meta">Check your servo TODAY so you don't get stuck at the last moment!</div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:0">
+      <strong>Test #1 (Power OFF — 10 sec):</strong> Gently turn the servo gear with your fingers. Hits a hard stop after ~180° = <strong>GOOD (180° positional)</strong>. Spins endlessly past 360° = <strong>360° continuous (REPLACE!)</strong>.
+    </div>
+    <p style="font-size:.86rem;margin:10px 0 6px"><strong>Test #2 (30-sec ESP32 Sketch — wire ONLY D18→Orange, 5V 2A→Red/Brown, common GND):</strong></p>
+    <pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:0.8rem;line-height:1.45;margin:0"><code>#include &lt;ESP32Servo.h&gt;
+Servo s;
+void setup() { s.setPeriodHertz(50); s.attach(18, 500, 2400); }
+void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
+// 180° positional: snaps to 0° and STOPS, then 90° and STOPS = GOOD!
+// 360° continuous: keeps spinning nonstop at 0° = WRONG (replace)!</code></pre>
+
+    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">Handling a 1.2–1.5 kg Solar Panel Safely</h3>
+    <ul class="clist">
+      <li><span><strong>1. Balanced Centre Pivot (Seesaw!):</strong> Put the axle straight through the panel's exact center of gravity so it stays level at <code>0°</code>, <code>45°</code>, and <code>90°</code> with servo power OFF. Then MG996R only fights friction, not 1.5 kg! <em>(Tape small stones/coins as counterweight if one edge leans.)</em></span></li>
+      <li><span><strong>2. Dual-Sided Support (NEVER cantilever!):</strong> MG996R + <strong>25T metal horn</strong> on the LEFT side, <strong>KP08/608ZZ 8 mm bearing + M8 bolt</strong> on the RIGHT side carrying the weight.</span></li>
+      <li><span><strong>3. Heavier Base (≥ 2.5–3 kg):</strong> Use a thick granite/marble tile offcut or 2 wrapped bricks + MDF sheet, plus a <strong>90° mechanical hard stop</strong> behind the frame.</span></li>
+      <li><span><strong>4. Extra-gentle ramp on 5V 2A:</strong> If the servo dips/resets at start, increase <code>SLEW_MS</code> from <code>30</code> to <code>40</code> in <code>solar_step_esp32.ino</code>.</span></li>
+    </ul>
+
+    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">In-Stock Online Replacements (Since Probots Mount Is Out of Stock)</h3>
+    <table>
+      <thead><tr><th>Part Needed</th><th>Robu.in Link</th><th>ElectronicsComp Link</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MG995/MG996 Mount Brackets (U+L)</strong></td><td><a href="https://robu.in/product/servo-mount-brackets-for-mg995-mg996-servo-motor/" target="_blank" rel="noopener">Robu Servo Brackets</a></td><td>Buy locally at NSK (SP Road) or Robu</td></tr>
+        <tr><td><strong>25T Aluminum Round Horn</strong></td><td><a href="https://robu.in/product/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996/" target="_blank" rel="noopener">Robu 25T Horn</a></td><td><a href="https://www.electronicscomp.com/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996" target="_blank" rel="noopener">ElectronicsComp 25T Horn</a></td></tr>
+        <tr><td><strong>KP08 8 mm Pillow Block Bearing</strong></td><td><a href="https://robu.in/product/kp08-8mm-bore-inner-ball-mounted-pillow-block-insert-bearing/" target="_blank" rel="noopener">Robu KP08</a></td><td><a href="https://www.electronicscomp.com/8mm-bore-inner-ball-mounted-pillow-block-insert-bearing-kp08" target="_blank" rel="noopener">ElectronicsComp KP08</a> · <a href="https://www.electronicscomp.com/radial-ball-bearing-608zz-for-3d-printer-robot" target="_blank" rel="noopener">608ZZ</a></td></tr>
       </tbody>
     </table>
   </section>

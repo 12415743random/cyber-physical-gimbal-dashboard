@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1180" width="1800" height="1180" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="1800" height="1180" fill="#0b1220"/>
+
+  <!-- Header -->
+  <rect x="36" y="24" width="1728" height="78" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="64" y="60" fill="#f8fafc" font-size="29" font-weight="800">Solar-Step (12V 10W) — Visual Build Steps (No Guessing!)</text>
+  <text x="64" y="86" fill="#94a3b8" font-size="14.5">1. Solder individually · 2. ESP32 FLAT off breadboard (verified 64×10 + 10×5 rails = 840 holes) · 3. Sensors &amp; divider · 4. 1.5 kg balanced seesaw mount</text>
+
+  <!-- ==================== PANEL 1: SOLDERING QA ==================== -->
+  <g transform="translate(36, 122)">
+    <rect width="848" height="466" rx="16" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <text x="26" y="34" fill="#fbbf24" font-size="19" font-weight="800">STEP 1 — SOLDER EACH PIN SEPARATELY (NO BRIDGES!)</text>
+    <text x="26" y="56" fill="#cbd5e1" font-size="13.5">INA219 ×2 (6-pin header + green 2-pin screw block) · BH1750 (5-pin header) · Bare ref cell (+/− wires)</text>
+
+    <!-- GOOD soldering box -->
+    <g transform="translate(26, 76)">
+      <rect width="388" height="224" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+      <text x="20" y="30" fill="#4ade80" font-size="16" font-weight="800">✓ GOOD — Individual Shiny Cones</text>
+      <!-- PCB -->
+      <rect x="34" y="130" width="320" height="26" rx="4" fill="#1d4ed8"/>
+      <!-- 4 separate pads + cone joints -->
+      <g>
+        <rect x="76" y="56" width="12" height="108" fill="#cbd5e1"/>
+        <ellipse cx="82" cy="130" rx="18" ry="6" fill="#facc15"/>
+        <polygon points="68,130 96,130 85,102 79,102" fill="#e2e8f0" stroke="#94a3b8"/>
+
+        <rect x="148" y="56" width="12" height="108" fill="#cbd5e1"/>
+        <ellipse cx="154" cy="130" rx="18" ry="6" fill="#facc15"/>
+        <polygon points="140,130 168,130 157,102 151,102" fill="#e2e8f0" stroke="#94a3b8"/>
+
+        <rect x="220" y="56" width="12" height="108" fill="#cbd5e1"/>
+        <ellipse cx="226" cy="130" rx="18" ry="6" fill="#facc15"/>
+        <polygon points="212,130 240,130 229,102 223,102" fill="#e2e8f0" stroke="#94a3b8"/>
+
+        <rect x="292" y="56" width="12" height="108" fill="#cbd5e1"/>
+        <ellipse cx="298" cy="130" rx="18" ry="6" fill="#facc15"/>
+        <polygon points="284,130 312,130 301,102 295,102" fill="#e2e8f0" stroke="#94a3b8"/>
+      </g>
+      <text x="194" y="186" text-anchor="middle" fill="#bbf7d0" font-size="13" font-weight="700">Each gold ring has its OWN tiny silver cone.</text>
+      <text x="194" y="206" text-anchor="middle" fill="#86efac" font-size="12">Clear empty gap visible between every pin!</text>
+    </g>
+
+    <!-- BAD soldering box -->
+    <g transform="translate(434, 76)">
+      <rect width="388" height="224" rx="12" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+      <text x="20" y="30" fill="#fca5a5" font-size="16" font-weight="800">✗ BAD — Solder Bridge (SHORT!)</text>
+      <rect x="34" y="130" width="320" height="26" rx="4" fill="#1d4ed8"/>
+      <rect x="76" y="56" width="12" height="108" fill="#cbd5e1"/>
+      <rect x="148" y="56" width="12" height="108" fill="#cbd5e1"/>
+      <rect x="220" y="56" width="12" height="108" fill="#cbd5e1"/>
+      <rect x="292" y="56" width="12" height="108" fill="#cbd5e1"/>
+      <!-- Blob bridging pin 1 & 2! -->
+      <path d="M 62 132 Q 118 82 174 132 Z" fill="#cbd5e1" stroke="#ef4444" stroke-width="3"/>
+      <text x="118" y="92" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="900">SHORT!</text>
+      <!-- Cold ball on pin 3 -->
+      <circle cx="226" cy="116" r="14" fill="#94a3b8" stroke="#ef4444" stroke-width="2"/>
+      <!-- Empty pin 4 -->
+      <ellipse cx="298" cy="130" rx="16" ry="5" fill="#facc15"/>
+      <text x="194" y="186" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="700">Solder touching 2 pins = sensor won't work!</text>
+      <text x="194" y="206" text-anchor="middle" fill="#fca5a5" font-size="12">Fix: re-heat blob &amp; wipe iron tip clean on wet cloth.</text>
+    </g>
+
+    <!-- Where to solder note -->
+    <rect x="26" y="318" width="796" height="126" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="44" y="346" fill="#f8fafc" font-size="14.5" font-weight="800">Which Side Gets the Pins?</text>
+    <text x="44" y="372" fill="#e2e8f0" font-size="13.5">• <tspan font-weight="800" fill="#38bdf8">INA219 ×2:</tspan> Put <tspan font-weight="800">green 2-pin screw block</tspan> on the TOP printed side (screw openings facing OUT). Put <tspan font-weight="800">6-pin header</tspan> on bottom/back side so pins point down cleanly — solder on the opposite side.</text>
+    <text x="44" y="396" fill="#e2e8f0" font-size="13.5">• <tspan font-weight="800" fill="#38bdf8">BH1750:</tspan> Push <tspan font-weight="800">5-pin header</tspan> through from the back so the white light-sensor IC faces UP toward the sky.</text>
+    <text x="44" y="420" fill="#e2e8f0" font-size="13.5">• <tspan font-weight="800" fill="#4ade80">Bare Ref Cell:</tspan> Solder 2 short wires to its back <tspan font-weight="800">+</tspan> and <tspan font-weight="800">−</tspan> silver pads, then wrap a strip of black tape for strain relief!</text>
+  </g>
+
+  <!-- ==================== PANEL 2: ESP32 OFF BREADBOARD + VERIFIED 840-PT MAP ==================== -->
+  <g transform="translate(916, 122)">
+    <rect width="848" height="466" rx="16" fill="#111827" stroke="#0d9488" stroke-width="2"/>
+    <text x="26" y="34" fill="#2dd4bf" font-size="19" font-weight="800">STEP 2 — ESP32 FLAT OFF BREADBOARD + 4 SPLIT STRIPS</text>
+    <text x="26" y="56" fill="#cbd5e1" font-size="13.5">Your real breadboard (photo-counted): 64 cols × 10 rows + 10×5 rail holes = 840 exact holes (split after block 5!)</text>
+
+    <!-- ESP32 flat on table -->
+    <g transform="translate(26, 82)">
+      <rect width="234" height="316" rx="10" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+      <rect x="78" y="-10" width="78" height="18" rx="4" fill="#94a3b8"/>
+      <text x="117" y="28" text-anchor="middle" fill="#f4f4f5" font-size="14" font-weight="800">ESP32 30-PIN</text>
+      <text x="117" y="45" text-anchor="middle" fill="#a1a1aa" font-size="11">Sits FLAT on table</text>
+      <text x="117" y="60" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="700">Use M–F jumpers!</text>
+
+      <!-- Left pins -->
+      <g font-size="11.5" font-family="monospace" font-weight="800">
+        <rect x="10" y="84" width="96" height="24" rx="5" fill="#ea580c"/><text x="58" y="100" text-anchor="middle" fill="#fff">3V3 → RED</text>
+        <rect x="10" y="122" width="96" height="24" rx="5" fill="#334155"/><text x="58" y="138" text-anchor="middle" fill="#fff">GND → BLK</text>
+        <rect x="10" y="160" width="96" height="24" rx="5" fill="#9333ea"/><text x="58" y="176" text-anchor="middle" fill="#fff">D18 → SERVO</text>
+        <rect x="10" y="198" width="96" height="24" rx="5" fill="#0284c7"/><text x="58" y="214" text-anchor="middle" fill="#fff">D21 → SDA0</text>
+        <rect x="10" y="236" width="96" height="24" rx="5" fill="#eab308"/><text x="58" y="252" text-anchor="middle" fill="#0f172a">D22 → SCL0</text>
+      </g>
+      <!-- Right pins -->
+      <g font-size="11.5" font-family="monospace" font-weight="800">
+        <rect x="122" y="122" width="102" height="24" rx="5" fill="#0284c7"/><text x="173" y="138" text-anchor="middle" fill="#fff">D25 → #2 SDA</text>
+        <rect x="122" y="160" width="102" height="24" rx="5" fill="#eab308"/><text x="173" y="176" text-anchor="middle" fill="#0f172a">D26 → #2 SCL</text>
+        <rect x="122" y="198" width="102" height="24" rx="5" fill="#16a34a"/><text x="173" y="214" text-anchor="middle" fill="#fff">D34 → V_ADC</text>
+      </g>
+      <text x="117" y="294" text-anchor="middle" fill="#94a3b8" font-size="10.5">All other pins EMPTY</text>
+    </g>
+
+    <!-- Simplified crystal-clear Breadboard (Left Half = Active, Right Half = Ignored) -->
+    <g transform="translate(292, 82)">
+      <rect width="530" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <text x="16" y="22" fill="#0f172a" font-size="12.5" font-weight="800">BREADBOARD (Left 5 blocks = ACTIVE · Right 5 = EMPTY)</text>
+
+      <!-- Top rails -->
+      <line x1="20" y1="42" x2="292" y2="42" stroke="#ea580c" stroke-width="6" stroke-linecap="round"/>
+      <text x="20" y="36" fill="#c2410c" font-size="10" font-weight="900">OUTER RAIL — RED TAPE (+3.3V · 25 holes)</text>
+      <line x1="20" y1="68" x2="292" y2="68" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+      <text x="20" y="83" fill="#0f172a" font-size="10" font-weight="900">INNER RAIL — BLACK TAPE (−GND · 25 holes)</text>
+
+      <!-- Split box -->
+      <rect x="304" y="32" width="60" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="334" y="60" text-anchor="middle" fill="#b45309" font-size="11" font-weight="900">SPLIT</text>
+
+      <!-- Empty right rail -->
+      <line x1="376" y1="42" x2="508" y2="42" stroke="#cbd5e1" stroke-width="5" stroke-dasharray="6 4"/>
+      <line x1="376" y1="68" x2="508" y2="68" stroke="#cbd5e1" stroke-width="5" stroke-dasharray="6 4"/>
+      <text x="442" y="84" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">Leave empty</text>
+
+      <!-- 0.1uF #1 directly on rails -->
+      <circle cx="268" cy="55" r="11" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+      <text x="268" y="59" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="900">104</text>
+      <text x="242" y="59" text-anchor="end" fill="#78350f" font-size="9.5" font-weight="800">Cap #1</text>
+
+      <!-- Main body: 4 labeled 5-hole vertical strips! -->
+      <rect x="20" y="102" width="488" height="178" rx="8" fill="#e2e8f0"/>
+      <rect x="20" y="184" width="488" height="14" fill="#cbd5e1"/>
+      <text x="498" y="195" text-anchor="end" fill="#475569" font-size="9" font-weight="800">CENTER TRENCH</text>
+
+      <!-- 4 labeled strips -->
+      <g>
+        <rect x="36" y="114" width="54" height="60" rx="6" fill="#0284c7" fill-opacity="0.2" stroke="#0284c7" stroke-width="2"/>
+        <text x="63" y="132" text-anchor="middle" fill="#075985" font-size="11" font-weight="900">SDA0</text>
+        <text x="63" y="147" text-anchor="middle" fill="#0f172a" font-size="8.5">ESP D21</text>
+        <text x="63" y="159" text-anchor="middle" fill="#0f172a" font-size="8.5">#1 + BH</text>
+
+        <rect x="106" y="114" width="54" height="60" rx="6" fill="#eab308" fill-opacity="0.28" stroke="#ca8a04" stroke-width="2"/>
+        <text x="133" y="132" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="900">SCL0</text>
+        <text x="133" y="147" text-anchor="middle" fill="#0f172a" font-size="8.5">ESP D22</text>
+        <text x="133" y="159" text-anchor="middle" fill="#0f172a" font-size="8.5">#1 + BH</text>
+
+        <rect x="176" y="114" width="66" height="60" rx="6" fill="#16a34a" fill-opacity="0.2" stroke="#16a34a" stroke-width="2"/>
+        <text x="209" y="132" text-anchor="middle" fill="#166534" font-size="11" font-weight="900">V_ADC</text>
+        <text x="209" y="147" text-anchor="middle" fill="#0f172a" font-size="8.5">ESP D34</text>
+        <text x="209" y="159" text-anchor="middle" fill="#0f172a" font-size="8.5">S + Cap #2</text>
+
+        <rect x="258" y="114" width="66" height="60" rx="6" fill="#9333ea" fill-opacity="0.2" stroke="#9333ea" stroke-width="2"/>
+        <text x="291" y="132" text-anchor="middle" fill="#6b21a8" font-size="11" font-weight="900">SERVO</text>
+        <text x="291" y="147" text-anchor="middle" fill="#0f172a" font-size="8.5">ESP D18</text>
+        <text x="291" y="159" text-anchor="middle" fill="#0f172a" font-size="8.5">Org + 10kΩ</text>
+
+        <!-- Passives callout below trench -->
+        <rect x="36" y="210" width="288" height="58" rx="6" fill="#0f172a"/>
+        <text x="48" y="232" fill="#facc15" font-size="11" font-weight="800">2 small parts plugged into those strips:</text>
+        <text x="48" y="249" fill="#e2e8f0" font-size="10.5">• Cap #2 (104): V_ADC strip ↔ BLACK GND rail</text>
+        <text x="48" y="263" fill="#e2e8f0" font-size="10.5">• 10kΩ pull-down: SERVO strip ↔ BLACK GND rail</text>
+
+        <rect x="348" y="114" width="146" height="154" rx="8" fill="#cbd5e1" opacity="0.55"/>
+        <text x="421" y="186" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">RIGHT HALF</text>
+        <text x="421" y="206" text-anchor="middle" fill="#475569" font-size="11">Leave EMPTY!</text>
+      </g>
+      <text x="20" y="302" fill="#0f766e" font-size="11" font-weight="800">No letters needed — just 4 tape-labeled strips on the LEFT half!</text>
+    </g>
+
+    <text x="26" y="440" fill="#94a3b8" font-size="12.5">Plug ALL 3 sensor VCC wires into the RED (+3.3V) rail &amp; ALL GND wires (sensors, BH1750 ADDR, panels −, strip −) into the BLACK (−GND) rail.</text>
+  </g>
+
+  <!-- ==================== PANEL 3: SOLAR PANELS & SENSORS ==================== -->
+  <g transform="translate(36, 612)">
+    <rect width="848" height="444" rx="16" fill="#111827" stroke="#16a34a" stroke-width="2"/>
+    <text x="26" y="34" fill="#4ade80" font-size="19" font-weight="800">STEP 3 — SOLAR PANELS, LOAD RESISTOR &amp; 0–25V DIVIDER</text>
+    <text x="26" y="56" fill="#cbd5e1" font-size="13.5">Main panel uses MEGA 10E 10W (hot!) · Ref cell has NO resistor (direct Isc)</text>
+
+    <!-- Main Panel flow -->
+    <g transform="translate(26, 76)">
+      <rect width="796" height="148" rx="12" fill="#0f172a" stroke="#334155"/>
+      <rect x="16" y="22" width="144" height="104" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+      <text x="88" y="68" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">12V 10W</text>
+      <text x="88" y="88" text-anchor="middle" fill="#dbeafe" font-size="11">Main Panel</text>
+      <text x="88" y="106" text-anchor="middle" fill="#bae6fd" font-size="10">1.2–1.5 kg</text>
+
+      <!-- Arrows to INA219 #1 -->
+      <line x1="160" y1="54" x2="220" y2="54" stroke="#22c55e" stroke-width="4"/>
+      <text x="190" y="46" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="800">+</text>
+      <rect x="220" y="24" width="174" height="62" rx="8" fill="#15803d"/>
+      <text x="307" y="51" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">INA219 #1 (MAIN)</text>
+      <text x="307" y="71" text-anchor="middle" fill="#dcfce7" font-size="11.5">VIN+  →  VIN−</text>
+
+      <line x1="394" y1="54" x2="452" y2="54" stroke="#f97316" stroke-width="4"/>
+      <rect x="452" y="28" width="170" height="52" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="537" y="59" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">MEGA 10E 10W</text>
+      <text x="537" y="100" text-anchor="middle" fill="#fdba74" font-size="11.5" font-weight="800">🔥 HOT — keep off plastic!</text>
+
+      <line x1="622" y1="54" x2="682" y2="54" stroke="#64748b" stroke-width="4"/>
+      <rect x="682" y="34" width="96" height="40" rx="8" fill="#334155"/>
+      <text x="730" y="59" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">BLK GND</text>
+
+      <!-- Panel negative -->
+      <path d="M 160 108 L 730 108 L 730 74" fill="none" stroke="#64748b" stroke-width="3.5"/>
+      <text x="300" y="128" fill="#cbd5e1" font-size="11.5" font-weight="700">Panel − (Black) → Common GND (BLACK rail) · If reading is 0 mA in sun, swap VIN+ / VIN−!</text>
+    </g>
+
+    <!-- 0-25V Divider -->
+    <g transform="translate(26, 238)">
+      <rect width="796" height="92" rx="10" fill="#0f172a" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="16" y="25" fill="#4ade80" font-size="14" font-weight="800">0–25V Voltage Sensor (Adds 3× 10kΩ taped in series → V_CAL = 9.0)</text>
+      <text x="16" y="50" fill="#f8fafc" font-size="13" font-weight="700">Blue Screw:  Panel + → [10kΩ]─[10kΩ]─[10kΩ] (tape joints!) → VCC  ·  GND → BLACK rail</text>
+      <text x="16" y="75" fill="#f8fafc" font-size="13" font-weight="700">3-Pin Side:  <tspan fill="#4ade80">S → V_ADC strip (ESP32 D34 + 0.1µF #2)</tspan>  ·  − → BLACK rail  ·  <tspan fill="#fca5a5">+ = EMPTY!</tspan></text>
+    </g>
+
+    <!-- Ref cell -->
+    <g transform="translate(26, 344)">
+      <rect width="796" height="78" rx="10" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="18" y="28" fill="#fff" font-size="15" font-weight="800">Clean Ref Cell (Square bare cell — NO load resistor!)</text>
+      <text x="18" y="55" fill="#bae6fd" font-size="13.5" font-weight="700">Ref Cell + → INA219 #2 (#2 REF) top screw VIN+   ·   VIN− → BLACK GND   ·   Ref Cell − → BLACK GND</text>
+    </g>
+  </g>
+
+  <!-- ==================== PANEL 4: 1.5 KG BALANCED SEESAW MOUNT + 5V 2A SERVO ==================== -->
+  <g transform="translate(916, 612)">
+    <rect width="848" height="444" rx="16" fill="#111827" stroke="#ef4444" stroke-width="2"/>
+    <text x="26" y="34" fill="#f87171" font-size="19" font-weight="800">STEP 4 — 1.2–1.5 KG BALANCED SEESAW MOUNT + 5V 2A SERVO</text>
+    <text x="26" y="56" fill="#cbd5e1" font-size="13.5">NEVER hang 1.5 kg off one side! Balance at exact center of gravity so the servo only fights friction.</text>
+
+    <!-- Seesaw Side/Front Drawing -->
+    <g transform="translate(26, 76)">
+      <rect width="796" height="202" rx="12" fill="#0f172a" stroke="#334155"/>
+      <!-- Heavy Base -->
+      <rect x="110" y="156" width="576" height="32" rx="5" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+      <text x="398" y="177" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="800">HEAVY BASE (≥ 2.5 – 3 kg: granite offcut / 2 wrapped bricks + MDF)</text>
+
+      <!-- Left upright (Servo) -->
+      <rect x="172" y="72" width="28" height="84" fill="#64748b"/>
+      <rect x="148" y="64" width="60" height="46" rx="5" fill="#dc2626" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="178" y="92" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">MG996R</text>
+      <text x="90" y="84" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">25T Metal</text>
+      <text x="90" y="99" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">Horn!</text>
+
+      <!-- Right upright (KP08 bearing) -->
+      <rect x="596" y="72" width="28" height="84" fill="#64748b"/>
+      <circle cx="610" cy="86" r="18" fill="#0ea5e9" stroke="#bae6fd" stroke-width="2.5"/>
+      <circle cx="610" cy="86" r="7" fill="#0f172a"/>
+      <text x="708" y="84" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">KP08 / 608ZZ</text>
+      <text x="708" y="99" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">+ M8 Bolt</text>
+
+      <!-- Axle right through center of panel -->
+      <line x1="208" y1="86" x2="610" y2="86" stroke="#e2e8f0" stroke-width="6"/>
+      <!-- Solar panel centered on axle -->
+      <rect x="260" y="68" width="276" height="36" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2.5"/>
+      <text x="398" y="91" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="900">12V 10W + REF CELL (BALANCED!)</text>
+      <!-- Center balance arrow -->
+      <text x="398" y="42" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="800">⚖ Balance Test: must stay flat at 0°, 45°, 90° with servo OFF!</text>
+      <text x="398" y="58" text-anchor="middle" fill="#94a3b8" font-size="11">(Tape small coin/stone counterweight to the lighter edge if it leans.)</text>
+      <!-- 90 deg stop -->
+      <rect x="498" y="128" width="34" height="28" rx="3" fill="#f59e0b"/>
+      <text x="515" y="122" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">90° Stop</text>
+    </g>
+
+    <!-- 5V 2A Choc-block Servo Wiring -->
+    <g transform="translate(26, 294)">
+      <rect width="796" height="128" rx="10" fill="#0f172a" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="18" y="25" fill="#f87171" font-size="14.5" font-weight="800">5V 2A Servo Power (White 12-Way Choc-Block Strip — CONNECT LAST!)</text>
+      <text x="18" y="50" fill="#f8fafc" font-size="13" font-weight="700">5V 2A → Female DC Jack → Strip <tspan fill="#fca5a5">+5V</tspan> &amp; <tspan fill="#cbd5e1">−GND</tspan>   ·   1000µF cap: <tspan fill="#fca5a5">long leg → +5V</tspan>, <tspan fill="#e2e8f0">white stripe → −GND</tspan></text>
+      <text x="18" y="76" fill="#f8fafc" font-size="13" font-weight="700">MG996R:  <tspan fill="#fca5a5">Red → +5V</tspan>  ·  <tspan fill="#cbd5e1">Brown → −GND</tspan>  ·  <tspan fill="#d8b4fe">Orange → SERVO strip (D18 + 10kΩ to GND)</tspan></text>
+      <text x="18" y="106" fill="#fbbf24" font-size="13" font-weight="800">★ MUST tie 12-way strip −GND → breadboard BLACK −GND rail (Common Ground!)</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <rect x="36" y="1078" width="1728" height="72" rx="14" fill="#0f172a" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="64" y="1110" fill="#2dd4bf" font-size="16" font-weight="800">FAST SERVO CHECK (DO THIS TODAY BEFORE MOUNTING!):</text>
+  <text x="64" y="1134" fill="#e2e8f0" font-size="14">1) Power OFF: twist horn gently → hard stop at ~180° = GOOD · spins forever = 360° (REPLACE!).   2) USB test sketch on /build-guide.html → stops at 0° then 90° = GOOD!</text>
+</svg>
