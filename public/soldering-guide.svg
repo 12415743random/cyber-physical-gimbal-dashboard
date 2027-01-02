@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1240" width="1800" height="1240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="1800" height="1240" fill="#0b1220"/>
+
+  <!-- Header -->
+  <rect x="36" y="24" width="1728" height="82" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="64" y="62" fill="#f8fafc" font-size="30" font-weight="800">Soldering Guide — Pin Lengths, Front vs. Back &amp; Which Side to Solder</text>
+  <text x="64" y="89" fill="#94a3b8" font-size="15">Cross-section view so you can't mix up short pins vs long pins or front vs back · Zero guesswork!</text>
+
+  <!-- ==================== TOP BAR: HEADER PIN ANATOMY ==================== -->
+  <g transform="translate(36, 126)">
+    <rect width="1728" height="214" rx="16" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+    <text x="28" y="34" fill="#38bdf8" font-size="19" font-weight="800">RULE #1 — EVERY BLACK HEADER STRIP: SHORT SIDE vs. LONG SIDE</text>
+
+    <!-- Giant zoomed pin strip cross-section -->
+    <g transform="translate(80, 62)">
+      <!-- Short pin (top) -->
+      <rect x="86" y="0" width="16" height="44" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="148" y="0" width="16" height="44" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="210" y="0" width="16" height="44" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+      <!-- Black plastic bar -->
+      <rect x="64" y="44" width="184" height="32" rx="4" fill="#18181b" stroke="#64748b" stroke-width="2"/>
+      <text x="156" y="65" text-anchor="middle" fill="#f4f4f5" font-size="12" font-weight="800">BLACK PLASTIC BAR</text>
+      <!-- Long pin (bottom) -->
+      <rect x="86" y="76" width="16" height="62" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="148" y="76" width="16" height="62" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="210" y="76" width="16" height="62" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+
+      <!-- Dimension braces -->
+      <line x1="258" y1="2" x2="278" y2="2" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="258" y1="42" x2="278" y2="42" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="268" y1="2" x2="268" y2="42" stroke="#f59e0b" stroke-width="2"/>
+      <text x="292" y="20" fill="#fbbf24" font-size="15" font-weight="900">SHORT PINS (~3 mm)</text>
+      <text x="292" y="38" fill="#fde68a" font-size="13">→ Push THROUGH the PCB holes &amp; SOLDER the tips!</text>
+
+      <line x1="258" y1="78" x2="278" y2="78" stroke="#22c55e" stroke-width="2"/>
+      <line x1="258" y1="136" x2="278" y2="136" stroke="#22c55e" stroke-width="2"/>
+      <line x1="268" y1="78" x2="268" y2="136" stroke="#22c55e" stroke-width="2"/>
+      <text x="292" y="102" fill="#4ade80" font-size="15" font-weight="900">LONG PINS (~6 mm)</text>
+      <text x="292" y="121" fill="#bbf7d0" font-size="13">→ Stays sticking OUT — jumper wires plug here!</text>
+    </g>
+
+    <!-- Right side summary: Individual cones vs bridge -->
+    <g transform="translate(880, 52)">
+      <rect width="816" height="142" rx="12" fill="#0f172a" stroke="#334155"/>
+      <text x="22" y="30" fill="#f8fafc" font-size="15" font-weight="800">HOW EACH PIN MUST BE SOLDERED:</text>
+      <!-- Good -->
+      <rect x="22" y="44" width="372" height="82" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="38" y="68" fill="#4ade80" font-size="14" font-weight="800">✓ Solder EACH pin SEPARATELY</text>
+      <rect x="44" y="96" width="140" height="10" rx="2" fill="#1d4ed8"/>
+      <g>
+        <rect x="64" y="78" width="6" height="28" fill="#e2e8f0"/><polygon points="56,96 78,96 70,82 64,82" fill="#cbd5e1"/>
+        <rect x="110" y="78" width="6" height="28" fill="#e2e8f0"/><polygon points="102,96 124,96 116,82 110,82" fill="#cbd5e1"/>
+        <rect x="156" y="78" width="6" height="28" fill="#e2e8f0"/><polygon points="148,96 170,96 162,82 156,82" fill="#cbd5e1"/>
+      </g>
+      <text x="200" y="98" fill="#bbf7d0" font-size="12.5" font-weight="700">Shiny tiny cone</text>
+      <text x="200" y="114" fill="#86efac" font-size="11.5">Clear gap between pins!</text>
+
+      <!-- Bad -->
+      <rect x="412" y="44" width="382" height="82" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="1.5"/>
+      <text x="428" y="68" fill="#fca5a5" font-size="14" font-weight="800">✗ NEVER bridge 2 pins together!</text>
+      <rect x="434" y="96" width="140" height="10" rx="2" fill="#1d4ed8"/>
+      <rect x="462" y="78" width="6" height="28" fill="#e2e8f0"/>
+      <rect x="508" y="78" width="6" height="28" fill="#e2e8f0"/>
+      <path d="M 454 96 Q 488 68 522 96 Z" fill="#cbd5e1" stroke="#ef4444" stroke-width="2.5"/>
+      <text x="588" y="96" fill="#fecaca" font-size="12.5" font-weight="700">Short circuit!</text>
+      <text x="588" y="113" fill="#fca5a5" font-size="11.5">Sensor won't respond.</text>
+    </g>
+  </g>
+
+  <!-- ==================== CARD 1: INA219 (×2) CROSS-SECTION ==================== -->
+  <g transform="translate(36, 362)">
+    <rect width="848" height="538" rx="16" fill="#111827" stroke="#f59e0b" stroke-width="2"/>
+    <text x="28" y="34" fill="#fbbf24" font-size="20" font-weight="800">1. INA219 CURRENT SENSOR (×2) — EXACT SIDE VIEW</text>
+    <text x="28" y="56" fill="#cbd5e1" font-size="13.5">Parts: 1× green 2-pin screw block + 1× 6-pin straight header (repeat identically for #1 MAIN and #2 REF!)</text>
+
+    <!-- Cross-section diagram -->
+    <g transform="translate(46, 86)">
+      <!-- Labels for FRONT / BACK -->
+      <rect x="0" y="0" width="210" height="30" rx="6" fill="#1e3a8a"/>
+      <text x="105" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">FRONT (R100 side) ▲</text>
+      <rect x="0" y="256" width="230" height="30" rx="6" fill="#334155"/>
+      <text x="115" y="276" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800">BACK (0–26V / 3.2A text) ▼</text>
+
+      <!-- Green 2-pin screw block ON FRONT (LEFT) -->
+      <rect x="110" y="66" width="112" height="72" rx="6" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+      <text x="166" y="96" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">GREEN</text>
+      <text x="166" y="114" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="700">SCREW BLOCK</text>
+      <text x="166" y="130" text-anchor="middle" fill="#bbf7d0" font-size="10">(holes face OUT)</text>
+      <!-- 2 thick legs going down to BACK -->
+      <rect x="140" y="138" width="10" height="44" fill="#cbd5e1"/>
+      <rect x="182" y="138" width="10" height="44" fill="#cbd5e1"/>
+
+      <!-- Main PCB slab -->
+      <rect x="64" y="138" width="632" height="22" rx="3" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="372" y="153" text-anchor="middle" fill="#dbeafe" font-size="12" font-weight="800">INA219 BLUE PCB</text>
+
+      <!-- R100 shunt chip on FRONT middle -->
+      <rect x="304" y="112" width="116" height="26" rx="4" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="362" y="130" text-anchor="middle" fill="#fde047" font-size="13" font-weight="900">R100</text>
+      <text x="362" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">Shunt Resistor</text>
+
+      <!-- Solder cones for Green block ON BACK -->
+      <polygon points="131,160 159,160 148,184 142,184" fill="#e2e8f0" stroke="#f59e0b" stroke-width="2"/>
+      <polygon points="173,160 201,160 190,184 184,184" fill="#e2e8f0" stroke="#f59e0b" stroke-width="2"/>
+      <text x="166" y="210" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="900">🔥 SOLDER 2 LEGS HERE</text>
+      <text x="166" y="226" text-anchor="middle" fill="#fde68a" font-size="11">(on the BACK side!)</text>
+
+      <!-- 6-pin header: SHORT pins UP through PCB, black bar + LONG pins sticking DOWN out the BACK! -->
+      <g>
+        <!-- Short tips + solder cones on FRONT (RIGHT) -->
+        <rect x="492" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="484,138 508,138 499,118 493,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="524" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="516,138 540,138 531,118 525,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="556" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="548,138 572,138 563,118 557,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="588" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="580,138 604,138 595,118 589,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="620" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="612,138 636,138 627,118 621,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="652" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="644,138 668,138 659,118 653,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="576" y="88" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="900">🔥 SOLDER 6 SHORT TIPS HERE</text>
+        <text x="576" y="104" text-anchor="middle" fill="#fde68a" font-size="11">(on the FRONT side — separate cones!)</text>
+
+        <!-- Black plastic bar underneath PCB -->
+        <rect x="478" y="160" width="196" height="20" rx="3" fill="#18181b" stroke="#64748b" stroke-width="1.5"/>
+        <!-- LONG pins sticking out the BACK -->
+        <rect x="492" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="524" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="556" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="588" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="620" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="652" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <text x="576" y="252" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="900">LONG PINS (stick out BACK)</text>
+        <text x="576" y="268" text-anchor="middle" fill="#bbf7d0" font-size="11">Plug M–F / F–F jumper wires here!</text>
+      </g>
+    </g>
+
+    <!-- Bottom summary box -->
+    <rect x="28" y="396" width="792" height="118" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="46" y="424" fill="#4ade80" font-size="14" font-weight="800">Why this orientation is best:</text>
+    <text x="46" y="448" fill="#e2e8f0" font-size="13.5">• When the board sits <tspan font-weight="800">FRONT-UP</tspan>, you can easily tighten the <tspan font-weight="800" fill="#86efac">green solar screw terminals</tspan> &amp; read <tspan font-weight="800" fill="#fde047">R100</tspan>.</text>
+    <text x="46" y="472" fill="#e2e8f0" font-size="13.5">• All 6 jumper wires plug neatly into the <tspan font-weight="800">BACK</tspan> out of the way! <tspan fill="#94a3b8">(Pin order L→R: VCC · GND · SCL · SDA · VIN− · VIN+)</tspan></text>
+    <text x="46" y="496" fill="#fde68a" font-size="13" font-weight="700">• Do NOT solder the A0 / A1 address pads — leave them empty (both stay 0x40 on separate I²C buses)!</text>
+  </g>
+
+  <!-- ==================== CARD 2: BH1750 CROSS-SECTION ==================== -->
+  <g transform="translate(916, 362)">
+    <rect width="848" height="538" rx="16" fill="#111827" stroke="#0284c7" stroke-width="2"/>
+    <text x="28" y="34" fill="#38bdf8" font-size="20" font-weight="800">2. BH1750 LIGHT SENSOR (GY-302) — EXACT SIDE VIEW</text>
+    <text x="28" y="56" fill="#cbd5e1" font-size="13.5">Parts: 1× 5-pin straight header · Keep the FRONT light sensor completely uncovered &amp; facing UP at the sky!</text>
+
+    <!-- Cross-section diagram -->
+    <g transform="translate(46, 86)">
+      <rect x="0" y="0" width="230" height="30" rx="6" fill="#0369a1"/>
+      <text x="115" y="20" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">FRONT (Light IC faces SKY) ▲</text>
+      <rect x="0" y="256" width="210" height="30" rx="6" fill="#334155"/>
+      <text x="105" y="276" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="800">BACK (GY-302 text) ▼</text>
+
+      <!-- Main PCB slab -->
+      <rect x="64" y="138" width="632" height="22" rx="3" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
+      <text x="286" y="153" text-anchor="middle" fill="#dbeafe" font-size="12" font-weight="800">BH1750 BLUE PCB</text>
+
+      <!-- Light sensor IC on FRONT left -->
+      <rect x="190" y="116" width="84" height="22" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="208" y="112" width="48" height="8" rx="2" fill="#e0f2fe"/>
+      <text x="232" y="96" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="900">☀ LIGHT SENSOR IC</text>
+      <text x="232" y="109" text-anchor="middle" fill="#bae6fd" font-size="10.5">(Keep facing UP — NO wires above it!)</text>
+
+      <!-- Sunlight arrows -->
+      <line x1="205" y1="54" x2="215" y2="80" stroke="#facc15" stroke-width="3"/>
+      <line x1="232" y1="50" x2="232" y2="80" stroke="#facc15" stroke-width="3"/>
+      <line x1="259" y1="54" x2="249" y2="80" stroke="#facc15" stroke-width="3"/>
+
+      <!-- 5-pin header: SHORT pins UP through PCB, black bar + LONG pins sticking DOWN out the BACK! -->
+      <g>
+        <rect x="492" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="484,138 508,138 499,118 493,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="528" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="520,138 544,138 535,118 529,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="564" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="556,138 580,138 571,118 565,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="600" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="592,138 616,138 607,118 601,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <rect x="636" y="116" width="8" height="22" fill="#e2e8f0"/><polygon points="628,138 652,138 643,118 637,118" fill="#e2e8f0" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="568" y="88" text-anchor="middle" fill="#fbbf24" font-size="12.5" font-weight="900">🔥 SOLDER 5 SHORT TIPS HERE</text>
+        <text x="568" y="104" text-anchor="middle" fill="#fde68a" font-size="11">(on the FRONT side — separate cones!)</text>
+
+        <rect x="478" y="160" width="180" height="20" rx="3" fill="#18181b" stroke="#64748b" stroke-width="1.5"/>
+        <rect x="492" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="528" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="564" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="600" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <rect x="636" y="180" width="8" height="52" fill="#e2e8f0"/>
+        <text x="568" y="252" text-anchor="middle" fill="#4ade80" font-size="12.5" font-weight="900">LONG PINS (stick out BACK)</text>
+        <text x="568" y="268" text-anchor="middle" fill="#bbf7d0" font-size="11">Plug 5 jumper wires underneath!</text>
+      </g>
+    </g>
+
+    <rect x="28" y="396" width="792" height="118" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="46" y="424" fill="#38bdf8" font-size="14" font-weight="800">Why the long pins go on the BACK of BH1750:</text>
+    <text x="46" y="448" fill="#e2e8f0" font-size="13.5">• When mounted on a short mast, the <tspan font-weight="800">light sensor faces straight UP</tspan> and all 5 wires hang cleanly <tspan font-weight="800">below it</tspan> —</text>
+    <text x="46" y="472" fill="#e2e8f0" font-size="13.5">  zero shadows across the sensor window! <tspan fill="#94a3b8">(Pin order: VCC · GND · SCL · SDA · ADDR)</tspan></text>
+    <text x="46" y="496" fill="#7dd3fc" font-size="13" font-weight="700">• Solder tip: rest the PCB flat on the table while soldering one corner pin first to keep it straight!</text>
+  </g>
+
+  <!-- ==================== BOTTOM ROW: REF CELL + DO NOT SOLDER ==================== -->
+  <g transform="translate(36, 922)">
+    <rect width="848" height="292" rx="16" fill="#111827" stroke="#22c55e" stroke-width="2"/>
+    <text x="28" y="34" fill="#4ade80" font-size="19" font-weight="800">3. BARE REFERENCE SOLAR CELL (SOLDER 2 WIRES ON THE BACK!)</text>
+
+    <!-- Front -->
+    <g transform="translate(28, 60)">
+      <rect width="196" height="196" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
+      <text x="98" y="88" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">FRONT</text>
+      <text x="98" y="110" text-anchor="middle" fill="#dbeafe" font-size="12.5">Dark blue solar face</text>
+      <rect x="28" y="128" width="140" height="28" rx="6" fill="#7f1d1d"/>
+      <text x="98" y="147" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="800">DO NOT SOLDER</text>
+    </g>
+
+    <!-- Back -->
+    <g transform="translate(254, 60)">
+      <rect width="236" height="196" rx="10" fill="#475569" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="118" y="28" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">BACK (Plain Side)</text>
+      <!-- Two silver solder pads -->
+      <rect x="34" y="62" width="60" height="26" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="64" y="80" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="900">+</text>
+      <rect x="142" y="62" width="60" height="26" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+      <text x="172" y="80" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900">−</text>
+      <!-- Two wires soldered -->
+      <line x1="64" y1="88" x2="64" y2="176" stroke="#ef4444" stroke-width="5"/>
+      <line x1="172" y1="88" x2="172" y2="176" stroke="#0f172a" stroke-width="5"/>
+      <!-- Black tape strain relief -->
+      <rect x="24" y="122" width="188" height="28" rx="3" fill="#0f172a" opacity="0.88" stroke="#64748b"/>
+      <text x="118" y="141" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">ELECTRICAL TAPE (strain relief)</text>
+      <text x="118" y="190" text-anchor="middle" fill="#bbf7d0" font-size="11.5" font-weight="700">🔥 Quick 2-sec solder touch!</text>
+    </g>
+
+    <!-- Instructions -->
+    <g transform="translate(514, 60)">
+      <rect width="306" height="196" rx="10" fill="#0f172a" stroke="#334155"/>
+      <text x="18" y="30" fill="#4ade80" font-size="14" font-weight="800">Steps (2 min):</text>
+      <text x="18" y="58" fill="#e2e8f0" font-size="13">1. Tin each silver pad with a tiny</text>
+      <text x="18" y="76" fill="#e2e8f0" font-size="13">   dab of solder (quick touch!).</text>
+      <text x="18" y="106" fill="#e2e8f0" font-size="13">2. Solder 1 red wire to <tspan font-weight="800" fill="#fca5a5">+</tspan> &amp;</text>
+      <text x="18" y="124" fill="#e2e8f0" font-size="13">   1 black wire to <tspan font-weight="800">−</tspan>.</text>
+      <text x="18" y="154" fill="#e2e8f0" font-size="13">3. Stick black tape over wires</text>
+      <text x="18" y="172" fill="#e2e8f0" font-size="13">   so tugging won't peel pads.</text>
+    </g>
+  </g>
+
+  <!-- DO NOT SOLDER box -->
+  <g transform="translate(916, 922)">
+    <rect width="848" height="292" rx="16" fill="#111827" stroke="#22c55e" stroke-width="2"/>
+    <text x="28" y="34" fill="#4ade80" font-size="19" font-weight="800">4. ALREADY PRE-SOLDERED — DO NOT TOUCH WITH IRON!</text>
+
+    <g transform="translate(28, 60)">
+      <rect width="382" height="148" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+      <text x="22" y="36" fill="#4ade80" font-size="17" font-weight="900">✓ ESP32 30-Pin (Type-C)</text>
+      <text x="22" y="64" fill="#dcfce7" font-size="13.5">All 30 header pins are ALREADY soldered</text>
+      <text x="22" y="84" fill="#dcfce7" font-size="13.5">underneath! Keep flat on the table and</text>
+      <text x="22" y="104" fill="#dcfce7" font-size="13.5">slide M–F / F–F jumpers onto the pins.</text>
+      <text x="22" y="130" fill="#86efac" font-size="12" font-weight="800">NO soldering required!</text>
+    </g>
+
+    <g transform="translate(436, 60)">
+      <rect width="384" height="148" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+      <text x="22" y="36" fill="#4ade80" font-size="17" font-weight="900">✓ 0–25V Voltage Sensor</text>
+      <text x="22" y="64" fill="#dcfce7" font-size="13.5">Both the blue 2-pin screw terminal AND</text>
+      <text x="22" y="84" fill="#dcfce7" font-size="13.5">the 3-pin header (S, +, −) are ALREADY</text>
+      <text x="22" y="104" fill="#dcfce7" font-size="13.5">soldered! Leave the '+' pin empty.</text>
+      <text x="22" y="130" fill="#86efac" font-size="12" font-weight="800">NO soldering required!</text>
+    </g>
+
+    <rect x="28" y="224" width="792" height="46" rx="10" fill="#0f172a" stroke="#f59e0b"/>
+    <text x="48" y="252" fill="#fde68a" font-size="14" font-weight="800">★ Remember: rest the hot Soldron iron on a ceramic plate or steel bowl — unplug immediately when done!</text>
+  </g>
+</svg>
