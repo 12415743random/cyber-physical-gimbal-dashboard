@@ -77,7 +77,7 @@
       </figure>
       <figure class="plate">
         <a href="/images/real-esp32.jpg" target="_blank" rel="noopener"><img src="/images/real-esp32.jpg" alt="Your exact 30-pin ESP32 CP2102 photo"></a>
-        <figcaption><span class="fig-no">FIG. 03</span><strong>Your ESP32 (CP2102):</strong> Too wide for 1 breadboard — lay it flat on foam/table &amp; use <code>M–F</code> jumpers.</figcaption>
+        <figcaption><span class="fig-no">FIG. 03</span><strong>Your ESP32 (CP2102):</strong> Physically pushes in, but leaves <strong>1 row on right (<code>D25, D26, D34</code>)</strong> and <strong>0 rows on left (<code>3V3, D18, D21, D22</code>)</strong> — so lay it flat on foam &amp; use <code>M–F</code> jumpers!</figcaption>
       </figure>
     </div>
     <figure class="plate">
@@ -406,7 +406,7 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
       <thead><tr><th>Part Needed</th><th>Probots (Bengaluru Pick-Up)</th><th>Robu / ElectronicsComp Backup</th></tr></thead>
       <tbody>
         <tr><td><strong>25T Aluminum Round Horn</strong></td><td><a href="https://probots.co.in/25t-circular-metal-servo-horn-mg996r-mg995.html" target="_blank" rel="noopener">Probots 25T Horn (~₹39)</a></td><td><a href="https://robu.in/product/aluminum-servo-hornarm-25t-round-type-disc-mg995-mg996/" target="_blank" rel="noopener">Robu</a> · <a href="https://www.electronicscomp.com/aluminum-servo-horn-arm-25t-round-type-disc-mg995-mg996" target="_blank" rel="noopener">ElectronicsComp</a></td></tr>
-        <tr><td><strong>MG995/MG996 Mount Brackets (L / U)</strong></td><td><a href="https://probots.co.in/l-shaped-interconnect-servo-bracket.html" target="_blank" rel="noopener">Probots L</a> · <a href="https://probots.co.in/short-u-shape-aluminium-servo-bracket.html" target="_blank" rel="noopener">Short-U (₹119)</a> · <a href="https://probots.co.in/wide-u-shape-aluminium-servo-bracket-mount-black.html" target="_blank" rel="noopener">Wide-U</a></td><td><a href="https://robu.in/product/servo-mount-brackets-for-mg995-mg996-servo-motor/" target="_blank" rel="noopener">Robu U+L</a> · NSK (SP Road)</td></tr>
+        <tr><td><strong>MG996R Bracket (pick ONLY 1!)</strong></td><td><a href="https://probots.co.in/l-shaped-interconnect-servo-bracket.html" target="_blank" rel="noopener">Probots L</a> <em>(or</em> <a href="https://probots.co.in/short-u-shape-aluminium-servo-bracket.html" target="_blank" rel="noopener">Short-U ₹119</a> <em>— skip Wide-U!)</em></td><td><a href="https://robu.in/product/servo-mount-brackets-for-mg995-mg996-servo-motor/" target="_blank" rel="noopener">Robu U+L</a> · NSK (SP Road)</td></tr>
         <tr><td><strong>KP08 8 mm Bearing / 608ZZ Ball Bearing</strong></td><td><a href="https://probots.co.in/kp08-8mm-pillow-block-insert-bearing-zinc-alloy.html" target="_blank" rel="noopener">Probots KP08 (₹99)</a> · <a href="https://probots.co.in/radial-ball-bearing-608zz-for-rep-rap-3d-printer-robot.html" target="_blank" rel="noopener">Probots 608ZZ (₹59)</a></td><td><a href="https://robu.in/product/8mm-bore-inner-ball-mounted-pillow-block-insert-bearing-kp08/" target="_blank" rel="noopener">Robu KP08</a> · <a href="https://www.electronicscomp.com/radial-ball-bearing-608zz-for-3d-printer-robot" target="_blank" rel="noopener">EC 608ZZ</a></td></tr>
         <tr><td><strong>M3×8mm Bolts &amp; Nuts</strong></td><td><a href="https://probots.co.in/m3x8mm-bolts-and-nuts.html" target="_blank" rel="noopener">Probots M3×8mm (₹3/set)</a></td><td>Local hardware shop (also buy M8 bolt + 2 nuts)</td></tr>
         <tr><td><strong>MG996R 180° (ONLY if yours is 360°)</strong></td><td><a href="https://probots.co.in/mg996r-13kg-metal-gear-servo-180.html" target="_blank" rel="noopener">Probots MG996R 180°</a></td><td>SP Road (Vishal / Chetan)</td></tr>
@@ -432,7 +432,7 @@ const STEPS = {
     "Stick BLACK tape on the TOP INNER rail (= −GND, first 25 holes only)",
     "Stick tiny tape labels on 4 empty 5-hole vertical strips: SDA0, SCL0, V_ADC, SERVO",
     "Stick tape on one INA219 labeled '#1 MAIN' and on the other '#2 REF'",
-    "Place ESP32 flat on table/foam beside the breadboard (NOT plugged into it)"
+    "ESP32 flat on table/foam — pushes into 1 breadboard, but covers ALL left-side holes (3V3, D18, D21, D22) with only 1 row exposed on right!"
   ],
   s2: [
     "Rest hot Soldron iron on a ceramic plate or steel bowl",
