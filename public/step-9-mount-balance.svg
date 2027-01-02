@@ -41,7 +41,7 @@
     <!-- Left upright: MG996R + 25T horn -->
     <rect x="130" y="128" width="76" height="90" fill="#16253b"/>
     <text x="168" y="166" text-anchor="middle" fill="#faf6ed" font-size="11" font-weight="700">MG996R</text>
-    <text x="168" y="182" text-anchor="middle" fill="#ebd999" font-size="10">L/U Brkt</text>
+    <text x="168" y="182" text-anchor="middle" fill="#ebd999" font-size="9.5">1× L or U</text>
     <rect x="206" y="138" width="18" height="34" fill="#c89a45" stroke="#16253b"/>
     <text x="168" y="114" text-anchor="middle" fill="#8c2d23" font-size="11" font-weight="700">25T Horn</text>
 

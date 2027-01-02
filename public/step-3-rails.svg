@@ -44,7 +44,7 @@
     <text x="713" y="138" text-anchor="middle" fill="#4d514d" font-size="11.5">(after block 5)</text>
     <text x="713" y="160" text-anchor="middle" fill="#4d514d" font-size="11">Leave empty!</text>
 
-    <text x="24" y="224" fill="#3f523a" font-size="12" font-weight="700">✓ Ceramic cap (104) has NO polarity — either leg can go in RED or BLACK.</text>
+    <text x="24" y="224" fill="#3f523a" font-size="11.5" font-weight="700">✓ 104 cap has NO polarity — MUST span ACROSS Outer (+) &amp; Inner (−), NOT along the same row!</text>
   </g>
 
   <text x="46" y="392" fill="#8c2d23" font-size="13" font-weight="700">WARNING: Connect sensors ONLY to this 3.3V rail — NEVER to ESP32 VIN / 5V!</text>
