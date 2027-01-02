@@ -4,105 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solar-Step (12V 10W) — Cost Analysis &amp; Cheapest Base Options</title>
-<style>
-  :root {
-    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
-    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
-    --ok-bg: #f0fdf4; --ok-border: #22c55e; --ok-text: #166534;
-    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); margin: 0; padding: 18px; line-height: 1.45;
-  }
-  .wrap { max-width: 1020px; margin: 0 auto; }
-  header {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    justify-content: space-between; margin-bottom: 14px;
-  }
-  h1 { font-size: 1.45rem; margin: 0; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  button, .btn-link {
-    display: inline-block; background: var(--accent); color: #fff; border: 0;
-    border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.85rem;
-    cursor: pointer; text-decoration: none;
-  }
-  button.secondary, .btn-link.secondary {
-    background: #fff; color: var(--text); border: 1px solid var(--border);
-  }
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px; margin-bottom: 16px;
-  }
-  .kpi {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .kpi.best { background: var(--ok-bg); border-color: var(--ok-border); }
-  .kpi .lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
-  .kpi .val { font-size: 1.65rem; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-  .kpi .note { font-size: 0.8rem; color: var(--muted); }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px 18px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
-  }
-  h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--accent); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 600px; }
-  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  tr:last-child td { border-bottom: 0; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr.total td { font-weight: 800; background: #f1f5f9; border-top: 2px solid var(--border); }
-  .toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-  label.opt {
-    display: flex; gap: 10px; align-items: flex-start;
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; font-size: 0.85rem; cursor: pointer;
-  }
-  label.opt input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent); }
-  .tip {
-    background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text);
-    border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.86rem;
-  }
-  .badge {
-    display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
-  }
-  .b-best { background: #dcfce7; color: #166534; }
-  .b-ok { background: #e0f2fe; color: #075985; }
-  .b-pricey { background: #fee2e2; color: #991b1b; }
-  a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  a:hover { text-decoration: underline; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
-  .tabs {
-    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
-    border-radius: 10px; margin-bottom: 14px;
-  }
-  .tabs a {
-    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
-    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none;
-    white-space: nowrap;
-  }
-  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
-  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .actions, .tabs { display: none !important; }
-    .card { border-color: #cbd5e1; box-shadow: none; }
-    table { min-width: 0; }
-  }
-</style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
+<div class="wada-ribbon" aria-hidden="true"></div>
 <div class="wrap">
-  <header>
+  <div class="folio">
+    <div class="folio-left"><span class="hanko" aria-hidden="true">陽</span><span>FIELD MANUAL · VOL. 03 · COST LEDGER</span></div>
+    <span>DSCE CSE-F · GROUP 07 · BENGALURU</span>
+  </div>
+  <header class="masthead">
     <div>
-      <h1>Solar-Step (12V 10W) — Cost Analysis &amp; Cheapest Base</h1>
-      <div class="sub">Probots online prices (verified Dec 2026) vs SP Road offline · Already spent: <strong>₹1,600</strong> (your bill)</div>
+      <h1><em>Solar-Step</em> Cost Ledger &amp; Base Guide</h1>
+      <div class="sub">Probots Bengaluru rates vs SP Road offline · Already spent: <strong>₹1,600</strong> (verified bill, 16 Dec 2026)</div>
     </div>
     <div class="actions">
-      <button onclick="window.print()">Print / Save PDF</button>
+      <button onclick="window.print()">Print / PDF</button>
     </div>
   </header>
 
@@ -120,7 +37,7 @@
       <div class="val">₹1,600</div>
       <div class="note">ESP32, breadboard, 2× INA219, BH1750, V-sensor, MG996R, 30 jumpers</div>
     </div>
-    <div class="kpi">
+    <div class="kpi accent">
       <div class="lbl">Remaining · Probots / Online</div>
       <div class="val" id="kpi-pro">₹2,668</div>
       <div class="note" id="kpi-pro-note">Grand total ₹4,268 · ₹1,067 / student (4-way)</div>
@@ -130,14 +47,14 @@
       <div class="val" id="kpi-sp">₹1,735</div>
       <div class="note" id="kpi-sp-note">Grand total ₹3,335 · ₹834 / student (4-way)</div>
     </div>
-    <div class="kpi">
+    <div class="kpi ochre">
       <div class="lbl">You Save on SP Road</div>
       <div class="val" id="kpi-save">₹933</div>
       <div class="note">Mainly from 12V 10W panel + ref cell + jumpers</div>
     </div>
   </div>
 
-  <div class="tip">
+  <div class="banner tip reveal">
     <strong>Minimum Needed Right Now:</strong> Toggle only the conditional extras below that actually apply to your group. Prices shown for Probots are real listed rates (incl. GST where displayed); items not stocked on Probots (<code>10Ω 10W</code> resistor, sealed <code>5V 3A</code> adapter, 2m wire) use Sharvi / ElectronicsComp / Robu prices. Direct Probots Bengaluru pick-up links:
     <a href="https://probots.co.in/25t-circular-metal-servo-horn-mg996r-mg995.html" target="_blank" rel="noopener">25T Horn (₹39)</a> ·
     <a href="https://probots.co.in/l-shaped-interconnect-servo-bracket.html" target="_blank" rel="noopener">L-Bracket</a> ·
@@ -147,8 +64,8 @@
     <a href="https://probots.co.in/m3x8mm-bolts-and-nuts.html" target="_blank" rel="noopener">M3×8mm (₹3)</a>.
   </div>
 
-  <div class="card">
-    <h2>1. Conditional Add-Ons (Toggle to Recalculate Live)</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">01</span>Conditional Add-Ons</h2>
     <div class="toggles">
       <label class="opt"><input type="checkbox" id="opt-solder-lab" checked><span><strong>SP Road / Lab Soldering</strong> (+₹80) — 3 min for 2× INA219 + BH1750</span></label>
       <label class="opt"><input type="checkbox" id="opt-solder-buy"><span><strong>Buy Soldron 25W + Stand + Solder</strong> (+₹600) — only if doing DIY</span></label>
@@ -159,8 +76,8 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>2. Itemized Remaining Must-Have Cost (Excludes ₹1,600 Already Bought)</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">02</span>Itemized Remaining Must-Have Cost</h2>
     <table>
       <thead>
         <tr>
@@ -189,8 +106,8 @@
     </table>
   </div>
 
-  <div class="card">
-    <h2>3. Cheapest ≥1.5 kg Base Options (for 835 g 12V 10W Panel)</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">03</span>Cheapest ≥1.5 kg Base Options</h2>
     <table>
       <thead>
         <tr>
@@ -233,10 +150,18 @@
         </tr>
       </tbody>
     </table>
-    <p style="font-size:.84rem;color:#475569;margin:10px 0 0">
+    <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0">
       <strong>90° Hard Stop (₹0):</strong> Glue/tape a small wooden block, thick eraser, or spare L-bracket edge right behind the tilted panel frame at 90° so the panel physically cannot overshoot and strip the MG996R gears.
     </p>
   </div>
+
+  <footer class="colophon">
+    <span>Palette after Sanzo Wada · <em>A Dictionary of Color Combinations</em> (1933–34)</span>
+    <span class="swatches" title="Indigo · Moss · Ochre · Terracotta">
+      <i style="background:#182940"></i><i style="background:#42533e"></i><i style="background:#c89a45"></i><i style="background:#c55347"></i>
+      <span style="margin-left:6px">SOLAR-STEP · DSCE</span>
+    </span>
+  </footer>
 </div>
 
 <script>
@@ -305,6 +230,8 @@ document.querySelectorAll(".toggles input").forEach(el => el.addEventListener("c
   recalc();
 }));
 recalc();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.06 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>

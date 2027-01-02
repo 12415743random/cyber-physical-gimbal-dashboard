@@ -4,96 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solar-Step (12V 10W) — Ready-to-Build Checklist</title>
-<style>
-  :root {
-    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
-    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
-    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
-    --ok-bg: #f0fdf4; --ok-border: #22c55e; --ok-text: #166534;
-    --bad-bg: #fef2f2; --bad-border: #ef4444; --bad-text: #991b1b;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); margin: 0; padding: 18px; line-height: 1.45;
-  }
-  .wrap { max-width: 1020px; margin: 0 auto; }
-  header {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    justify-content: space-between; margin-bottom: 14px;
-  }
-  h1 { font-size: 1.45rem; margin: 0; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  button {
-    display: inline-block; background: var(--accent); color: #fff; border: 0;
-    border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
-  }
-  button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .tabs {
-    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
-    border-radius: 10px; margin-bottom: 14px;
-  }
-  .tabs a {
-    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
-    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none; white-space: nowrap;
-  }
-  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
-  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
-  .progress {
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
-  }
-  .bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
-  .banner { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.88rem; }
-  .ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
-  .tip { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 16px 18px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
-  }
-  h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--accent); }
-  h3 { font-size: 0.84rem; margin: 12px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 600px; }
-  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-  tr:last-child td { border-bottom: 0; }
-  tr.done td { opacity: 0.55; text-decoration: line-through; }
-  a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  a:hover { text-decoration: underline; }
-  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-  .check-list { list-style: none; padding: 0; margin: 0; }
-  .check-list li {
-    display: flex; gap: 10px; align-items: flex-start;
-    padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.86rem;
-  }
-  .check-list li:last-child { border-bottom: 0; }
-  .check-list li.done span { opacity: 0.55; text-decoration: line-through; }
-  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }
-  .schematic-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; background: #0f172a; }
-  .pill { display: inline-block; padding: 1px 7px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-  .pill-ok { background: #dcfce7; color: #166534; }
-  .pill-warn { background: #fef3c7; color: #92400e; }
-  .pill-bad { background: #fee2e2; color: #991b1b; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .actions, .progress, .tabs { display: none !important; }
-    .card { border-color: #cbd5e1; box-shadow: none; }
-    table { min-width: 0; }
-  }
-</style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
+<div class="wada-ribbon" aria-hidden="true"></div>
 <div class="wrap">
-  <header>
+  <div class="folio">
+    <div class="folio-left"><span class="hanko" aria-hidden="true">陽</span><span>FIELD MANUAL · VOL. 02 · INVENTORY &amp; CHECKLIST</span></div>
+    <span>DSCE CSE-F · GROUP 07 · BENGALURU</span>
+  </div>
+  <header class="masthead">
     <div>
-      <h1>Solar-Step (12V 10W) — Ready-to-Build Checklist</h1>
-      <div class="sub">Updated 1 Jan 2027 · DSCE CSE-F Group 7 · Electronics 100% ready!</div>
+      <h1><em>Solar-Step</em> Ready-to-Build Checklist</h1>
+      <div class="sub">Updated 1 Jan 2027 · DSCE CSE-F Group 7 · <strong>Electronics 100% verified in hand</strong></div>
     </div>
     <div class="actions">
-      <button onclick="window.print()">Print / Save PDF</button>
+      <button onclick="window.print()">Print / PDF</button>
       <button class="secondary" onclick="resetAll()">Reset Checks</button>
     </div>
   </header>
@@ -109,7 +35,7 @@
   <div class="progress">
     <strong id="count">0 / 0</strong>
     <div class="bar"><span id="fill"></span></div>
-    <span style="font-size:.82rem;color:#64748b">Saved on your device</span>
+    <span class="save-note">Saved on your device</span>
   </div>
 
   <div class="banner ok">
@@ -120,8 +46,8 @@
     <strong>ESP32 Breadboard Fit (Important!):</strong> Your 30-pin ESP32 is wide enough to cover all 5 holes on both sides of the breadboard. Place the <strong>ESP32 flat on the table/foam</strong> and run <code>M–F</code> jumper wires directly from its 9 used pins (<code>3V3</code>, <code>GND</code>×2, <code>D18</code>, <code>D21</code>, <code>D22</code>, <code>D25</code>, <code>D26</code>, <code>D34</code>) into your breadboard's <strong>cols 1–25</strong> (power rail splits after hole 25!).
   </div>
 
-  <div class="card">
-    <h2>1. Step-by-Step Build &amp; Bring-Up Checklist</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">01</span>Step-by-Step Build &amp; Bring-Up Checklist</h2>
     <div class="grid">
       <div>
         <h3>Step A · 2-Min Pre-Checks</h3>
@@ -142,8 +68,8 @@
     </div>
   </div>
 
-  <div class="card">
-    <h2>2. Inventory Verified In Hand (From Your Photos)</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">02</span>Inventory Verified In Hand</h2>
     <table>
       <thead><tr><th>Component</th><th>Status</th><th>Note</th></tr></thead>
       <tbody>
@@ -165,24 +91,35 @@
     </table>
   </div>
 
-  <div class="card">
-    <h2>3. Still Left Later (Mechanical Gimbal Mount Only — Not Blocking Today's Test!)</h2>
+  <div class="card reveal">
+    <h2><span class="sec-idx">03</span>Remaining Mechanical Mount Parts</h2>
     <table>
       <thead><tr><th>✓</th><th>Optional / Mechanical Item</th><th>Qty</th><th>Link / Where</th><th>Why Needed</th></tr></thead>
       <tbody id="mech-rows"></tbody>
     </table>
   </div>
 
-  <div class="card">
-    <h2>4. Reference Breadboard &amp; Wiring Schematic (SVG)</h2>
-    <p style="font-size:.86rem;color:#475569;margin:0 0 10px">
+  <div class="card reveal">
+    <h2><span class="sec-idx">04</span>Reference Breadboard &amp; Wiring Schematic</h2>
+    <p style="font-size:.88rem;color:var(--ink-soft);margin:0 0 8px">
       Same pin map applies when placing the ESP32 flat off the breadboard with <code>M–F</code> jumpers into <strong>cols 1–25</strong>.
       <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">Open full-size 2200×1640 SVG →</a>
     </p>
-    <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">
-      <img class="schematic-img" src="/breadboard-wiring.svg" alt="Solar-Step 12V 10W Breadboard &amp; Wiring Schematic">
-    </a>
+    <figure class="plate dark">
+      <a href="/breadboard-wiring.svg" target="_blank" rel="noopener">
+        <img class="schematic-img" src="/breadboard-wiring.svg" alt="Solar-Step 12V 10W Breadboard &amp; Wiring Schematic">
+      </a>
+      <figcaption><span class="fig-no">FIG. 01</span><strong>Complete 840-pt Breadboard Pin Map</strong> — Left 25 rail holes, split-bus power note, color-coded I²C buses &amp; common GND (click to zoom).</figcaption>
+    </figure>
   </div>
+
+  <footer class="colophon">
+    <span>Palette after Sanzo Wada · <em>A Dictionary of Color Combinations</em> (1933–34)</span>
+    <span class="swatches" title="Indigo · Moss · Ochre · Terracotta">
+      <i style="background:#182940"></i><i style="background:#42533e"></i><i style="background:#c89a45"></i><i style="background:#c55347"></i>
+      <span style="margin-left:6px">SOLAR-STEP · DSCE</span>
+    </span>
+  </footer>
 </div>
 
 <script>
@@ -277,6 +214,8 @@ MECH.forEach(([name, qty, links, note], i) => {
   mtbody.appendChild(tr);
 });
 updateProgress();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.06 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>

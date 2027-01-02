@@ -4,107 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solar-Step (12V 10W) — Step-by-Step Build &amp; Wiring Guide</title>
-<style>
-  :root {
-    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569;
-    --border: #e2e8f0; --accent: #0f766e; --accent-soft: #ccfbf1;
-    --ok-bg: #f0fdf4; --ok-border: #22c55e; --ok-text: #166534;
-    --warn-bg: #fffbeb; --warn-border: #f59e0b; --warn-text: #92400e;
-    --bad-bg: #fef2f2; --bad-border: #ef4444; --bad-text: #991b1b;
-  }
-  * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); margin: 0; padding: 18px; line-height: 1.5;
-  }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  header {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    justify-content: space-between; margin-bottom: 14px;
-  }
-  h1 { font-size: 1.45rem; margin: 0; }
-  .sub { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  button {
-    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
-    padding: 9px 14px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
-  }
-  button.secondary { background: #fff; color: var(--text); border: 1px solid var(--border); }
-  .tabs {
-    display: flex; gap: 6px; flex-wrap: wrap; background: #e2e8f0; padding: 4px;
-    border-radius: 10px; margin-bottom: 14px;
-  }
-  .tabs a {
-    flex: 1 1 auto; text-align: center; padding: 8px 14px; border-radius: 7px;
-    font-size: 0.85rem; font-weight: 700; color: #334155; text-decoration: none; white-space: nowrap;
-  }
-  .tabs a:hover { background: rgba(255,255,255,0.6); text-decoration: none; }
-  .tabs a.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,0.1); }
-  .progress {
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
-  }
-  .bar { flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-  .bar > span { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .2s; }
-  .banner { border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.88rem; }
-  .ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
-  .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
-  .bad { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad-text); }
-  .step {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px 20px; margin-bottom: 16px; break-inside: avoid; overflow-x: auto;
-  }
-  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-  .num {
-    width: 34px; height: 34px; border-radius: 99px; background: var(--accent); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0;
-  }
-  .step h2 { font-size: 1.08rem; margin: 0; }
-  .step .meta { font-size: 0.8rem; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; min-width: 560px; }
-  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; background: #f8fafc; }
-  tr:last-child td { border-bottom: 0; }
-  .clist { list-style: none; padding: 0; margin: 10px 0 0; }
-  .clist li {
-    display: flex; gap: 10px; align-items: flex-start;
-    padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.88rem;
-  }
-  .clist li:last-child { border-bottom: 0; }
-  .clist li.done span { opacity: 0.52; text-decoration: line-through; }
-  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
-  code { background: #f1f5f9; padding: 1px 6px; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
-  .wire {
-    display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
-  }
-  .w-red { background: #fee2e2; color: #991b1b; }
-  .w-org { background: #ffedd5; color: #9a3412; }
-  .w-blk { background: #e2e8f0; color: #0f172a; }
-  .w-blu { background: #e0f2fe; color: #075985; }
-  .w-yel { background: #fef9c3; color: #854d0e; }
-  .w-grn { background: #dcfce7; color: #166534; }
-  .w-pur { background: #f3e8ff; color: #6b21a8; }
-  .tip-box {
-    background: #f1f5f9; border-left: 4px solid var(--accent); padding: 10px 12px;
-    border-radius: 6px; font-size: 0.84rem; margin-top: 10px;
-  }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .actions, .progress, .tabs { display: none !important; }
-    .step { border-color: #cbd5e1; box-shadow: none; }
-    table { min-width: 0; }
-  }
-</style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
+<div class="wada-ribbon" aria-hidden="true"></div>
 <div class="wrap">
-  <header>
+  <div class="folio">
+    <div class="folio-left"><span class="hanko" aria-hidden="true">陽</span><span>FIELD MANUAL · VOL. 01 · BUILD GUIDE</span></div>
+    <span>DSCE CSE-F · GROUP 07 · BENGALURU</span>
+  </div>
+  <header class="masthead">
     <div>
-      <h1>Solar-Step (12V 10W) — Step-by-Step Build Guide</h1>
-      <div class="sub">Beginner wire-by-wire instructions · Exact pin names for your ESP32, INA219 ×2, BH1750, 0–25V sensor &amp; MG996R</div>
+      <h1><em>Solar-Step</em> Field Build Guide</h1>
+      <div class="sub">Beginner wire-by-wire manual · <strong>12V 10W</strong> panel, ESP32 30-pin, INA219 ×2, BH1750, 0–25V sensor &amp; MG996R</div>
     </div>
     <div class="actions">
-      <button onclick="window.print()">Print / Save PDF</button>
+      <button onclick="window.print()">Print / PDF</button>
       <button class="secondary" onclick="resetAll()">Reset Steps</button>
     </div>
   </header>
@@ -120,19 +35,22 @@
   <div class="progress">
     <strong id="count">0 / 0</strong>
     <div class="bar"><span id="fill"></span></div>
-    <span style="font-size:.82rem;color:#64748b">Saved on your device</span>
+    <span class="save-note">Saved on your device</span>
   </div>
 
   <div class="banner ok">
     <strong>100% Electrically Complete!</strong> You have every electrical part, soldering iron, solder wire, screwdriver set, electrical tape, <strong>choc-block (= your white 12-way screw terminal strip!)</strong>, and female DC barrel jack to build &amp; test right now.
   </div>
 
-  <div class="banner warn">
-    <strong>Visual Build Steps (NEW — Easy 4-Panel Diagram):</strong> Shows individual-pin soldering (no bridges!), ESP32 <strong>flat off the breadboard</strong> with exact photo-verified breadboard count (<strong>64 cols × 10 rows + 10×5 rail holes = 840 holes, split after block 5</strong>), solar divider, and <strong>1.2–1.5 kg balanced seesaw mount</strong>!
+  <div class="banner warn reveal">
+    <strong>Overview Diagram:</strong> Shows individual-pin soldering, ESP32 <strong>flat off the breadboard</strong> (photo-verified <strong>64 cols × 10 rows + 10×5 rail holes = 840 holes, split after block 5</strong>), solar divider, and <strong>1.2–1.5 kg balanced seesaw mount</strong>.
     <a href="/build-steps-visual.svg" target="_blank" rel="noopener" style="margin-left:6px">Open full-size SVG →</a>
-    <a href="/build-steps-visual.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
-      <img src="/build-steps-visual.svg" alt="Solar-Step 4-Panel Visual Build Steps" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
-    </a>
+    <figure class="plate dark">
+      <a href="/build-steps-visual.svg" target="_blank" rel="noopener">
+        <img src="/build-steps-visual.svg" alt="Solar-Step 4-Panel Visual Build Steps">
+      </a>
+      <figcaption><span class="fig-no">FIG. 01</span><strong>4-Panel Field Overview</strong> — Soldering, breadboard layout, solar loop &amp; balanced seesaw mount (click to zoom).</figcaption>
+    </figure>
   </div>
 
   <div class="banner warn">
@@ -140,7 +58,7 @@
   </div>
 
   <!-- STEP 1 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">1</div>
       <div>
@@ -155,7 +73,7 @@
   </section>
 
   <!-- STEP 2 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">2</div>
       <div>
@@ -168,24 +86,24 @@
       <strong>Individual-Pin Soldering Rule:</strong> <strong>YES — solder every single pin separately to its own gold ring!</strong> Never let solder touch the neighboring pin (that creates a short circuit). Insert the green 2-pin screw block on the TOP printed side of INA219; insert headers from the back/bottom so pins stick out neatly. Hold hot iron tip on gold pad + pin for ~2 sec → touch solder wire on the opposite side → shiny tiny volcano cone = perfect!
       <a href="/soldering-guide.svg" target="_blank" rel="noopener" style="margin-left:6px;font-weight:700">Open full-size Soldering SVG →</a>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px">
-      <figure style="margin:0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+    <div class="plate-grid">
+      <figure class="plate">
         <a href="/images/soldering-photo.jpg" target="_blank" rel="noopener">
-          <img src="/images/soldering-photo.jpg" alt="Real-world 3D close-up showing INA219 and BH1750 header pins inserted from bottom and soldered individually on top" style="width:100%;height:auto;display:block;background:#fff">
+          <img src="/images/soldering-photo.jpg" alt="Real-world 3D close-up showing INA219 and BH1750 header pins inserted from bottom and soldered individually on top">
         </a>
-        <figcaption style="padding:7px 10px;font-size:.78rem;color:#334155"><strong>Real-World Look (Easy View):</strong> Long pins go <em>underneath</em>; solder the 6 / 5 short tips individually on <em>top</em> into neat silver cones (click to zoom).</figcaption>
+        <figcaption><span class="fig-no">FIG. 02</span><strong>Real-World Look:</strong> Long pins go <em>underneath</em>; solder the 6 / 5 short tips individually on <em>top</em> into neat silver cones (click to zoom).</figcaption>
       </figure>
-      <figure style="margin:0;background:#0b1220;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+      <figure class="plate dark">
         <a href="/soldering-guide.svg" target="_blank" rel="noopener">
-          <img src="/soldering-guide.svg" alt="Soldering Guide — Pin Lengths, Front vs Back &amp; Which Side to Solder" style="width:100%;height:auto;display:block">
+          <img src="/soldering-guide.svg" alt="Soldering Guide — Pin Lengths, Front vs Back &amp; Which Side to Solder">
         </a>
-        <figcaption style="padding:7px 10px;font-size:.78rem;color:#e2e8f0"><strong>Cross-Section Diagram:</strong> Exact pin lengths, front vs back side, and bare ref cell solder pads (click to zoom).</figcaption>
+        <figcaption><span class="fig-no">FIG. 03</span><strong>Cross-Section Diagram:</strong> Pin lengths, front vs back side, and bare ref cell solder pads (click to zoom).</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- STEP 3 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">3</div>
       <div>
@@ -205,7 +123,7 @@
   </section>
 
   <!-- STEP 4 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">4</div>
       <div>
@@ -213,7 +131,7 @@
         <div class="meta">Separate I²C buses = both INA219s stay at address <code>0x40</code> with NO address soldering!</div>
       </div>
     </div>
-    <p style="font-size:.86rem;color:#334155;margin:4px 0 8px">
+    <p style="font-size:.88rem;color:var(--ink-soft);margin:4px 0 8px">
       Look at the <strong>6-pin header</strong> on your INA219 (left → right on the blue board): <code>VCC · GND · SCL · SDA · VIN− · VIN+</code>.
       <strong>Ignore the header <code>VIN−</code> and <code>VIN+</code> pins</strong> — we use the big <strong>green screw terminal on top</strong> for solar panel current!
     </p>
@@ -240,14 +158,17 @@
         <tr><td><code>SDA</code></td><td><code>F–F</code> direct</td><td><strong>ESP32 <code>D25</code></strong></td><td><span class="wire w-blu">BUS 1</span></td></tr>
       </tbody>
     </table>
-    <a href="/step-3-4-sensors.svg" target="_blank" rel="noopener" style="display:block;margin-top:12px">
-      <img src="/step-3-4-sensors.svg" alt="Steps 3 &amp; 4 — Power Rails, INA219 #1, BH1750 &amp; INA219 #2 Wiring" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
-    </a>
+    <figure class="plate dark">
+      <a href="/step-3-4-sensors.svg" target="_blank" rel="noopener">
+        <img src="/step-3-4-sensors.svg" alt="Steps 3 &amp; 4 — Power Rails, INA219 #1, BH1750 &amp; INA219 #2 Wiring">
+      </a>
+      <figcaption><span class="fig-no">FIG. 04</span><strong>Steps 3 &amp; 4 Pin Schematic</strong> — 3.3V / GND left-half rails, <code>0.1µF #1</code>, Bus 0 (<code>D21/D22</code>) &amp; direct Bus 1 (<code>D25/D26</code>) (click to zoom).</figcaption>
+    </figure>
     <ul class="clist" id="s4"></ul>
   </section>
 
   <!-- STEP 5 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">5</div>
       <div>
@@ -273,7 +194,7 @@
   </section>
 
   <!-- STEP 6 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">6</div>
       <div>
@@ -289,20 +210,23 @@
         <tr><td><strong>Ref Cell <code>−</code></strong></td><td><strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Same common ground.</td></tr>
       </tbody>
     </table>
-    <figure style="margin:12px 0 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+    <figure class="plate">
       <a href="/images/solar-parts-photo.jpg" target="_blank" rel="noopener">
-        <img src="/images/solar-parts-photo.jpg" alt="Real-world solar panel, INA219, 10 ohm cement resistor, 3x10k taped series resistors, 0-25V sensor, and bare ref solar cell" style="width:100%;height:auto;display:block;background:#fff">
+        <img src="/images/solar-parts-photo.jpg" alt="Real-world solar panel, INA219, 10 ohm cement resistor, 3x10k taped series resistors, 0-25V sensor, and bare ref solar cell">
       </a>
-      <figcaption style="padding:8px 12px;font-size:.8rem;color:#334155"><strong>Real-World Parts Reference (Click to zoom):</strong> Recognize your exact parts! Remember: tie <strong>every black wire / return leg</strong> (Panel <code>−</code>, right leg of white <code>10Ω 10W</code> resistor, <code>0–25V</code> <code>GND</code>, Ref Cell <code>−</code> / <code>VIN−</code>) to the breadboard's <strong>Common <code>GND</code></strong> rail, and tap the left leg of the taped <code>3× 10kΩ</code> chain onto <strong>Panel <code>+</code></strong>.</figcaption>
+      <figcaption><span class="fig-no">FIG. 05</span><strong>Real-World Parts Reference:</strong> Recognize your exact parts! Remember: tie <strong>every black wire / return leg</strong> (Panel <code>−</code>, right leg of white <code>10Ω 10W</code> resistor, <code>0–25V</code> <code>GND</code>, Ref Cell <code>−</code> / <code>VIN−</code>) to the breadboard's <strong>Common <code>GND</code></strong> rail, and tap the left leg of the taped <code>3× 10kΩ</code> chain onto <strong>Panel <code>+</code></strong>.</figcaption>
     </figure>
-    <a href="/step-5-6-solar.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
-      <img src="/step-5-6-solar.svg" alt="Steps 5 &amp; 6 — Main 12V 10W Panel, MEGA 10E 10W, 0–25V Sensor &amp; Ref Cell Wiring" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
-    </a>
+    <figure class="plate dark">
+      <a href="/step-5-6-solar.svg" target="_blank" rel="noopener">
+        <img src="/step-5-6-solar.svg" alt="Steps 5 &amp; 6 — Main 12V 10W Panel, MEGA 10E 10W, 0–25V Sensor &amp; Ref Cell Wiring">
+      </a>
+      <figcaption><span class="fig-no">FIG. 06</span><strong>Steps 5 &amp; 6 Circuit Schematic</strong> — Main 12V 10W loop, hot <code>MEGA 10E 10W</code>, <code>3× 10kΩ</code> divider, <code>0.1µF #2</code> &amp; bare ref cell <code>Isc</code> (click to zoom).</figcaption>
+    </figure>
     <ul class="clist" id="s6"></ul>
   </section>
 
   <!-- STEP 7 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">7</div>
       <div>
@@ -310,7 +234,7 @@
         <div class="meta">Use the 12-way white terminal strip — NEVER route servo power through ESP32 or breadboard!</div>
       </div>
     </div>
-    <p style="font-size:.86rem;color:#334155;margin:4px 0 8px">
+    <p style="font-size:.88rem;color:var(--ink-soft);margin:4px 0 8px">
       Your white 12-way strip has 12 separate screw pairs. Pick <strong>Pair #1–2</strong> and label it <strong><code>+5V</code></strong>, and <strong>Pair #3–4</strong> and label it <strong><code>−GND</code></strong> (twist a short wire between #1 &amp; #2 if needed so both share <code>+5V</code>, and between #3 &amp; #4 for <code>−GND</code>!).
     </p>
     <table>
@@ -327,20 +251,23 @@
         <tr><td><strong><code>10 kΩ</code> Pull-Down Resistor</strong></td><td>1 leg in <strong><code>SERVO</code></strong> strip → 1 leg in <strong>BLACK <code>−GND</code></strong> rail</td><td><span class="wire w-pur">PULL-DOWN</span></td></tr>
       </tbody>
     </table>
-    <figure style="margin:12px 0 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden">
+    <figure class="plate">
       <a href="/images/servo-mount-photo.jpg" target="_blank" rel="noopener">
-        <img src="/images/servo-mount-photo.jpg" alt="Real-world 5V DC jack, 12-way choc-block, 1000uF cap, MG996R servo, and balanced solar panel gimbal mount with 25T horn and KP08 bearing on granite base" style="width:100%;height:auto;display:block;background:#fff">
+        <img src="/images/servo-mount-photo.jpg" alt="Real-world 5V DC jack, 12-way choc-block, 1000uF cap, MG996R servo, and balanced solar panel gimbal mount with 25T horn and KP08 bearing on granite base">
       </a>
-      <figcaption style="padding:8px 12px;font-size:.8rem;color:#334155"><strong>Left:</strong> Real-world 5V DC jack → white 12-way choc-block → blue <code>1000µF</code> cap (white stripe to <code>−GND</code>!) → MG996R power. <em>(Remember: connect Orange signal to <code>D18</code> + <code>10kΩ</code> pull-down, and tie choc-block <code>−GND</code> to breadboard BLACK rail!)</em> &nbsp;|&nbsp; <strong>Right:</strong> Balanced center-pivot seesaw mount for 1.2–1.5 kg panel (MG996R + 25T horn on left, KP08 8 mm bearing + M8 bolt on right, granite tile base).</figcaption>
+      <figcaption><span class="fig-no">FIG. 07</span><strong>Left:</strong> 5V DC jack → white 12-way choc-block → blue <code>1000µF</code> cap (white stripe to <code>−GND</code>!) → MG996R power. <em>(Wire Orange signal to <code>D18</code> + <code>10kΩ</code> pull-down, and tie choc-block <code>−GND</code> to breadboard BLACK rail!)</em> &nbsp;|&nbsp; <strong>Right:</strong> Balanced center-pivot seesaw mount (MG996R + 25T horn left, KP08 bearing + M8 bolt right, granite base).</figcaption>
     </figure>
-    <a href="/step-7-servo.svg" target="_blank" rel="noopener" style="display:block;margin-top:10px">
-      <img src="/step-7-servo.svg" alt="Step 7 — External 5V 2A Servo Power, Choc-Block Strip, 1000µF Cap &amp; MG996R Wiring" style="width:100%;height:auto;border-radius:10px;border:1px solid #cbd5e1;display:block;background:#0b1220">
-    </a>
+    <figure class="plate dark">
+      <a href="/step-7-servo.svg" target="_blank" rel="noopener">
+        <img src="/step-7-servo.svg" alt="Step 7 — External 5V 2A Servo Power, Choc-Block Strip, 1000µF Cap &amp; MG996R Wiring">
+      </a>
+      <figcaption><span class="fig-no">FIG. 08</span><strong>Step 7 Servo Power Schematic</strong> — Isolated 5V 2A supply, bridged pairs 1–2 &amp; 3–4, polarity &amp; mandatory common GND (click to zoom).</figcaption>
+    </figure>
     <ul class="clist" id="s7"></ul>
   </section>
 
   <!-- STEP 8 -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">8</div>
       <div>
@@ -364,7 +291,7 @@
   </section>
 
   <!-- STEP 9: ASAP SERVO TEST + 1.5KG MOUNT + IN-STOCK REPLACEMENTS -->
-  <section class="step">
+  <section class="step reveal">
     <div class="step-head">
       <div class="num">9</div>
       <div>
@@ -383,7 +310,7 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
 // 180° positional: snaps to 0° and STOPS, then 90° and STOPS = GOOD!
 // 360° continuous: keeps spinning nonstop at 0° = WRONG (replace)!</code></pre>
 
-    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">Handling a 1.2–1.5 kg Solar Panel Safely</h3>
+    <h3>Handling a 1.2–1.5 kg Solar Panel Safely</h3>
     <ul class="clist">
       <li><span><strong>1. Balanced Centre Pivot (Seesaw!):</strong> Put the axle straight through the panel's exact center of gravity so it stays level at <code>0°</code>, <code>45°</code>, and <code>90°</code> with servo power OFF. Then MG996R only fights friction, not 1.5 kg! <em>(Tape small stones/coins as counterweight if one edge leans.)</em></span></li>
       <li><span><strong>2. Dual-Sided Support (NEVER cantilever!):</strong> MG996R + <strong>25T metal horn</strong> on the LEFT side, <strong>KP08/608ZZ 8 mm bearing + M8 bolt</strong> on the RIGHT side carrying the weight.</span></li>
@@ -391,7 +318,7 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
       <li><span><strong>4. Extra-gentle ramp on 5V 2A:</strong> If the servo dips/resets at start, increase <code>SLEW_MS</code> from <code>30</code> to <code>40</code> in <code>solar_step_esp32.ino</code>.</span></li>
     </ul>
 
-    <h3 style="font-size:.86rem;margin:14px 0 6px;color:#475569;text-transform:uppercase">Verified Online Links (Probots Bengaluru Pick-Up First + Backups)</h3>
+    <h3>Verified Online Links (Probots Bengaluru Pick-Up First + Backups)</h3>
     <table>
       <thead><tr><th>Part Needed</th><th>Probots (Bengaluru Pick-Up)</th><th>Robu / ElectronicsComp Backup</th></tr></thead>
       <tbody>
@@ -402,8 +329,16 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
         <tr><td><strong>MG996R 180° (ONLY if yours is 360°)</strong></td><td><a href="https://probots.co.in/mg996r-13kg-metal-gear-servo-180.html" target="_blank" rel="noopener">Probots MG996R 180°</a></td><td>SP Road (Vishal / Chetan)</td></tr>
       </tbody>
     </table>
-    <p style="font-size:.78rem;color:#64748b;margin:6px 0 0">Tip: Confirm live stock/pick-up availability directly on each Probots product page before visiting Nagarbhavi (all URLs above were corrected from earlier broken slugs).</p>
+    <p style="font-size:.78rem;color:var(--ink-soft);margin:8px 0 0">Tip: Confirm live stock/pick-up availability directly on each Probots product page before visiting Nagarbhavi (all URLs above were corrected from earlier broken slugs).</p>
   </section>
+
+  <footer class="colophon">
+    <span>Palette after Sanzo Wada · <em>A Dictionary of Color Combinations</em> (1933–34)</span>
+    <span class="swatches" title="Indigo · Moss · Ochre · Terracotta">
+      <i style="background:#182940"></i><i style="background:#42533e"></i><i style="background:#c89a45"></i><i style="background:#c55347"></i>
+      <span style="margin-left:6px">SOLAR-STEP · DSCE</span>
+    </span>
+  </footer>
 </div>
 
 <script>
@@ -483,6 +418,8 @@ Object.entries(STEPS).forEach(([id, items]) => {
   });
 });
 updateProgress();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.06 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
