@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 540" width="1400" height="540" font-family="'IBM Plex Mono', system-ui, monospace">
+  <rect width="1400" height="540" fill="#f3ede0"/>
+  <rect x="24" y="20" width="1352" height="56" fill="#16253b"/>
+  <text x="46" y="55" fill="#faf6ed" font-size="21" font-weight="600" letter-spacing="1">STEP 01 — MARK YOUR 840-PT BREADBOARD &amp; LABEL MODULES</text>
+  <text x="1354" y="54" text-anchor="end" fill="#ebd999" font-size="13">LEFT 25 HOLES ONLY</text>
+
+  <!-- ESP32 flat left -->
+  <g transform="translate(36, 112)">
+    <rect width="210" height="350" fill="#1d232a" stroke="#16253b" stroke-width="2"/>
+    <rect x="65" y="340" width="80" height="16" fill="#94a3b8"/>
+    <text x="105" y="42" text-anchor="middle" fill="#faf6ed" font-size="15" font-weight="700">ESP32 30-PIN</text>
+    <text x="105" y="64" text-anchor="middle" fill="#ebd999" font-size="11">FLAT ON TABLE / FOAM</text>
+    <rect x="26" y="92" width="158" height="186" fill="#2d3748" stroke="#64748b"/>
+    <text x="105" y="182" text-anchor="middle" fill="#cbd5e1" font-size="12">Too wide for</text>
+    <text x="105" y="200" text-anchor="middle" fill="#cbd5e1" font-size="12">1 breadboard!</text>
+    <text x="105" y="226" text-anchor="middle" fill="#c55347" font-size="11" font-weight="700">DO NOT PLUG IN</text>
+    <text x="105" y="316" text-anchor="middle" fill="#94a3b8" font-size="11">Use M–F jumpers</text>
+  </g>
+
+  <!-- 840-pt Breadboard center -->
+  <g transform="translate(286, 112)">
+    <rect width="740" height="350" fill="#faf6ed" stroke="#16253b" stroke-width="2.5"/>
+    <text x="20" y="28" fill="#16253b" font-size="13" font-weight="700">840-PT BREADBOARD (64 cols × 10 rows + 8×25 split rails)</text>
+
+    <!-- Outer rail: RED active (first 25), grey dead (right 25) -->
+    <rect x="20" y="44" width="330" height="30" fill="#f5e3e0" stroke="#c55347" stroke-width="2.5"/>
+    <text x="34" y="64" fill="#8c2d23" font-size="12" font-weight="700">RED TAPE: +3.3V (5 blocks = 25 holes)</text>
+    <rect x="390" y="44" width="330" height="30" fill="#e6dcc7" stroke="#9ca3af" stroke-dasharray="6 4" stroke-width="1.5"/>
+    <text x="555" y="64" text-anchor="middle" fill="#7a786e" font-size="11">DEAD HALF — LEAVE EMPTY</text>
+    <text x="370" y="64" text-anchor="middle" fill="#c55347" font-size="12" font-weight="700">SPLIT</text>
+
+    <!-- Inner rail: BLACK active, grey dead -->
+    <rect x="20" y="84" width="330" height="30" fill="#dedbd2" stroke="#16253b" stroke-width="2.5"/>
+    <text x="34" y="104" fill="#16253b" font-size="12" font-weight="700">BLACK TAPE: −GND (5 blocks = 25 holes)</text>
+    <rect x="390" y="84" width="330" height="30" fill="#e6dcc7" stroke="#9ca3af" stroke-dasharray="6 4" stroke-width="1.5"/>
+    <text x="555" y="104" text-anchor="middle" fill="#7a786e" font-size="11">DEAD HALF — LEAVE EMPTY</text>
+    <text x="370" y="104" text-anchor="middle" fill="#c55347" font-size="12" font-weight="700">SPLIT</text>
+
+    <!-- Main body: 4 labeled 5-hole splitter strips -->
+    <rect x="20" y="132" width="700" height="196" fill="#f3ede0" stroke="rgba(22,37,59,0.2)"/>
+    <rect x="20" y="218" width="700" height="18" fill="#d9d1c2"/>
+    <text x="708" y="231" text-anchor="end" fill="#4d514d" font-size="10" font-weight="700">CENTER TRENCH (TOP ≠ BOTTOM)</text>
+
+    <g transform="translate(46, 146)">
+      <rect width="74" height="62" fill="#e2eaf0" stroke="#355872" stroke-width="2"/>
+      <text x="37" y="25" text-anchor="middle" fill="#16253b" font-size="13" font-weight="700">SDA0</text>
+      <text x="37" y="45" text-anchor="middle" fill="#355872" font-size="10">5 holes</text>
+    </g>
+    <g transform="translate(142, 146)">
+      <rect width="74" height="62" fill="#f3e8ce" stroke="#c89a45" stroke-width="2"/>
+      <text x="37" y="25" text-anchor="middle" fill="#16253b" font-size="13" font-weight="700">SCL0</text>
+      <text x="37" y="45" text-anchor="middle" fill="#8c631a" font-size="10">5 holes</text>
+    </g>
+    <g transform="translate(238, 146)">
+      <rect width="74" height="62" fill="#e4e9de" stroke="#3f523a" stroke-width="2"/>
+      <text x="37" y="25" text-anchor="middle" fill="#16253b" font-size="13" font-weight="700">V_ADC</text>
+      <text x="37" y="45" text-anchor="middle" fill="#3f523a" font-size="10">5 holes</text>
+    </g>
+    <g transform="translate(334, 146)">
+      <rect width="74" height="62" fill="#ede6ef" stroke="#664870" stroke-width="2"/>
+      <text x="37" y="25" text-anchor="middle" fill="#16253b" font-size="13" font-weight="700">SERVO</text>
+      <text x="37" y="45" text-anchor="middle" fill="#4d3556" font-size="10">5 holes</text>
+    </g>
+
+    <text x="440" y="176" fill="#4d514d" font-size="12" font-weight="600">← Stick tiny tape flags next</text>
+    <text x="440" y="194" fill="#4d514d" font-size="12">to 4 vertical 5-hole strips!</text>
+    <text x="46" y="274" fill="#16253b" font-size="12" font-weight="600">Each vertical strip of 5 holes connects together inside.</text>
+    <text x="46" y="294" fill="#4d514d" font-size="11.5">Leave 1 empty column between strips so jumpers don't crowd.</text>
+  </g>
+
+  <!-- Right: 2 labeled INA219 flags -->
+  <g transform="translate(1066, 112)">
+    <rect width="298" height="350" fill="#faf6ed" stroke="#16253b" stroke-width="2"/>
+    <text x="20" y="34" fill="#16253b" font-size="14" font-weight="700">LABEL YOUR 2 INA219s</text>
+
+    <g transform="translate(24, 62)">
+      <rect width="250" height="114" fill="#e2eaf0" stroke="#355872" stroke-width="2"/>
+      <rect x="16" y="16" width="102" height="26" fill="#c55347"/>
+      <text x="67" y="34" text-anchor="middle" fill="#faf6ed" font-size="12" font-weight="700">#1 MAIN</text>
+      <text x="16" y="68" fill="#16253b" font-size="12" font-weight="700">Main 12V 10W Panel</text>
+      <text x="16" y="88" fill="#4d514d" font-size="11">I²C Bus 0: D21 / D22</text>
+      <text x="16" y="104" fill="#4d514d" font-size="11">Addr 0x40 (default)</text>
+    </g>
+
+    <g transform="translate(24, 198)">
+      <rect width="250" height="114" fill="#e4e9de" stroke="#3f523a" stroke-width="2"/>
+      <rect x="16" y="16" width="102" height="26" fill="#16253b"/>
+      <text x="67" y="34" text-anchor="middle" fill="#ebd999" font-size="12" font-weight="700">#2 REF</text>
+      <text x="16" y="68" fill="#16253b" font-size="12" font-weight="700">Clean Ref Solar Cell</text>
+      <text x="16" y="88" fill="#4d514d" font-size="11">I²C Bus 1: D25 / D26</text>
+      <text x="16" y="104" fill="#4d514d" font-size="11">Addr 0x40 (no soldering!)</text>
+    </g>
+  </g>
+
+  <text x="36" y="508" fill="#4d514d" font-size="12.5">Tip: Your breadboard has NO printed A–J letters — totally fine! Just count the 5-hole blocks from the left edge.</text>
+</svg>

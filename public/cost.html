@@ -93,7 +93,7 @@
     <div class="sheet-aside">
       <span class="sec-num">01 / EXTRAS</span>
       <h2>Conditional Add-Ons</h2>
-      <p>Toggle only what still applies to your group — totals and the indigo budget spread roll live.</p>
+      <p>Toggle only what still applies to your group — totals and the indigo budget spread roll live. <br><span class="save-note" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--wada-moss);display:inline-block;margin-top:8px">Synced · shared DB</span></p>
     </div>
     <div class="sheet-body">
       <div class="toggles">
@@ -282,15 +282,27 @@ const mutuallyExclusive = [
   ["opt-solder-lab", "opt-solder-buy"],
   ["opt-base", "opt-granite"],
 ];
+const COST_IDS = ["opt-solder-lab","opt-solder-buy","opt-typec","opt-servo","opt-base","opt-granite"];
+const readCostState = () => Object.fromEntries(COST_IDS.map(id => [id, document.getElementById(id).checked]));
+const applyCostState = (data) => {
+  if (!data || !Object.keys(data).length) return;
+  COST_IDS.forEach(id => { if (typeof data[id] === "boolean") document.getElementById(id).checked = data[id]; });
+  recalc();
+};
+const costStore = window.createCloudStore("cost", "solar-step-cost-v1", applyCostState);
+applyCostState(costStore.get());
+
 document.querySelectorAll(".toggles input").forEach(el => el.addEventListener("change", () => {
   if (el.checked) {
     mutuallyExclusive.forEach(pair => {
       if (pair.includes(el.id)) pair.forEach(other => { if (other !== el.id) document.getElementById(other).checked = false; });
     });
   }
+  costStore.save(readCostState());
   recalc();
 }));
 recalc();
+costStore.load();
 </script>
 </body>
 </html>

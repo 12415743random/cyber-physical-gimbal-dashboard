@@ -1,4 +1,4 @@
-/* Solar-Step Field Manual — Lightweight Editorial Micro-Interactions */
+/* Solar-Step Field Manual — Editorial Micro-Interactions + Vercel Blob Cloud Sync */
 (() => {
   // 1. Scroll-linked Sanzo Wada progress hairline
   const root = document.documentElement;
@@ -89,5 +89,61 @@
       else el.textContent = prefix + end.toLocaleString("en-IN");
     };
     active.set(el, requestAnimationFrame(step));
+  };
+
+  // 5. Shared Cloud Database Sync (Private Vercel Blob via /api/state) + local cache fallback
+  window.createCloudStore = (doc, localKey, onSync) => {
+    const badge = document.querySelector(".save-note");
+    const setStatus = (txt) => { if (badge) badge.textContent = txt; };
+    let timer = null;
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(localKey) || "{}") || {}; } catch { state = {}; }
+
+    const push = (next) => {
+      state = next;
+      try { localStorage.setItem(localKey, JSON.stringify(state)); } catch {}
+      setStatus("Syncing to cloud…");
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        try {
+          const res = await fetch(`/api/state?doc=${encodeURIComponent(doc)}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: state }),
+          });
+          if (res.ok) setStatus("Saved to cloud (shared)");
+          else setStatus("Saved on device (offline)");
+        } catch {
+          setStatus("Saved on device (offline)");
+        }
+      }, 280);
+    };
+
+    const load = async () => {
+      setStatus("Loading cloud state…");
+      try {
+        const res = await fetch(`/api/state?doc=${encodeURIComponent(doc)}`, { cache: "no-store" });
+        if (!res.ok) { setStatus("Saved on device (offline)"); return state; }
+        const json = await res.json();
+        if (json && json.ok && json.data && typeof json.data === "object") {
+          if (Object.keys(json.data).length > 0 || Object.keys(state).length === 0) {
+            state = json.data;
+            try { localStorage.setItem(localKey, JSON.stringify(state)); } catch {}
+            setStatus("Synced · shared DB");
+            if (onSync) onSync(state);
+          } else {
+            // Migrate existing local checks up to the cloud DB automatically on first visit!
+            push(state);
+          }
+        } else {
+          setStatus("Saved on device (offline)");
+        }
+      } catch {
+        setStatus("Saved on device (offline)");
+      }
+      return state;
+    };
+
+    return { get: () => state, save: push, load };
   };
 })();

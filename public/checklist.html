@@ -178,8 +178,18 @@ const MECH = [
 ];
 
 const KEY = "solar-step-12v10w-build-v4";
-const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
-function save() { localStorage.setItem(KEY, JSON.stringify(saved)); updateProgress(); }
+let saved = {};
+const store = window.createCloudStore("checklist", KEY, (remote) => {
+  saved = remote;
+  document.querySelectorAll("input[type=checkbox]").forEach(b => {
+    const on = Boolean(saved[b.id]);
+    b.checked = on;
+    b.closest("tr,li")?.classList.toggle("done", on);
+  });
+  updateProgress();
+});
+saved = store.get();
+function save() { store.save(saved); updateProgress(); }
 function updateProgress() {
   const boxes = document.querySelectorAll("input[type=checkbox]");
   const done = [...boxes].filter(b => b.checked).length;
@@ -187,7 +197,7 @@ function updateProgress() {
   document.getElementById("fill").style.width = boxes.length ? `${(done/boxes.length)*100}%` : "0%";
 }
 function resetAll() {
-  Object.keys(saved).forEach(k => delete saved[k]);
+  saved = {};
   document.querySelectorAll("input[type=checkbox]").forEach(b => { b.checked = false; b.closest("tr,li")?.classList.remove("done"); });
   save();
 }
@@ -215,6 +225,7 @@ MECH.forEach(([name, qty, links, note], i) => {
   mtbody.appendChild(tr);
 });
 updateProgress();
+store.load();
 </script>
 </body>
 </html>

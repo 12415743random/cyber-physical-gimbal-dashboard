@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 360" width="1400" height="360" font-family="'IBM Plex Mono', system-ui, monospace">
+  <rect width="1400" height="360" fill="#f3ede0"/>
+  <rect x="24" y="20" width="1352" height="54" fill="#16253b"/>
+  <text x="46" y="54" fill="#faf6ed" font-size="21" font-weight="600" letter-spacing="1">STEP 08 — SAFE FIRST POWER-ON SEQUENCE (4 STAGES)</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(36, 110)">
+    <rect width="296" height="196" fill="#faf6ed" stroke="#16253b" stroke-width="2"/>
+    <rect width="296" height="34" fill="#355872"/>
+    <text x="148" y="22" text-anchor="middle" fill="#faf6ed" font-size="12.5" font-weight="700">1 · USB ONLY FIRST</text>
+    <text x="20" y="66" fill="#16253b" font-size="12" font-weight="700">5V 2A adapter: UNPLUGGED</text>
+    <text x="20" y="96" fill="#4d514d" font-size="11.5">• Install ESP32Servo,</text>
+    <text x="20" y="116" fill="#4d514d" font-size="11.5">  Adafruit INA219, BH1750</text>
+    <text x="20" y="140" fill="#4d514d" font-size="11.5">• Flash V_CAL = 9.0f</text>
+    <text x="20" y="164" fill="#4d514d" font-size="11.5">• Serial baud: 9600</text>
+  </g>
+  <polygon points="344,208 368,194 368,222" fill="#c55347" transform="rotate(180 356 208)"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(378, 110)">
+    <rect width="296" height="196" fill="#faf6ed" stroke="#16253b" stroke-width="2"/>
+    <rect width="296" height="34" fill="#3f523a"/>
+    <text x="148" y="22" text-anchor="middle" fill="#faf6ed" font-size="12.5" font-weight="700">2 · VERIFY JSON</text>
+    <text x="20" y="66" fill="#3f523a" font-size="12" font-weight="700">Every 500 ms you see:</text>
+    <text x="20" y="96" fill="#16253b" font-size="11">{"v":..,"i":..,"lux":..}</text>
+    <text x="20" y="128" fill="#8c2d23" font-size="11.5" font-weight="700">NO "# ... not found"</text>
+    <text x="20" y="152" fill="#4d514d" font-size="11.5">Check D21/22 &amp; D25/26</text>
+    <text x="20" y="172" fill="#4d514d" font-size="11.5">if any sensor missing.</text>
+  </g>
+  <polygon points="686,208 710,194 710,222" fill="#c55347" transform="rotate(180 698 208)"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(720, 110)">
+    <rect width="296" height="196" fill="#faf6ed" stroke="#16253b" stroke-width="2"/>
+    <rect width="296" height="34" fill="#c89a45"/>
+    <text x="148" y="22" text-anchor="middle" fill="#16253b" font-size="12.5" font-weight="700">3 · SUN / LAMP CHECK</text>
+    <text x="20" y="66" fill="#6a4a12" font-size="12" font-weight="700">Verify readings in light:</text>
+    <text x="20" y="96" fill="#4d514d" font-size="11.5">• i = 0.0? Swap VIN+/VIN−</text>
+    <text x="20" y="120" fill="#4d514d" font-size="11.5">• # V check within 3%?</text>
+    <text x="20" y="144" fill="#4d514d" font-size="11.5">  If not, update V_CAL</text>
+    <text x="20" y="168" fill="#4d514d" font-size="11.5">• Touch check 10Ω (warm!)</text>
+  </g>
+  <polygon points="1028,208 1052,194 1052,222" fill="#c55347" transform="rotate(180 1040 208)"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(1062, 110)">
+    <rect width="302" height="196" fill="#faf6ed" stroke="#c55347" stroke-width="2.5"/>
+    <rect width="302" height="34" fill="#c55347"/>
+    <text x="151" y="22" text-anchor="middle" fill="#faf6ed" font-size="12.5" font-weight="700">4 · 5V SERVO + DASHBOARD</text>
+    <text x="20" y="66" fill="#8c2d23" font-size="12" font-weight="700">Plug 5V 2A adapter LAST</text>
+    <text x="20" y="96" fill="#4d514d" font-size="11.5">• Send TILT:0 / 30 / 60 / 90</text>
+    <text x="20" y="120" fill="#4d514d" font-size="11.5">• Chrome → /hardware</text>
+    <text x="20" y="144" fill="#4d514d" font-size="11.5">• Connect ESP32 (Web Serial)</text>
+    <text x="20" y="168" fill="#3f523a" font-size="11.5" font-weight="700">• Click Set clean baseline</text>
+  </g>
+
+  <text x="36" y="336" fill="#4d514d" font-size="12">Always unplug the 5V 2A adapter before changing any jumper wire on the breadboard.</text>
+</svg>
