@@ -72,17 +72,21 @@
     </div>
     <div class="plate-grid">
       <figure class="plate">
+        <a href="/images/step-1-prep-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-1-prep-photo.jpg" alt="Studio prep photo showing breadboard red outer rail tape, black inner rail tape, 4 blank tabs, ESP32 flat on foam, and 2 labeled INA219 modules"></a>
+        <figcaption><span class="fig-no">FIG. 02</span><strong>Studio Prep View:</strong> Red tape on top <em>outer</em> rail, black tape on <em>inner</em> rail (left 25 holes), 4 strip flags, ESP32 flat on foam, 2 INA219s flagged.</figcaption>
+      </figure>
+      <figure class="plate">
         <a href="/images/real-breadboard.jpg" target="_blank" rel="noopener"><img src="/images/real-breadboard.jpg" alt="Your exact 840-point breadboard photo"></a>
-        <figcaption><span class="fig-no">FIG. 02</span><strong>Your Breadboard:</strong> Exact 64 cols × 10 rows + 8×25 split rails. Use ONLY the left 5 blocks (25 holes)!</figcaption>
+        <figcaption><span class="fig-no">FIG. 03</span><strong>Your Breadboard:</strong> Exact 64 cols × 10 rows + 8×25 split rails. Use ONLY the left 5 blocks (25 holes)!</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-esp32.jpg" target="_blank" rel="noopener"><img src="/images/real-esp32.jpg" alt="Your exact 30-pin ESP32 CP2102 photo"></a>
-        <figcaption><span class="fig-no">FIG. 03</span><strong>Your ESP32 (CP2102):</strong> Physically pushes in, but leaves <strong>1 row on right (<code>D25, D26, D34</code>)</strong> and <strong>0 rows on left (<code>3V3, D18, D21, D22</code>)</strong> — so lay it flat on foam &amp; use <code>M–F</code> jumpers!</figcaption>
+        <figcaption><span class="fig-no">FIG. 04</span><strong>Your ESP32 (CP2102):</strong> Physically pushes in, but leaves <strong>1 row on right (<code>D25, D26, D34</code>)</strong> and <strong>0 rows on left (<code>3V3, D18, D21, D22</code>)</strong> — so lay it flat on foam &amp; use <code>M–F</code> jumpers!</figcaption>
       </figure>
     </div>
     <figure class="plate">
       <a href="/step-1-breadboard-map.svg" target="_blank" rel="noopener"><img src="/step-1-breadboard-map.svg" alt="Step 1 Breadboard Marking &amp; INA219 Label Map"></a>
-      <figcaption><span class="fig-no">FIG. 04</span><strong>Step 1 Diagram:</strong> Where to stick RED/BLACK rail tape, 4 splitter strip flags, and <code>#1 MAIN</code> / <code>#2 REF</code> labels (click to zoom).</figcaption>
+      <figcaption><span class="fig-no">FIG. 05</span><strong>Step 1 Diagram:</strong> Where to stick RED/BLACK rail tape, 4 splitter strip flags, and <code>#1 MAIN</code> / <code>#2 REF</code> labels (click to zoom).</figcaption>
     </figure>
   </section>
 
@@ -103,16 +107,20 @@
     <div class="plate-grid">
       <figure class="plate">
         <a href="/images/soldering-photo.jpg" target="_blank" rel="noopener"><img src="/images/soldering-photo.jpg" alt="Real-world 3D close-up showing INA219 and BH1750 header pins inserted from bottom and soldered individually on top"></a>
-        <figcaption><span class="fig-no">FIG. 05</span><strong>Real-World Look:</strong> Long pins go <em>underneath</em>; solder the 6 / 5 short tips individually on <em>top</em> into neat silver cones.</figcaption>
+        <figcaption><span class="fig-no">FIG. 06</span><strong>Real-World Look:</strong> Long pins go <em>underneath</em>; solder the 6 / 5 short tips individually on <em>top</em> into neat silver cones.</figcaption>
+      </figure>
+      <figure class="plate">
+        <a href="/images/step-2-refcell-solder-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-2-refcell-solder-photo.jpg" alt="Studio macro showing soldering red and black wires onto the back silver pads of a face-down mini solar cell with black electrical tape strain relief and iron resting on ceramic saucer"></a>
+        <figcaption><span class="fig-no">FIG. 07</span><strong>Ref Cell Soldering &amp; Safety:</strong> Solder red/black wires flat onto the back pads, tape for strain relief, and rest your hot Soldron iron on a ceramic saucer!</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-ref-cell.jpg" target="_blank" rel="noopener"><img src="/images/real-ref-cell.jpg" alt="Your exact square bare reference solar cell"></a>
-        <figcaption><span class="fig-no">FIG. 06</span><strong>Your Bare Ref Cell:</strong> Flip face-down, solder 2 short wires to its back <code>+</code> / <code>−</code> pads, and tape for strain relief!</figcaption>
+        <figcaption><span class="fig-no">FIG. 08</span><strong>Your Bare Ref Cell:</strong> Front dark-blue silicon side faces the sun; flip over to solder the two silver pads on the back.</figcaption>
       </figure>
     </div>
     <figure class="plate dark">
       <a href="/soldering-guide.svg" target="_blank" rel="noopener"><img src="/soldering-guide.svg" alt="Soldering Guide — Pin Lengths, Front vs Back &amp; Which Side to Solder"></a>
-      <figcaption><span class="fig-no">FIG. 07</span><strong>Step 2 Cross-Section SVG:</strong> Pin lengths, front vs back side, and bare ref cell solder pads (click to zoom).</figcaption>
+      <figcaption><span class="fig-no">FIG. 09</span><strong>Step 2 Cross-Section SVG:</strong> Pin lengths, front vs back side, and bare ref cell solder pads (click to zoom).</figcaption>
     </figure>
   </section>
 
@@ -139,17 +147,21 @@
     <ul class="clist" id="s3"></ul>
     <div class="plate-grid">
       <figure class="plate">
+        <a href="/images/step-3-rails-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-3-rails-photo.jpg" alt="Orthographic macro photo of red outer +3.3V rail, black inner -GND rail, orange and black jumpers, and 104 ceramic disc capacitor spanning cleanly across both rails"></a>
+        <figcaption><span class="fig-no">FIG. 10</span><strong>Exact Cap #1 Placement:</strong> Orange (<code>3V3</code>) in RED outer rail, Black (<code>GND</code>) in BLACK inner rail, and <strong><code>104</code> cap bridging vertically ACROSS both rails</strong>!</figcaption>
+      </figure>
+      <figure class="plate">
         <a href="/images/real-jumpers.jpg" target="_blank" rel="noopener"><img src="/images/real-jumpers.jpg" alt="Your exact jumper wire ribbon bundle"></a>
-        <figcaption><span class="fig-no">FIG. 08</span><strong>Your Jumpers:</strong> Peel 2 <code>M–F</code> wires (orange/red for <code>3V3</code>, black for <code>GND</code>) to feed the left 25 rail holes.</figcaption>
+        <figcaption><span class="fig-no">FIG. 11</span><strong>Your Jumpers:</strong> Peel 2 <code>M–F</code> wires (orange/red for <code>3V3</code>, black for <code>GND</code>) to feed the left 25 rail holes.</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-caps.jpg" target="_blank" rel="noopener"><img src="/images/real-caps.jpg" alt="Your exact capacitors photo"></a>
-        <figcaption><span class="fig-no">FIG. 09</span><strong>Confirm Printed Values:</strong> Brown ceramic disc <code>104</code> (no polarity!) goes here; blue <code>1000µF</code> waits for Step 7.</figcaption>
+        <figcaption><span class="fig-no">FIG. 12</span><strong>Confirm Printed Values:</strong> Brown ceramic disc <code>104</code> (no polarity!) goes here; blue <code>1000µF</code> waits for Step 7.</figcaption>
       </figure>
     </div>
     <figure class="plate">
       <a href="/step-3-rails.svg" target="_blank" rel="noopener"><img src="/step-3-rails.svg" alt="Step 3 Power Rails and 0.1uF Cap #1 Diagram"></a>
-      <figcaption><span class="fig-no">FIG. 10</span><strong>Step 3 Dedicated SVG:</strong> <code>3V3</code> outer RED rail, <code>GND</code> inner BLACK rail, <code>104</code> Cap #1 across them, right half empty.</figcaption>
+      <figcaption><span class="fig-no">FIG. 13</span><strong>Step 3 Dedicated SVG:</strong> <code>3V3</code> outer RED rail, <code>GND</code> inner BLACK rail, <code>104</code> Cap #1 across them, right half empty.</figcaption>
     </figure>
   </section>
 
@@ -191,19 +203,23 @@
     </table>
     <div class="plate-grid">
       <figure class="plate">
+        <a href="/images/step-4-sensors-lineup-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-4-sensors-lineup-photo.jpg" alt="Clean studio lineup of flat ESP32 on foam and three stacked blue I2C sensor modules (INA219 #1, BH1750 dome up, INA219 #2) with neat color-coded jumper leads"></a>
+        <figcaption><span class="fig-no">FIG. 14</span><strong>Studio Sensor Lineup:</strong> Top = <code>INA219 #1</code> (4 wires), Middle = <code>BH1750</code> dome UP (5 wires, <code>ADDR→BLK</code>), Bottom = <code>INA219 #2</code> (4 wires). Follow SVG below for exact buses!</figcaption>
+      </figure>
+      <figure class="plate">
         <a href="/images/real-ina219.jpg" target="_blank" rel="noopener"><img src="/images/real-ina219.jpg" alt="Your exact INA219 current sensor photo"></a>
-        <figcaption><span class="fig-no">FIG. 11</span><strong>Your INA219 (×2):</strong> 6-pin header carries <code>VCC·GND·SCL·SDA</code>; ignore header <code>VIN+/−</code> and use top green screw terminal!</figcaption>
+        <figcaption><span class="fig-no">FIG. 15</span><strong>Your INA219 (×2):</strong> 6-pin header carries <code>VCC·GND·SCL·SDA</code>; ignore header <code>VIN+/−</code> and use top green screw terminal!</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-bh1750.jpg" target="_blank" rel="noopener"><img src="/images/real-bh1750.jpg" alt="Your exact BH1750 GY-302 light sensor photo"></a>
-        <figcaption><span class="fig-no">FIG. 12</span><strong>Your BH1750 (GY-302):</strong> Keep light IC facing UP at sky; wire <code>ADDR → GND</code> to lock address <code>0x23</code>.</figcaption>
+        <figcaption><span class="fig-no">FIG. 16</span><strong>Your BH1750 (GY-302):</strong> Keep light IC facing UP at sky; wire <code>ADDR → GND</code> to lock address <code>0x23</code>.</figcaption>
       </figure>
     </div>
     <figure class="plate dark">
       <a href="/step-3-4-sensors.svg" target="_blank" rel="noopener">
         <img src="/step-3-4-sensors.svg" alt="Steps 3 &amp; 4 — Power Rails, INA219 #1, BH1750 &amp; INA219 #2 Wiring">
       </a>
-      <figcaption><span class="fig-no">FIG. 13</span><strong>Step 4 Dual-I²C SVG:</strong> Bus 0 (<code>D21/D22</code>) to INA219 #1 + BH1750, direct <code>F–F</code> Bus 1 (<code>D25/D26</code>) to INA219 #2.</figcaption>
+      <figcaption><span class="fig-no">FIG. 17</span><strong>Step 4 Dual-I²C SVG:</strong> Bus 0 (<code>D21/D22</code>) to INA219 #1 + BH1750, direct <code>F–F</code> Bus 1 (<code>D25/D26</code>) to INA219 #2.</figcaption>
     </figure>
     <ul class="clist" id="s4"></ul>
   </section>
@@ -235,16 +251,16 @@
     <div class="plate-grid">
       <figure class="plate">
         <a href="/images/voltage-divider-photo.jpg" target="_blank" rel="noopener"><img src="/images/voltage-divider-photo.jpg" alt="Close-up macro photo of 3x 10k series resistors wrapped in black electrical tape feeding 0-25V voltage sensor blue terminal with 104 cap"></a>
-        <figcaption><span class="fig-no">FIG. 14</span><strong>3× 10kΩ Divider Close-Up:</strong> Twist 3 resistors end-to-end, tape bare joints, screw into blue terminal — keep <code>+</code> pin EMPTY &amp; add <code>104</code> Cap #2!</figcaption>
+        <figcaption><span class="fig-no">FIG. 18</span><strong>3× 10kΩ Divider Close-Up:</strong> Twist 3 resistors end-to-end, tape bare joints, screw into blue terminal — keep <code>+</code> pin EMPTY &amp; add <code>104</code> Cap #2!</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-resistor-10w.jpg" target="_blank" rel="noopener"><img src="/images/real-resistor-10w.jpg" alt="Your exact MEGA 10E 10W cement load resistor"></a>
-        <figcaption><span class="fig-no">FIG. 15</span><strong>Your Load Resistor (<code>MEGA 10E 10W</code>):</strong> Gets HOT (~4–6 W) in sunlight — keep elevated away from plastic/breadboard!</figcaption>
+        <figcaption><span class="fig-no">FIG. 19</span><strong>Your Load Resistor (<code>MEGA 10E 10W</code>):</strong> Gets HOT (~4–6 W) in sunlight — keep elevated away from plastic/breadboard!</figcaption>
       </figure>
     </div>
     <figure class="plate">
       <a href="/step-5-main-panel.svg" target="_blank" rel="noopener"><img src="/step-5-main-panel.svg" alt="Step 5 Main 12V 10W Panel + Load + Voltage Divider Schematic"></a>
-      <figcaption><span class="fig-no">FIG. 16</span><strong>Step 5 Dedicated SVG:</strong> Main 12V 10W loop, <code>MEGA 10E 10W</code>, <code>3× 10kΩ</code> divider &amp; <code>0.1µF #2</code> on <code>D34</code>.</figcaption>
+      <figcaption><span class="fig-no">FIG. 20</span><strong>Step 5 Dedicated SVG:</strong> Main 12V 10W loop, <code>MEGA 10E 10W</code>, <code>3× 10kΩ</code> divider &amp; <code>0.1µF #2</code> on <code>D34</code>.</figcaption>
     </figure>
   </section>
 
@@ -265,17 +281,23 @@
         <tr><td><strong>Ref Cell <code>−</code></strong></td><td><strong>Common <code>GND</code></strong> (BLACK rail)</td><td>Same common ground.</td></tr>
       </tbody>
     </table>
-    <figure class="plate">
-      <a href="/images/solar-parts-photo.jpg" target="_blank" rel="noopener">
-        <img src="/images/solar-parts-photo.jpg" alt="Real-world solar panel, INA219, 10 ohm cement resistor, 3x10k taped series resistors, 0-25V sensor, and bare ref solar cell">
-      </a>
-      <figcaption><span class="fig-no">FIG. 17</span><strong>Real-World Parts Reference:</strong> Main panel vs clean reference cell side by side — tie <strong>every black/return end</strong> to Common <code>GND</code>.</figcaption>
-    </figure>
+    <div class="plate-grid">
+      <figure class="plate">
+        <a href="/images/step-6-refcell-direct-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-6-refcell-direct-photo.jpg" alt="Top-down studio photo showing bare square reference solar cell wired directly into INA219 #2 green screw terminal with NO load resistor"></a>
+        <figcaption><span class="fig-no">FIG. 21</span><strong>Direct <code>Isc</code> Hookup:</strong> Red wire straight into green <code>VIN+</code>; <code>VIN−</code> black wire &amp; cell black wire both go to Common <code>GND</code> — <strong>NO resistor!</strong></figcaption>
+      </figure>
+      <figure class="plate">
+        <a href="/images/solar-parts-photo.jpg" target="_blank" rel="noopener">
+          <img src="/images/solar-parts-photo.jpg" alt="Real-world solar panel, INA219, 10 ohm cement resistor, 3x10k taped series resistors, 0-25V sensor, and bare ref solar cell">
+        </a>
+        <figcaption><span class="fig-no">FIG. 22</span><strong>Full Solar Parts Comparison:</strong> Main panel (load + divider) vs clean reference cell (direct <code>Isc</code>).</figcaption>
+      </figure>
+    </div>
     <figure class="plate">
       <a href="/step-6-ref-cell.svg" target="_blank" rel="noopener">
         <img src="/step-6-ref-cell.svg" alt="Step 6 Clean Reference Solar Cell Direct Short-Circuit Isc Diagram">
       </a>
-      <figcaption><span class="fig-no">FIG. 18</span><strong>Step 6 Dedicated SVG:</strong> Bare reference cell directly into <code>INA219 #2</code> <code>VIN+</code>/<code>VIN−</code> → Common <code>GND</code> (NO load resistor!).</figcaption>
+      <figcaption><span class="fig-no">FIG. 23</span><strong>Step 6 Dedicated SVG:</strong> Bare reference cell directly into <code>INA219 #2</code> <code>VIN+</code>/<code>VIN−</code> → Common <code>GND</code> (NO load resistor!).</figcaption>
     </figure>
     <ul class="clist" id="s6"></ul>
   </section>
@@ -309,16 +331,20 @@
     <div class="plate-grid">
       <figure class="plate">
         <a href="/images/servo-mount-photo.jpg" target="_blank" rel="noopener"><img src="/images/servo-mount-photo.jpg" alt="Real-world 5V DC jack, 12-way choc-block, 1000uF cap, MG996R servo, and balanced solar panel gimbal mount"></a>
-        <figcaption><span class="fig-no">FIG. 19</span><strong>Real-World Look:</strong> DC jack → 12-way choc-block → <code>1000µF</code> cap (white stripe to <code>−GND</code>) → MG996R power (Orange signal to <code>D18</code> + common <code>GND</code>!). <em>(Right side shows a Short-U + L cradle example — on a budget, just <strong>1× L-bracket</strong> or <strong>1× Short-U</strong> is enough!)</em></figcaption>
+        <figcaption><span class="fig-no">FIG. 24</span><strong>Real-World Look:</strong> DC jack → 12-way choc-block → <code>1000µF</code> cap (white stripe to <code>−GND</code>) → MG996R power (Orange signal to <code>D18</code> + common <code>GND</code>!). <em>(Right side shows a Short-U + L cradle example — on a budget, just <strong>1× L-bracket</strong> or <strong>1× Short-U</strong> is enough!)</em></figcaption>
+      </figure>
+      <figure class="plate">
+        <a href="/images/step-7-servo-tricks-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-7-servo-tricks-photo.jpg" alt="Macro studio photo showing two black 3-pin female servo plugs joined by 3 male pins on left, and a 10k ohm pull-down resistor from purple signal to black GND on right"></a>
+        <figcaption><span class="fig-no">FIG. 25</span><strong>2 Crucial Servo Tricks:</strong> <em>Left:</em> join an <code>F–F</code> extension cable using 3 straight <code>M–M</code> pins. <em>Right:</em> <code>10 kΩ</code> pull-down resistor from <code>SERVO</code> signal strip to <code>−GND</code>.</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-choc-block.jpg" target="_blank" rel="noopener"><img src="/images/real-choc-block.jpg" alt="Your exact white 12-way screw terminal choc-block strip"></a>
-        <figcaption><span class="fig-no">FIG. 20</span><strong>Your White 12-Way Choc-Block:</strong> Bridge pairs <strong>1–2</strong> for <code>+5V</code> and pairs <strong>3–4</strong> for <code>−GND</code> (pairs 5–12 stay spare).</figcaption>
+        <figcaption><span class="fig-no">FIG. 26</span><strong>Your White 12-Way Choc-Block:</strong> Bridge pairs <strong>1–2</strong> for <code>+5V</code> and pairs <strong>3–4</strong> for <code>−GND</code> (pairs 5–12 stay spare).</figcaption>
       </figure>
     </div>
     <figure class="plate dark">
       <a href="/step-7-servo.svg" target="_blank" rel="noopener"><img src="/step-7-servo.svg" alt="Step 7 — External 5V 2A Servo Power, Choc-Block Strip, 1000µF Cap &amp; MG996R Wiring"></a>
-      <figcaption><span class="fig-no">FIG. 21</span><strong>Step 7 Servo Power SVG:</strong> Isolated 5V 2A supply, bridged pairs 1–2 &amp; 3–4, polarity &amp; mandatory common GND.</figcaption>
+      <figcaption><span class="fig-no">FIG. 27</span><strong>Step 7 Servo Power SVG:</strong> Isolated 5V 2A supply, bridged pairs 1–2 &amp; 3–4, polarity &amp; mandatory common GND.</figcaption>
     </figure>
     <ul class="clist" id="s7"></ul>
   </section>
@@ -336,16 +362,16 @@
     <div class="plate-grid">
       <figure class="plate">
         <a href="/images/step-8-usb-test-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-8-usb-test-photo.jpg" alt="USB-only first power-on test with laptop and 5V wall adapter unplugged"></a>
-        <figcaption><span class="fig-no">FIG. 22</span><strong>Safe Boot Setup:</strong> USB Type-C to laptop FIRST — keep the 5V 2A wall adapter visibly <em>unplugged</em> until JSON telemetry passes!</figcaption>
+        <figcaption><span class="fig-no">FIG. 28</span><strong>Safe Boot Setup:</strong> USB Type-C to laptop FIRST — keep the 5V 2A wall adapter visibly <em>unplugged</em> until JSON telemetry passes!</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-usb-cable.jpg" target="_blank" rel="noopener"><img src="/images/real-usb-cable.jpg" alt="Your exact Bell OG USB Type-C data cable"></a>
-        <figcaption><span class="fig-no">FIG. 23</span><strong>Your Type-C Cable (Bell OG):</strong> Test first that a <code>COM</code> port appears in Arduino IDE (charge-only cables won't show up!).</figcaption>
+        <figcaption><span class="fig-no">FIG. 29</span><strong>Your Type-C Cable (Bell OG):</strong> Test first that a <code>COM</code> port appears in Arduino IDE (charge-only cables won't show up!).</figcaption>
       </figure>
     </div>
     <figure class="plate">
       <a href="/step-8-test-flow.svg" target="_blank" rel="noopener"><img src="/step-8-test-flow.svg" alt="Step 8 4-Stage Safe Power-On Flowchart"></a>
-      <figcaption><span class="fig-no">FIG. 24</span><strong>Step 8 Boot Flowchart SVG:</strong> USB-only → JSON check → Sun <code>V check</code> → Plug 5V 2A servo supply LAST.</figcaption>
+      <figcaption><span class="fig-no">FIG. 30</span><strong>Step 8 Boot Flowchart SVG:</strong> USB-only → JSON check → Sun <code>V check</code> → Plug 5V 2A servo supply LAST.</figcaption>
     </figure>
     <table>
       <thead><tr><th>Problem You See</th><th>Instant Fix</th></tr></thead>
@@ -383,17 +409,21 @@ void loop()  { s.write(0); delay(2000); s.write(90); delay(2000); }
 
     <div class="plate-grid">
       <figure class="plate">
+        <a href="/images/step-9-handtest-photo.jpg" target="_blank" rel="noopener"><img src="/images/step-9-handtest-photo.jpg" alt="Close-up studio photo of hand gently turning MG996R white horn across a dashed green 180-degree arc with flat end stops beside a CNC silver 25T aluminum horn and M3 screws"></a>
+        <figcaption><span class="fig-no">FIG. 31</span><strong>10-Sec Power-OFF Hand Test:</strong> Unplugged servo should stop cleanly ~180° apart (green arc). Silver <strong>25T aluminum horn + M3 screws</strong> shown beside it!</figcaption>
+      </figure>
+      <figure class="plate">
         <a href="/images/real-servo.jpg" target="_blank" rel="noopener"><img src="/images/real-servo.jpg" alt="Your exact MG996R servo photo"></a>
-        <figcaption><span class="fig-no">FIG. 25</span><strong>Your MG996R Servo:</strong> Power OFF — gently turn gear by hand. Stops ~180° apart = good; spins endlessly = replace!</figcaption>
+        <figcaption><span class="fig-no">FIG. 32</span><strong>Your MG996R Servo:</strong> If it spins endlessly past 360°, swap for a regular MG996R <code>180°</code> positional servo.</figcaption>
       </figure>
       <figure class="plate">
         <a href="/images/real-servo-horns.jpg" target="_blank" rel="noopener"><img src="/images/real-servo-horns.jpg" alt="Your exact servo plastic horns and mounting screws"></a>
-        <figcaption><span class="fig-no">FIG. 26</span><strong>Your Plastic Horns &amp; Screws:</strong> OK for quick desk test; upgrade to a <strong>25T aluminum horn</strong> (~₹39) for the 1.2–1.5 kg panel.</figcaption>
+        <figcaption><span class="fig-no">FIG. 33</span><strong>Your Plastic Horns &amp; Screws:</strong> OK for quick desk test; upgrade to a <strong>25T aluminum horn</strong> (~₹39) for the 1.2–1.5 kg panel.</figcaption>
       </figure>
     </div>
     <figure class="plate">
       <a href="/step-9-mount-balance.svg" target="_blank" rel="noopener"><img src="/step-9-mount-balance.svg" alt="Step 9 180 vs 360 Servo Check and Balanced Seesaw Gimbal Mount Diagram"></a>
-      <figcaption><span class="fig-no">FIG. 27</span><strong>Step 9 Dedicated SVG:</strong> 180° vs 360° hand test (left) &amp; dual-sided balanced seesaw mount with 90° hard stop (right).</figcaption>
+      <figcaption><span class="fig-no">FIG. 34</span><strong>Step 9 Dedicated SVG:</strong> 180° vs 360° hand test (left) &amp; dual-sided balanced seesaw mount with 90° hard stop (right).</figcaption>
     </figure>
 
     <h3>Handling a 1.2–1.5 kg Solar Panel Safely</h3>
