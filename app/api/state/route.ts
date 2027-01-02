@@ -120,11 +120,13 @@ export async function PUT(request: Request) {
   const body = JSON.stringify({ data: clean, updatedAt })
 
   try {
-    const res = await fetch(`${cfg.baseUrl}/solar-step/${doc}.json`, {
+    const pathname = `solar-step/${doc}.json`
+    const res = await fetch(`https://blob.vercel-storage.com/${pathname}`, {
       method: 'PUT',
       headers: {
         Authorization: `Bearer ${cfg.token}`,
         'x-api-version': API_VERSION,
+        'x-vercel-blob-access': 'private',
         'x-add-random-suffix': '0',
         'x-allow-overwrite': '1',
         'x-cache-control-max-age': '0',
